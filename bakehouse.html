@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>R01 双层烤箱与铁艺圆桌 · 场景重建</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#16362e;font:15px/1.55 system-ui,"PingFang SC","Microsoft Yahei",sans-serif}
+main{width:min(96%,1580px);padding:0 9px 40px;margin:auto}a{color:#15644e;text-decoration:none}a:hover{text-decoration:underline}button,a{font:inherit;cursor:pointer}button{color:inherit;border:none;background:transparent;padding:7px 13px;border-radius:8px}button:focus-visible,a:focus-visible{outline:3px solid #dd9c4a}
+header,nav,.bar,footer,.row,.tools,.modes,.steps{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header,.row,footer,.tools,.bar{justify-content:space-between}
+header{border-bottom:1px solid #ced9d1;padding:15px 0;font-size:14px}header strong{letter-spacing:.04em}nav{gap:17px}.row{margin:20px 0 14px}.modes,.steps{gap:2px;background:#e1e9df;padding:4px;border-radius:11px;font-size:14px}
+button[aria-pressed=true]{background:#126851;color:white}button:hover{background:#d1e2d6}button[aria-pressed=true]:hover{background:#11614c}
+h1,h2,p{margin:0}h1{font-size:clamp(20px,2.3vw,31px);letter-spacing:.02em}h1 span{font:600 16px ui-monospace,monospace;margin-right:12px;color:#14755c}
+#display{border-radius:15px;overflow:hidden;background:#112722;color:white;box-shadow:0 2px 14px #1028220a}
+.bar{display:grid;grid-template-columns:1fr 1fr;gap:0;font-size:14px;font-weight:600}.bar div{padding:11px 16px}.bar div+div{border-left:1px solid #45625b;color:#a4f2cf}.bar div:first-child{color:#ffe3b8}
+#pair{display:grid;gap:2px;grid-template-columns:1fr 1fr;align-items:center}img,video{width:100%;display:block}#pair img{aspect-ratio:16/9;object-fit:contain}#clip{width:100%;aspect-ratio:32/9;object-fit:contain;background:#101c19}#clip.wide{aspect-ratio:16/9;max-height:min(69vh,795px)}#clip.square{aspect-ratio:2/1;max-height:72vh}
+.tools{padding:9px 14px;gap:10px;font-size:14px}.tools button{padding:6px 10px;background:#26463e;color:#fcfffd}.tools button:hover{background:#3b6058}.tools button[aria-pressed=true]{background:#acf1d0;color:#0f372c}.steps{background:none;padding:0;gap:7px}.tools p{color:#cadad4}#manual{accent-color:#9deabe;flex:1;min-width:80px}#position{min-width:64px;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}.small{color:#52675f;font-size:14px}.lead{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;margin:14px 0 20px}.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.strip button{padding:0;overflow:hidden;background:white;text-align:left;border:1px solid #d7e1d8;border-radius:10px}.strip button:hover{border-color:#147d5d}.strip img{aspect-ratio:16/9;object-fit:cover}.strip span{display:block;padding:10px 11px;font-size:14px;font-weight:600}
+h2{font-size:19px;margin-bottom:10px}footer{padding-top:20px;margin-top:23px;border-top:1px solid #d7e1d8}.single{margin:auto;max-width:1190px}#solo{max-height:71vh;object-fit:contain}.solo-label{font-size:14px;padding:9px 14px;color:#a4f2cf}.tip{max-width:98ch}#display:fullscreen{display:flex;flex-direction:column;justify-content:center}#display:fullscreen video,#display:fullscreen img{max-height:calc(100dvh - 122px)}
+@media(max-width:800px){.strip{grid-template-columns:1fr 1fr;gap:10px}main{width:100%;padding:0 10px 30px}.row{margin:12px 0}header{font-size:13px;padding:12px 0}nav{gap:9px}.bar{font-size:13px}.bar div{padding:8px 10px}.modes{width:100%;justify-content:space-around}.modes button{flex:1;padding:6px 4px;font-size:13px;white-space:nowrap}.tools{padding:8px;gap:6px;font-size:12px}.tools button{padding:6px 9px}#display{border-radius:10px}.lead{font-size:13px;gap:7px}.steps{gap:4px}.strip span{font-size:13px;padding:8px}.small{font-size:13px}#position{min-width:47px}#manual{min-width:50px}.tools p{flex:1}#clip.wide{max-height:67vh}.extra{display:none}}
+</style></head>
+<body><main>
+<header><strong>实拍选片册　/　场景重建</strong><nav><a href="compare.html#R01">看原批次对照</a><a class="extra" href="compare.html#R93-room">R93 整屋版</a><a href="reach.html#R01-17.9">完整实拍 ↗</a></nav></header>
+<div class="row"><h1><span>R01</span>双层烤箱与铁艺圆桌</h1>
+<div class="modes"><button data-mode="scene">场景对照</button><button data-mode="tour">换角度看</button><button data-mode="motion">加入动作</button><button data-mode="old">上一版</button></div></div>
+<div id="display">
+ <div class="bar" id="labels"><div id="a">原视频 · 第 433 帧</div><div id="b">同机位 · 场景重建</div></div>
+ <div id="pair"><img src="bakehouse/real.jpg" alt="原片中人物将烤盘推入烤箱"><img src="bakehouse/A.jpg" alt="按原片相机重建的空厨房"></div>
+ <div id="one" hidden><div id="soloTitle" class="solo-label"></div><img id="solo" alt="选定机位的场景细节"></div>
+ <video id="clip" muted playsinline preload="none" controls hidden loop></video>
+ <div class="tools"><div class="steps" id="steps"><button id="toggle">播放</button><button id="slower">半速</button><button id="frame">+1 帧</button></div>
+ <input type="range" id="manual" min="0" max="45" aria-label="调整时间" value="0"><span id="position"></span>
+ <p id="still">左边为实拍，右边先隐藏人体和正在推动的烤盘。</p>
+ <button id="big">全屏</button></div>
+</div>
+<div class="lead"><p id="explain" class="small tip">对照窗框、烤箱、柜门和桌面位置。重建使用可编辑网格，背面、画外布置和绝对尺寸由单目画面推断。</p><a id="original" href="bakehouse/A.jpg" target="_blank" rel="noopener">打开大图 ↗</a></div>
+<h2>检查周围环境</h2>
+<section class="strip">
+<button data-spot="B"><img src="bakehouse/B.jpg" alt=""><span>整屋与家具布局</span></button>
+<button data-spot="C"><img src="bakehouse/C.jpg" alt=""><span>炉门、把手与温度表</span></button>
+<button data-spot="D"><img src="bakehouse/D.jpg" alt=""><span>水槽、柜门与蓝釉台面</span></button>
+<button data-spot="F"><img src="bakehouse/F.jpg" alt=""><span>灶台与烧水壶</span></button>
+</section>
+<footer class="small"><p class="tip">本页只展示 R01。三个参考机位共使用 55 个结构点观测，拟合误差中位数约 3 像素。误差描述标注点的投影贴合度，不能代表真实尺寸精度。人物和烤盘沿用旧版仿真轨迹，按整屋尺度配准，没有在新场景重新求解动力学。</p><a href="https://www.pexels.com/video/8279744/" target="_blank" rel="noopener">Pexels 原片 ↗</a></footer>
+</main>
+<script>
+const $=s=>document.getElementById(s),v=$('clip'),btns=[...document.querySelectorAll('[data-mode]')],pics=[...document.querySelectorAll('[data-spot]')];
+const movies={tour:'bakehouse/tour.mp4',motion:'bakehouse/pair.mp4',old:'pairs/R01-full.mp4'};
+let rate=.5,mode='',raf=0,frame=0,total=46;
+function update(){if(!v.seeking){frame=Math.min(total-1,Math.floor(v.currentTime*25+.001));$('manual').value=frame} $('position').textContent=(frame+1)+' / '+total;if(!v.paused)raf=requestAnimationFrame(update)}
+function jump(n){v.pause();frame=Math.min(Math.max(0,n),total-1);v.currentTime=(frame+.12)/25;$('manual').value=frame;$('position').textContent=(frame+1)+' / '+total}
+function play(){v.play().catch(()=>{$('toggle').textContent='播放'})}
+function toggle(){if(v.paused)play();else v.pause()}
+v.controls=false;v.muted=true;v.onplay=()=>{$('toggle').textContent='暂停';cancelAnimationFrame(raf);update()};v.onpause=()=>{$('toggle').textContent='播放';cancelAnimationFrame(raf)};v.onseeked=()=>{if(v.paused)update()};v.onclick=toggle;
+function change(key){
+ const card=pics.find(b=>b.dataset.spot===key);mode=key in movies||card?key:'scene';
+ const video=!!movies[mode],tour=mode==='tour',old=mode==='old'
+ for(const b of btns)b.setAttribute('aria-pressed',String(b.dataset.mode===mode))
+ v.pause();$('pair').hidden=mode!=='scene';$('one').hidden=!card;$('labels').hidden=tour||!!card
+ $('display').className=tour||card?'single':''
+ for(const id of ['manual','position','steps','clip'])$(id).hidden=!video
+ $('still').hidden=video
+ $('a').textContent=video?'原视频':'原视频 · 第 433 帧'
+ $('b').textContent=old?'原批次 · 全身视角':video?'精建场景 · 轨迹回放':'同机位 · 场景重建'
+ if(video){
+  v.className=tour?'wide':old?'square':''
+  rate=tour?1:.5;total=tour?288:46;$('manual').max=total-1;$('manual').value=0
+  v.src=movies[mode];v.playbackRate=v.defaultPlaybackRate=rate;$('slower').setAttribute('aria-pressed',String(rate===.5))
+  $('original').textContent='单独播放 ↗';$('original').href=movies[mode]
+  $('explain').textContent=tour?'镜头依次经过整屋、炉门和灶台。每一帧都从三维场景重新渲染。':old?'上一版使用按类别搭建的简化厨房，虚拟机位也与原片不同。':'原片与配准回放使用同一段 46 帧时间窗。烤盘位移约 2.9 厘米，双手动作与原片仍有差异。'
+  play()
+ }else{
+  const id=card?key:'A'
+  $('original').href='bakehouse/'+id+'.jpg';$('original').textContent='打开大图 ↗'
+  $('still').textContent=card?'选「场景对照」回到原机位。':'左边为实拍，右边先隐藏人体和正在推动的烤盘。'
+  if(card){$('soloTitle').textContent=card.textContent;$('solo').src=$('original').href}
+  $('explain').textContent='对照窗框、烤箱、柜门和桌面位置。重建使用可编辑网格，背面、画外布置和绝对尺寸由单目画面推断。'
+ }
+ if(location.hash!=='#'+mode)history.replaceState(null,'','#'+mode)
+}
+$('toggle').onclick=toggle;$('manual').oninput=e=>jump(+e.target.value);$('frame').onclick=()=>jump(frame+1);
+$('slower').onclick=e=>{rate=rate===1?.5:1;v.playbackRate=rate;e.target.setAttribute('aria-pressed',String(rate===.5))}
+$('big').onclick=async()=>{if(document.fullscreenElement){await document.exitFullscreen();return}try{await $('display').requestFullscreen()}catch{window.open($('original').href,'_blank','noopener')}}
+for(let b of [...btns,...pics])b.onclick=()=>{change(b.dataset.mode||b.dataset.spot);if(b.dataset.spot)document.querySelector('.row').scrollIntoView()}
+document.onkeydown=e=>{if(!movies[mode]||e.target.tagName==='INPUT')return;if(e.code==='Space'){e.preventDefault();toggle()}if(e.key===','||e.key==='.')jump(frame+(e.key==='.'?1:-1))}
+window.addEventListener('hashchange',()=>change(location.hash.slice(1)));change(location.hash.slice(1))
+</script></body></html>
