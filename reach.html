@@ -63,181 +63,1435 @@ main{grid-template-columns:minmax(0,1fr);gap:15px}nav{font-size:13px;margin-bott
 .body{padding:11px}h2{font-size:16px}.bottom{gap:7px}.speed{margin-left:auto}
 video{max-height:45vh}.body p{font-size:13px}}
 @media(max-width:367px){.filters button{padding:6px}.cue{font-size:12px}.bottom{font-size:11px}}
+select{font:inherit;background:white;color:var(--ink);border:1px solid #c4d3c9;border-radius:7px;padding:5px 6px;max-width:100%}
+nav{margin:0;gap:8px}.selectors,.pages,.toolbar,.pages div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.toolbar,.pages{justify-content:space-between}
+.toolbar{margin:9px 0 13px;gap:8px;color:var(--light);font-size:14px}
+.pages{font-size:14px;margin:20px 0}.pages div{margin-left:auto}
+[data-turn],#clear{border:1px solid #c4d3c9;background:white;border-radius:7px;color:var(--accent);padding:5px 11px}
+button:disabled{opacity:.45;cursor:default;text-decoration:none}
+.pager{display:flex;gap:6px;align-items:center}.pager select{font-variant-numeric:tabular-nums}
+#empty{margin:30px auto;text-align:center}.hero{margin-bottom:15px}
+h2 a:hover{color:var(--accent)}.total{color:var(--light)}.total strong{color:var(--accent)}
+.note{display:flex;align-items:center;gap:6px}#count{font-variant-numeric:tabular-nums;color:var(--ink)}
+@media(max-width:700px){.toolbar{font-size:13px}.pager{gap:4px}.filters button{padding:6px 9px}.speed{margin:0}.selectors{gap:6px;width:100%}.selectors select{flex:1;min-width:0}nav{margin:0}.hero{margin:14px 0}.pages{font-size:13px}[data-turn]{padding:5px 8px}}
+@media(max-width:396px){.toolbar{row-gap:5px}.speed span{display:none}.pager select{padding:5px 3px}[data-turn]{padding:5px 6px}.filters button{padding:5px 7px}}
 </style>
 </head>
 <body>
 <header id="top"><strong>实拍选片册</strong><a href="kitchens.html">厨房长片 20 条</a><a href="./">走动与取物</a></header>
 <div class="hero">
-<div><h1>伸手时怎样避开家具</h1><p>点封面看整段，点下方三张小图跳到对应动作。可以用半速看手和身体的路径。</p></div>
-<div class="total"><strong id="count">12 条新实拍</strong>　·　7–34 秒　·　静音</div>
+<div><h1>伸手时怎样避开家具</h1><p>点封面看整段，点小图跳到对应动作。先看沙发后取纸、桌下拾物和低柜提瓶。</p></div>
+<div class="total"><strong>新增 100 条</strong>　·　29 分 52 秒　·　静音</div>
 </div>
 <nav hidden aria-label="选片与回放">
 <div class="filters" aria-label="按空间限制筛选">
-<button aria-pressed="true" data-kind="">全部 12</button>
-<button aria-pressed="false" data-kind="低处">低处 2</button>
-<button aria-pressed="false" data-kind="越过">越过 4</button>
-<button aria-pressed="false" data-kind="高处">高处 4</button>
-<button aria-pressed="false" data-kind="探入">探入 2</button>
+<button aria-pressed="true" data-kind="">全部</button>
+<button aria-pressed="false" data-kind="低处">低处</button>
+<button aria-pressed="false" data-kind="越过">越过</button>
+<button aria-pressed="false" data-kind="高处">高处</button>
+<button aria-pressed="false" data-kind="探入">探入</button>
 </div>
-<div class="speed"><span>播放速度</span><button data-rate="0.5" aria-pressed="false">0.5×</button><button data-rate="1" aria-pressed="true">1×</button></div>
+<div class="selectors">
+<select id="room" aria-label="按场景筛选"><option value="">所有场景</option><option value="厨房">厨房</option><option value="起居">起居与桌椅</option><option value="收纳">衣物与收纳</option><option value="洗护">洗衣与布草</option><option value="书架">书架</option><option value="储物">储物与货架</option></select>
+<select id="batch" aria-label="选择批次"><option value="new">本次新增 100</option><option value="old">上次精选 12</option><option value="">全部 112</option></select>
+</div>
 </nav>
-<main><article data-tag="越过" id="R01">
+<div class="toolbar" hidden>
+<div class="note"><span id="count" aria-live="polite"></span></div>
+<div class="speed"><span>播放速度</span><button data-rate="0.5" aria-pressed="false">0.5×</button><button data-rate="1" aria-pressed="true">1×</button></div>
+<div class="pager"><button data-turn="-1">上一页</button><select aria-label="跳到第几页"></select><button data-turn="1">下一页</button></div>
+</div>
+<p id="empty" hidden>这个组合暂时没有片段。<button id="clear">清除筛选</button></p>
+<main><article data-tag="越过" data-room="起居" data-batch="new" id="R37">
 <div class="media">
-<video src="reach/R01.mp4" poster="reach/R01.jpg" controls muted playsinline preload="none" aria-label="侧身把烤盘送进炉内"></video>
+<video src="reach/R37.mp4" poster="reach/R37.jpg" controls muted playsinline preload="none" aria-label="越过沙发靠背，抽取后方柜上的纸巾"></video>
+<button class="cover" hidden aria-label="从头播放 · 越过沙发靠背，抽取后方柜上的纸巾"><span></span></button>
+<b>R37　起居 · 越过</b><time>23.7 s</time></div>
+<div class="body">
+<h2><a href="#R37">越过沙发靠背，抽取后方柜上的纸巾</a></h2>
+<p>身体留在沙发上，先侧转再撑起上身。手越过靠背伸到纸巾盒上方，抽出后又沿原路收回。</p>
+<div class="steps"><a class="cue" data-t="5.4" href="#R37-5.4"><img loading="lazy" src="reach/R37-1.jpg" alt=""><time>05.4 s</time>转身撑起</a><a class="cue" data-t="10.3" href="#R37-10.3"><img loading="lazy" src="reach/R37-2.jpg" alt=""><time>10.3 s</time>越过靠背</a><a class="cue" data-t="13.3" href="#R37-13.3"><img loading="lazy" src="reach/R37-3.jpg" alt=""><time>13.3 s</time>抽回纸巾</a></div>
+<div class="bottom"><span>下身被毯子挡住</span><a aria-label="查看 R37 片源" href="https://www.pexels.com/video/5858721/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R37.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="低处" data-room="起居" data-batch="new" id="R13">
+<div class="media">
+<video src="reach/R13.mp4" poster="reach/R13.jpg" controls muted playsinline preload="none" aria-label="扶着桌沿，从下方取回红色文具盒"></video>
+<button class="cover" hidden aria-label="从头播放 · 扶着桌沿，从下方取回红色文具盒"><span></span></button>
+<b>R13　起居 · 低处</b><time>18.0 s</time></div>
+<div class="body">
+<h2><a href="#R13">扶着桌沿，从下方取回红色文具盒</a></h2>
+<p>一手撑在桌面，头肩降到桌沿以下。看红盒从哪一侧回到桌上。</p>
+<div class="steps"><a class="cue" data-t="5.5" href="#R13-5.5"><img loading="lazy" src="reach/R13-1.jpg" alt=""><time>05.5 s</time>转向桌边</a><a class="cue" data-t="9.1" href="#R13-9.1"><img loading="lazy" src="reach/R13-2.jpg" alt=""><time>09.1 s</time>低头探手</a><a class="cue" data-t="15.7" href="#R13-15.7"><img loading="lazy" src="reach/R13-3.jpg" alt=""><time>15.7 s</time>提回桌面</a></div>
+<div class="bottom"><span>桌下抓握被挡</span><a aria-label="查看 R13 片源" href="https://www.pexels.com/video/8617378/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R13.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="探入" data-room="厨房" data-batch="new" id="R16">
+<div class="media">
+<video src="reach/R16.mp4" poster="reach/R16.jpg" controls muted playsinline preload="none" aria-label="扶住上盖，从低柜深处提瓶"></video>
+<button class="cover" hidden aria-label="从头播放 · 扶住上盖，从低柜深处提瓶"><span></span></button>
+<b>R16　厨房 · 探入</b><time>07.7 s</time></div>
+<div class="body">
+<h2><a href="#R16">扶住上盖，从低柜深处提瓶</a></h2>
+<p>台角在身侧。一手撑住盖板，另一手伸到开口以下，提瓶后两只手分开撤回。</p>
+<div class="steps"><a class="cue" data-t="1.1" href="#R16-1.1"><img loading="lazy" src="reach/R16-1.jpg" alt=""><time>01.1 s</time>掀起盖板</a><a class="cue" data-t="3.4" href="#R16-3.4"><img loading="lazy" src="reach/R16-2.jpg" alt=""><time>03.4 s</time>向下深探</a><a class="cue" data-t="5.5" href="#R16-5.5"><img loading="lazy" src="reach/R16-3.jpg" alt=""><time>05.5 s</time>提瓶合盖</a></div>
+<div class="bottom"><span>柜底被挡</span><a aria-label="查看 R16 片源" href="https://www.pexels.com/video/9354211/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R16.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="越过" data-room="厨房" data-batch="new" id="R14">
+<div class="media">
+<video src="reach/R14.mp4" poster="reach/R14.jpg" controls muted playsinline preload="none" aria-label="越过下翻门，把餐具装进洗碗机"></video>
+<button class="cover" hidden aria-label="从头播放 · 越过下翻门，把餐具装进洗碗机"><span></span></button>
+<b>R14　厨房 · 越过</b><time>28.8 s</time></div>
+<div class="body">
+<h2><a href="#R14">越过下翻门，把餐具装进洗碗机</a></h2>
+<p>门板和碗篮先后占住脚前的位置。比较往下层放盘与往上层放小件时的前倾幅度。</p>
+<div class="steps"><a class="cue" data-t="0.8" href="#R14-0.8"><img loading="lazy" src="reach/R14-1.jpg" alt=""><time>00.8 s</time>俯身放盘</a><a class="cue" data-t="8.6" href="#R14-8.6"><img loading="lazy" src="reach/R14-2.jpg" alt=""><time>08.6 s</time>拉出碗篮</a><a class="cue" data-t="23.8" href="#R14-23.8"><img loading="lazy" src="reach/R14-3.jpg" alt=""><time>23.8 s</time>推回合门</a></div>
+<div class="bottom"><span>站位可见</span><a aria-label="查看 R14 片源" href="https://www.pexels.com/video/4109349/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R14.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="高处" data-room="书架" data-batch="new" id="R17">
+<div class="media">
+<video src="reach/R17.mp4" poster="reach/R17.jpg" controls muted playsinline preload="none" aria-label="从窄道走近，双手够上层的书"></video>
+<button class="cover" hidden aria-label="从头播放 · 从窄道走近，双手够上层的书"><span></span></button>
+<b>R17　书架 · 高处</b><time>35.5 s</time></div>
+<div class="body">
+<h2><a href="#R17">从窄道走近，双手够上层的书</a></h2>
+<p>先在两排架子间选位置，再把手伸过头顶。留意侧挂的布袋和书架之间的距离。</p>
+<div class="steps"><a class="cue" data-t="10.5" href="#R17-10.5"><img loading="lazy" src="reach/R17-1.jpg" alt=""><time>10.5 s</time>靠近书架</a><a class="cue" data-t="20.2" href="#R17-20.2"><img loading="lazy" src="reach/R17-2.jpg" alt=""><time>20.2 s</time>抬肘取书</a><a class="cue" data-t="25.6" href="#R17-25.6"><img loading="lazy" src="reach/R17-3.jpg" alt=""><time>25.6 s</time>收至胸前</a></div>
+<div class="bottom"><span>站位可见</span><a aria-label="查看 R17 片源" href="https://www.pexels.com/video/4861027/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R17.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="越过" data-room="起居" data-batch="new" id="R18">
+<div class="media">
+<video src="reach/R18.mp4" poster="reach/R18.jpg" controls muted playsinline preload="none" aria-label="越过沙发外沿，提起里侧靠垫"></video>
+<button class="cover" hidden aria-label="从头播放 · 越过沙发外沿，提起里侧靠垫"><span></span></button>
+<b>R18　起居 · 越过</b><time>10.0 s</time></div>
+<div class="body">
+<h2><a href="#R18">越过沙发外沿，提起里侧靠垫</a></h2>
+<p>身体留在沙发外，手从条纹靠垫上方探入。橙垫先抬高，随后才向外移动。</p>
+<div class="steps"><a class="cue" data-t="1.2" href="#R18-1.2"><img loading="lazy" src="reach/R18-1.jpg" alt=""><time>01.2 s</time>双手前伸</a><a class="cue" data-t="4.9" href="#R18-4.9"><img loading="lazy" src="reach/R18-2.jpg" alt=""><time>04.9 s</time>提起橙垫</a><a class="cue" data-t="7.5" href="#R18-7.5"><img loading="lazy" src="reach/R18-3.jpg" alt=""><time>07.5 s</time>转向外侧</a></div>
+<div class="bottom"><span>双人局部遮挡</span><a aria-label="查看 R18 片源" href="https://www.pexels.com/video/two-women-in-black-uniforms-cleaning-a-couch-9473231/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R18.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="越过" data-room="起居" data-batch="new" id="R63">
+<div class="media">
+<video src="reach/R63.mp4" poster="reach/R63.jpg" controls muted playsinline preload="none" aria-label="从沙发背面俯身，伸到坐垫和靠背的缝里"></video>
+<button class="cover" hidden aria-label="从头播放 · 从沙发背面俯身，伸到坐垫和靠背的缝里"><span></span></button>
+<b>R63　起居 · 越过</b><time>10.0 s</time></div>
+<div class="body">
+<h2><a href="#R63">从沙发背面俯身，伸到坐垫和靠背的缝里</a></h2>
+<p>人站在靠背后面，手伸到正面的坐垫边缘，把布料塞进缝里。可以和抽纸巾的反方向动作对照。</p>
+<div class="steps"><a class="cue" data-t="0.7" href="#R63-0.7"><img loading="lazy" src="reach/R63-1.jpg" alt=""><time>00.7 s</time>走到背后</a><a class="cue" data-t="2.4" href="#R63-2.4"><img loading="lazy" src="reach/R63-2.jpg" alt=""><time>02.4 s</time>越过靠背</a><a class="cue" data-t="4.7" href="#R63-4.7"><img loading="lazy" src="reach/R63-3.jpg" alt=""><time>04.7 s</time>沿缝整理</a></div>
+<div class="bottom"><span>坐垫遮住指尖</span><a aria-label="查看 R63 片源" href="https://www.pexels.com/video/7210870/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R63.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="探入" data-room="洗护" data-batch="new" id="R19">
+<div class="media">
+<video src="reach/R19.mp4" poster="reach/R19.jpg" controls muted playsinline preload="none" aria-label="在窄过道里从滚筒掏出一抱衣服"></video>
+<button class="cover" hidden aria-label="从头播放 · 在窄过道里从滚筒掏出一抱衣服"><span></span></button>
+<b>R19　洗护 · 探入</b><time>25.8 s</time></div>
+<div class="body">
+<h2><a href="#R19">在窄过道里从滚筒掏出一抱衣服</a></h2>
+<p>抽屉柜和机门夹住站位。看人如何在原地屈膝、把衣物收拢，再带着它们退出。</p>
+<div class="steps"><a class="cue" data-t="4.1" href="#R19-4.1"><img loading="lazy" src="reach/R19-1.jpg" alt=""><time>04.1 s</time>拉开机门</a><a class="cue" data-t="11.3" href="#R19-11.3"><img loading="lazy" src="reach/R19-2.jpg" alt=""><time>11.3 s</time>低头探入</a><a class="cue" data-t="19.8" href="#R19-19.8"><img loading="lazy" src="reach/R19-3.jpg" alt=""><time>19.8 s</time>抱衣退回</a></div>
+<div class="bottom"><span>机内抓握被挡</span><a aria-label="查看 R19 片源" href="https://www.pexels.com/video/girl-removing-the-clothes-in-washing-machine-7086407/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R19.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="越过" data-room="起居" data-batch="new" id="R31">
+<div class="media">
+<video src="reach/R31.mp4" poster="reach/R31.jpg" controls muted playsinline preload="none" aria-label="从沙发起身，探向茶几上的果盘"></video>
+<button class="cover" hidden aria-label="从头播放 · 从沙发起身，探向茶几上的果盘"><span></span></button>
+<b>R31　起居 · 越过</b><time>13.6 s</time></div>
+<div class="body">
+<h2><a href="#R31">从沙发起身，探向茶几上的果盘</a></h2>
+<p>沙发和茶几之间只够站下一个人。一手留在扶手上，另一手沿桌沿摸到盘边。</p>
+<div class="steps"><a class="cue" data-t="3.6" href="#R31-3.6"><img loading="lazy" src="reach/R31-1.jpg" alt=""><time>03.6 s</time>前倾起身</a><a class="cue" data-t="6.3" href="#R31-6.3"><img loading="lazy" src="reach/R31-2.jpg" alt=""><time>06.3 s</time>摸到桌沿</a><a class="cue" data-t="8.0" href="#R31-8"><img loading="lazy" src="reach/R31-3.jpg" alt=""><time>08.0 s</time>伸到盘边</a></div>
+<div class="bottom"><span>站位可见</span><a aria-label="查看 R31 片源" href="https://www.pexels.com/video/7171531/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R31.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="低处" data-room="起居" data-batch="new" id="R15">
+<div class="media">
+<video src="reach/R15.mp4" poster="reach/R15.jpg" controls muted playsinline preload="none" aria-label="走到门口，折返去够矮柜上的小物"></video>
+<button class="cover" hidden aria-label="从头播放 · 走到门口，折返去够矮柜上的小物"><span></span></button>
+<b>R15　起居 · 低处</b><time>17.1 s</time></div>
+<div class="body">
+<h2><a href="#R15">走到门口，折返去够矮柜上的小物</a></h2>
+<p>脚留在过道，手越过柜角向盆栽旁伸。小物很小，可观察重心如何前移再收回。</p>
+<div class="steps"><a class="cue" data-t="6.8" href="#R15-6.8"><img loading="lazy" src="reach/R15-1.jpg" alt=""><time>06.8 s</time>推门</a><a class="cue" data-t="9.4" href="#R15-9.4"><img loading="lazy" src="reach/R15-2.jpg" alt=""><time>09.4 s</time>侧跨探身</a><a class="cue" data-t="11.4" href="#R15-11.4"><img loading="lazy" src="reach/R15-3.jpg" alt=""><time>11.4 s</time>直起转身</a></div>
+<div class="bottom"><span>站位可见</span><a aria-label="查看 R15 片源" href="https://www.pexels.com/video/7986201/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R15.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="高处" data-room="书架" data-batch="new" id="R24">
+<div class="media">
+<video src="reach/R24.mp4" poster="reach/R24.jpg" controls muted playsinline preload="none" aria-label="单臂托住一摞书，另一手向高层取书"></video>
+<button class="cover" hidden aria-label="从头播放 · 单臂托住一摞书，另一手向高层取书"><span></span></button>
+<b>R24　书架 · 高处</b><time>41.8 s</time></div>
+<div class="body">
+<h2><a href="#R24">单臂托住一摞书，另一手向高层取书</a></h2>
+<p>一边抱书一边沿书架移动。叠书占了胸前空间，看取书的手怎样从外侧回到书堆上方。</p>
+<div class="steps"><a class="cue" data-t="5.9" href="#R24-5.9"><img loading="lazy" src="reach/R24-1.jpg" alt=""><time>05.9 s</time>侧向抽书</a><a class="cue" data-t="23.7" href="#R24-23.7"><img loading="lazy" src="reach/R24-2.jpg" alt=""><time>23.7 s</time>取出蓝书</a><a class="cue" data-t="35.5" href="#R24-35.5"><img loading="lazy" src="reach/R24-3.jpg" alt=""><time>35.5 s</time>伸向高层</a></div>
+<div class="bottom"><span>脚部出画</span><a aria-label="查看 R24 片源" href="https://www.pexels.com/video/a-woman-getting-bunch-of-books-from-the-shelf-9198166/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R24.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="低处" data-room="收纳" data-batch="new" id="R33">
+<div class="media">
+<video src="reach/R33.mp4" poster="reach/R33.jpg" controls muted playsinline preload="none" aria-label="从挂杆取下衣物，叠好放进地上的箱子"></video>
+<button class="cover" hidden aria-label="从头播放 · 从挂杆取下衣物，叠好放进地上的箱子"><span></span></button>
+<b>R33　收纳 · 低处</b><time>15.7 s</time></div>
+<div class="body">
+<h2><a href="#R33">从挂杆取下衣物，叠好放进地上的箱子</a></h2>
+<p>挂杆在肩上，箱子在脚前。衣物从衣架上取下后贴近身体，等蹲下才向箱内伸手。</p>
+<div class="steps"><a class="cue" data-t="1.8" href="#R33-1.8"><img loading="lazy" src="reach/R33-1.jpg" alt=""><time>01.8 s</time>抬手摘衣</a><a class="cue" data-t="8.8" href="#R33-8.8"><img loading="lazy" src="reach/R33-2.jpg" alt=""><time>08.8 s</time>折好衣物</a><a class="cue" data-t="13.9" href="#R33-13.9"><img loading="lazy" src="reach/R33-3.jpg" alt=""><time>13.9 s</time>下蹲入箱</a></div>
+<div class="bottom"><span>下蹲时脚部出画</span><a aria-label="查看 R33 片源" href="https://www.pexels.com/video/woman-folding-a-coat-and-putting-it-inside-a-luggage-9141950/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R33.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="高处" data-room="书架" data-batch="new" id="R20">
+<div class="media">
+<video src="reach/R20.mp4" data-poster="reach/R20.jpg" controls muted playsinline preload="none" aria-label="从身后托高孩子，够到最高一格"></video>
+<button class="cover" hidden aria-label="从头播放 · 从身后托高孩子，够到最高一格"><span></span></button>
+<b>R20　书架 · 高处</b><time>25.6 s</time></div>
+<div class="body">
+<h2><a href="#R20">从身后托高孩子，够到最高一格</a></h2>
+<p>同一格书架前，先独自试够，再由另一人托高。比较两次手臂能伸进层板多深。</p>
+<div class="steps"><a class="cue" data-t="3.5" href="#R20-3.5"><img loading="lazy" src="reach/R20-1.jpg" alt=""><time>03.5 s</time>踮脚上够</a><a class="cue" data-t="8.8" href="#R20-8.8"><img loading="lazy" src="reach/R20-2.jpg" alt=""><time>08.8 s</time>托起取书</a><a class="cue" data-t="14.4" href="#R20-14.4"><img loading="lazy" src="reach/R20-3.jpg" alt=""><time>14.4 s</time>带书落地</a></div>
+<div class="bottom"><span>双人站位可见</span><a aria-label="查看 R20 片源" href="https://www.pexels.com/video/8122893/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R20.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="越过" data-room="厨房" data-batch="new" id="R21">
+<div class="media">
+<video src="reach/R21.mp4" data-poster="reach/R21.jpg" controls muted playsinline preload="none" aria-label="两人让开炉门，把烤盘端回岛台"></video>
+<button class="cover" hidden aria-label="从头播放 · 两人让开炉门，把烤盘端回岛台"><span></span></button>
+<b>R21　厨房 · 越过</b><time>28.6 s</time></div>
+<div class="body">
+<h2><a href="#R21">两人让开炉门，把烤盘端回岛台</a></h2>
+<p>炉门朝过道打开，两人分站左右。留意端盘的人如何先向后退，再转向身前的桌面。</p>
+<div class="steps"><a class="cue" data-t="4.1" href="#R21-4.1"><img loading="lazy" src="reach/R21-1.jpg" alt=""><time>04.1 s</time>放下炉门</a><a class="cue" data-t="10.3" href="#R21-10.3"><img loading="lazy" src="reach/R21-2.jpg" alt=""><time>10.3 s</time>弯腰接盘</a><a class="cue" data-t="18.7" href="#R21-18.7"><img loading="lazy" src="reach/R21-3.jpg" alt=""><time>18.7 s</time>转身落盘</a></div>
+<div class="bottom"><span>双人站位可见</span><a aria-label="查看 R21 片源" href="https://www.pexels.com/video/8488226/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R21.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="探入" data-room="收纳" data-batch="new" id="R22">
+<div class="media">
+<video src="reach/R22.mp4" data-poster="reach/R22.jpg" controls muted playsinline preload="none" aria-label="从藤筐旁的窄格里抽出一摞布草"></video>
+<button class="cover" hidden aria-label="从头播放 · 从藤筐旁的窄格里抽出一摞布草"><span></span></button>
+<b>R22　收纳 · 探入</b><time>12.0 s</time></div>
+<div class="body">
+<h2><a href="#R22">从藤筐旁的窄格里抽出一摞布草</a></h2>
+<p>两边是叠好的布草和藤筐。先从缝里托起一摞，再往胸前平移，离开层板后转身。</p>
+<div class="steps"><a class="cue" data-t="2.5" href="#R22-2.5"><img loading="lazy" src="reach/R22-1.jpg" alt=""><time>02.5 s</time>伸向中层</a><a class="cue" data-t="5.5" href="#R22-5.5"><img loading="lazy" src="reach/R22-2.jpg" alt=""><time>05.5 s</time>两手托住</a><a class="cue" data-t="8.1" href="#R22-8.1"><img loading="lazy" src="reach/R22-3.jpg" alt=""><time>08.1 s</time>抱出转身</a></div>
+<div class="bottom"><span>下肢出画</span><a aria-label="查看 R22 片源" href="https://www.pexels.com/video/man-looking-for-towels-4327210/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R22.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="低处" data-room="洗护" data-batch="new" id="R23">
+<div class="media">
+<video src="reach/R23.mp4" data-poster="reach/R23.jpg" controls muted playsinline preload="none" aria-label="从脚边的篮子取衣物，送入上开式洗衣机"></video>
+<button class="cover" hidden aria-label="从头播放 · 从脚边的篮子取衣物，送入上开式洗衣机"><span></span></button>
+<b>R23　洗护 · 低处</b><time>29.7 s</time></div>
+<div class="body">
+<h2><a href="#R23">从脚边的篮子取衣物，送入上开式洗衣机</a></h2>
+<p>成人跟着孩子一起降低身体，再把孩子托到机口上方。对照衣篮和机器两处的手臂高度。</p>
+<div class="steps"><a class="cue" data-t="8.4" href="#R23-8.4"><img loading="lazy" src="reach/R23-1.jpg" alt=""><time>08.4 s</time>俯身取衣</a><a class="cue" data-t="13.1" href="#R23-13.1"><img loading="lazy" src="reach/R23-2.jpg" alt=""><time>13.1 s</time>抬高递送</a><a class="cue" data-t="17.3" href="#R23-17.3"><img loading="lazy" src="reach/R23-3.jpg" alt=""><time>17.3 s</time>回到低处</a></div>
+<div class="bottom"><span>成人协助</span><a aria-label="查看 R23 片源" href="https://www.pexels.com/video/7676995/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R23.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="越过" data-room="厨房" data-batch="new" id="R25">
+<div class="media">
+<video src="reach/R25.mp4" data-poster="reach/R25.jpg" controls muted playsinline preload="none" aria-label="扶着中层烤箱门，单手推进烤盘"></video>
+<button class="cover" hidden aria-label="从头播放 · 扶着中层烤箱门，单手推进烤盘"><span></span></button>
+<b>R25　厨房 · 越过</b><time>11.0 s</time></div>
+<div class="body">
+<h2><a href="#R25">扶着中层烤箱门，单手推进烤盘</a></h2>
+<p>圆桌在身后，炉门在身前。手肘先略微外张，让烤盘能水平经过门板。</p>
+<div class="steps"><a class="cue" data-t="1.6" href="#R25-1.6"><img loading="lazy" src="reach/R25-1.jpg" alt=""><time>01.6 s</time>拉开门</a><a class="cue" data-t="3.5" href="#R25-3.5"><img loading="lazy" src="reach/R25-2.jpg" alt=""><time>03.5 s</time>平送烤盘</a><a class="cue" data-t="6.2" href="#R25-6.2"><img loading="lazy" src="reach/R25-3.jpg" alt=""><time>06.2 s</time>抬手合门</a></div>
+<div class="bottom"><span>腰部以上</span><a aria-label="查看 R25 片源" href="https://www.pexels.com/video/6248240/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R25.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="低处" data-room="洗护" data-batch="new" id="R26">
+<div class="media">
+<video src="reach/R26.mp4" data-poster="reach/R26.jpg" controls muted playsinline preload="none" aria-label="站在小凳上，向侧下方的衣篮取衣"></video>
+<button class="cover" hidden aria-label="从头播放 · 站在小凳上，向侧下方的衣篮取衣"><span></span></button>
+<b>R26　洗护 · 低处</b><time>21.8 s</time></div>
+<div class="body">
+<h2><a href="#R26">站在小凳上，向侧下方的衣篮取衣</a></h2>
+<p>脚一直留在凳面上。比较手伸进机口和够侧边篮子时，躯干朝向怎样改变。</p>
+<div class="steps"><a class="cue" data-t="2.1" href="#R26-2.1"><img loading="lazy" src="reach/R26-1.jpg" alt=""><time>02.1 s</time>俯进机口</a><a class="cue" data-t="6.0" href="#R26-6"><img loading="lazy" src="reach/R26-2.jpg" alt=""><time>06.0 s</time>侧弯下探</a><a class="cue" data-t="9.4" href="#R26-9.4"><img loading="lazy" src="reach/R26-3.jpg" alt=""><time>09.4 s</time>回送衣物</a></div>
+<div class="bottom"><span>站位可见</span><a aria-label="查看 R26 片源" href="https://www.pexels.com/video/4555174/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R26.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="探入" data-room="收纳" data-batch="new" id="R27">
+<div class="media">
+<video src="reach/R27.mp4" data-poster="reach/R27.jpg" controls muted playsinline preload="none" aria-label="拉开矮柜抽屉，双手取出小盒"></video>
+<button class="cover" hidden aria-label="从头播放 · 拉开矮柜抽屉，双手取出小盒"><span></span></button>
+<b>R27　收纳 · 探入</b><time>23.0 s</time></div>
+<div class="body">
+<h2><a href="#R27">拉开矮柜抽屉，双手取出小盒</a></h2>
+<p>先向后让出抽屉行程，再把手从前板上方探进去。盒子提起后才收肘。</p>
+<div class="steps"><a class="cue" data-t="2.1" href="#R27-2.1"><img loading="lazy" src="reach/R27-1.jpg" alt=""><time>02.1 s</time>拉出抽屉</a><a class="cue" data-t="5.6" href="#R27-5.6"><img loading="lazy" src="reach/R27-2.jpg" alt=""><time>05.6 s</time>伸手入内</a><a class="cue" data-t="9.6" href="#R27-9.6"><img loading="lazy" src="reach/R27-3.jpg" alt=""><time>09.6 s</time>托出小盒</a></div>
+<div class="bottom"><span>柜内局部遮挡</span><a aria-label="查看 R27 片源" href="https://www.pexels.com/video/6817202/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R27.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="探入" data-room="洗护" data-batch="new" id="R28">
+<div class="media">
+<video src="reach/R28.mp4" data-poster="reach/R28.jpg" controls muted playsinline preload="none" aria-label="在打开的机门旁接衣，再探入滚筒"></video>
+<button class="cover" hidden aria-label="从头播放 · 在打开的机门旁接衣，再探入滚筒"><span></span></button>
+<b>R28　洗护 · 探入</b><time>10.0 s</time></div>
+<div class="body">
+<h2><a href="#R28">在打开的机门旁接衣，再探入滚筒</a></h2>
+<p>人站在门的一旁，身体从同伴转向圆形机口。看手离开滚筒后怎样重新接衣。</p>
+<div class="steps"><a class="cue" data-t="0.8" href="#R28-0.8"><img loading="lazy" src="reach/R28-1.jpg" alt=""><time>00.8 s</time>接近机口</a><a class="cue" data-t="2.9" href="#R28-2.9"><img loading="lazy" src="reach/R28-2.jpg" alt=""><time>02.9 s</time>俯身递入</a><a class="cue" data-t="6.6" href="#R28-6.6"><img loading="lazy" src="reach/R28-3.jpg" alt=""><time>06.6 s</time>再接衣物</a></div>
+<div class="bottom"><span>双人局部遮挡</span><a aria-label="查看 R28 片源" href="https://www.pexels.com/video/7940871/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R28.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="探入" data-room="厨房" data-batch="new" id="R29">
+<div class="media">
+<video src="reach/R29.mp4" data-poster="reach/R29.jpg" controls muted playsinline preload="none" aria-label="一手拉住冰箱门，一手把蛋糕放进去"></video>
+<button class="cover" hidden aria-label="从头播放 · 一手拉住冰箱门，一手把蛋糕放进去"><span></span></button>
+<b>R29　厨房 · 探入</b><time>12.0 s</time></div>
+<div class="body">
+<h2><a href="#R29">一手拉住冰箱门，一手把蛋糕放进去</a></h2>
+<p>门上的置物格跟随门扇向外移。先托稳盛器，再探进侧面开口，等手完全退出才合门。</p>
+<div class="steps"><a class="cue" data-t="1.6" href="#R29-1.6"><img loading="lazy" src="reach/R29-1.jpg" alt=""><time>01.6 s</time>开门</a><a class="cue" data-t="4.5" href="#R29-4.5"><img loading="lazy" src="reach/R29-2.jpg" alt=""><time>04.5 s</time>举盘前送</a><a class="cue" data-t="8.3" href="#R29-8.3"><img loading="lazy" src="reach/R29-3.jpg" alt=""><time>08.3 s</time>收臂合门</a></div>
+<div class="bottom"><span>箱内落点被挡</span><a aria-label="查看 R29 片源" href="https://www.pexels.com/video/7525448/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R29.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="低处" data-room="储物" data-batch="new" id="R30">
+<div class="media">
+<video src="reach/R30.mp4" data-poster="reach/R30.jpg" controls muted playsinline preload="none" aria-label="在木架的下两格之间试放花盆"></video>
+<button class="cover" hidden aria-label="从头播放 · 在木架的下两格之间试放花盆"><span></span></button>
+<b>R30　储物 · 低处</b><time>10.0 s</time></div>
+<div class="body">
+<h2><a href="#R30">在木架的下两格之间试放花盆</a></h2>
+<p>上方层板挡住直接上提的路线。双手先转动盆身，再把它移向更低的一格。</p>
+<div class="steps"><a class="cue" data-t="1.2" href="#R30-1.2"><img loading="lazy" src="reach/R30-1.jpg" alt=""><time>01.2 s</time>托盆靠近</a><a class="cue" data-t="4.2" href="#R30-4.2"><img loading="lazy" src="reach/R30-2.jpg" alt=""><time>04.2 s</time>转动盆口</a><a class="cue" data-t="8.5" href="#R30-8.5"><img loading="lazy" src="reach/R30-3.jpg" alt=""><time>08.5 s</time>俯身下移</a></div>
+<div class="bottom"><span>脚部出画</span><a aria-label="查看 R30 片源" href="https://www.pexels.com/video/9412044/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R30.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="越过" data-room="厨房" data-batch="new" id="R32">
+<div class="media">
+<video src="reach/R32.mp4" data-poster="reach/R32.jpg" controls muted playsinline preload="none" aria-label="从烤箱取出烤盘，绕到桌边放下"></video>
+<button class="cover" hidden aria-label="从头播放 · 从烤箱取出烤盘，绕到桌边放下"><span></span></button>
+<b>R32　厨房 · 越过</b><time>18.8 s</time></div>
+<div class="body">
+<h2><a href="#R32">从烤箱取出烤盘，绕到桌边放下</a></h2>
+<p>桌旁还有一个孩子。先使烤盘离开炉门正上方，再转身把它落到桌面。</p>
+<div class="steps"><a class="cue" data-t="1.5" href="#R32-1.5"><img loading="lazy" src="reach/R32-1.jpg" alt=""><time>01.5 s</time>靠近炉口</a><a class="cue" data-t="4.7" href="#R32-4.7"><img loading="lazy" src="reach/R32-2.jpg" alt=""><time>04.7 s</time>弯腰接盘</a><a class="cue" data-t="8.5" href="#R32-8.5"><img loading="lazy" src="reach/R32-3.jpg" alt=""><time>08.5 s</time>转向桌面</a></div>
+<div class="bottom"><span>前景挡腿</span><a aria-label="查看 R32 片源" href="https://www.pexels.com/video/3992462/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R32.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="高处" data-room="厨房" data-batch="new" id="R34">
+<div class="media">
+<video src="reach/R34.mp4" data-poster="reach/R34.jpg" controls muted playsinline preload="none" aria-label="隔着料理台，往返吊柜和桌边取用器皿"></video>
+<button class="cover" hidden aria-label="从头播放 · 隔着料理台，往返吊柜和桌边取用器皿"><span></span></button>
+<b>R34　厨房 · 高处</b><time>35.4 s</time></div>
+<div class="body">
+<h2><a href="#R34">隔着料理台，往返吊柜和桌边取用器皿</a></h2>
+<p>柜门打开后，台面仍隔在身前。看她往返时怎样改变站位，把高处的物件降到桌面。</p>
+<div class="steps"><a class="cue" data-t="4.3" href="#R34-4.3"><img loading="lazy" src="reach/R34-1.jpg" alt=""><time>04.3 s</time>靠近吊柜</a><a class="cue" data-t="19.9" href="#R34-19.9"><img loading="lazy" src="reach/R34-2.jpg" alt=""><time>19.9 s</time>抬手探入</a><a class="cue" data-t="29.9" href="#R34-29.9"><img loading="lazy" src="reach/R34-3.jpg" alt=""><time>29.9 s</time>转回桌边</a></div>
+<div class="bottom"><span>台面挡腿</span><a aria-label="查看 R34 片源" href="https://www.pexels.com/video/8176159/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R34.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="探入" data-room="洗护" data-batch="new" id="R35">
+<div class="media">
+<video src="reach/R35.mp4" data-poster="reach/R35.jpg" controls muted playsinline preload="none" aria-label="从侧面接近滚筒，把大件布草转到推车"></video>
+<button class="cover" hidden aria-label="从头播放 · 从侧面接近滚筒，把大件布草转到推车"><span></span></button>
+<b>R35　洗护 · 探入</b><time>24.2 s</time></div>
+<div class="body">
+<h2><a href="#R35">从侧面接近滚筒，把大件布草转到推车</a></h2>
+<p>机门和推车同时向外占位。看两人站在车的哪一侧，以及成团布草怎样经过车沿。</p>
+<div class="steps"><a class="cue" data-t="4.6" href="#R35-4.6"><img loading="lazy" src="reach/R35-1.jpg" alt=""><time>04.6 s</time>站到机侧</a><a class="cue" data-t="10.7" href="#R35-10.7"><img loading="lazy" src="reach/R35-2.jpg" alt=""><time>10.7 s</time>拉开机门</a><a class="cue" data-t="17.2" href="#R35-17.2"><img loading="lazy" src="reach/R35-3.jpg" alt=""><time>17.2 s</time>接出布草</a></div>
+<div class="bottom"><span>双人远景</span><a aria-label="查看 R35 片源" href="https://www.pexels.com/video/man-and-woman-removing-clothes-in-washing-machine-8756819/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R35.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="低处" data-room="起居" data-batch="new" id="R36">
+<div class="media">
+<video src="reach/R36.mp4" data-poster="reach/R36.jpg" controls muted playsinline preload="none" aria-label="在床脚旁弯腰，从纸箱里取书"></video>
+<button class="cover" hidden aria-label="从头播放 · 在床脚旁弯腰，从纸箱里取书"><span></span></button>
+<b>R36　起居 · 低处</b><time>16.9 s</time></div>
+<div class="body">
+<h2><a href="#R36">在床脚旁弯腰，从纸箱里取书</a></h2>
+<p>纸箱贴着墙，另一人站在旁边。留意怎样错开脚步，在箱口上方把书转向身体。</p>
+<div class="steps"><a class="cue" data-t="1.7" href="#R36-1.7"><img loading="lazy" src="reach/R36-1.jpg" alt=""><time>01.7 s</time>探到箱里</a><a class="cue" data-t="6.8" href="#R36-6.8"><img loading="lazy" src="reach/R36-2.jpg" alt=""><time>06.8 s</time>向外抽书</a><a class="cue" data-t="11.8" href="#R36-11.8"><img loading="lazy" src="reach/R36-3.jpg" alt=""><time>11.8 s</time>起身收书</a></div>
+<div class="bottom"><span>双人站位可见</span><a aria-label="查看 R36 片源" href="https://www.pexels.com/video/5501222/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R36.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="越过" data-room="厨房" data-batch="new" id="R38">
+<div class="media">
+<video src="reach/R38.mp4" data-poster="reach/R38.jpg" controls muted playsinline preload="none" aria-label="端盘转向矮炉，俯身送进下层"></video>
+<button class="cover" hidden aria-label="从头播放 · 端盘转向矮炉，俯身送进下层"><span></span></button>
+<b>R38　厨房 · 越过</b><time>26.4 s</time></div>
+<div class="body">
+<h2><a href="#R38">端盘转向矮炉，俯身送进下层</a></h2>
+<p>一边托着盘子一边让开炉门。对照桌面和炉架高度，留意屈膝、弯腰和送腕的顺序。</p>
+<div class="steps"><a class="cue" data-t="9.3" href="#R38-9.3"><img loading="lazy" src="reach/R38-1.jpg" alt=""><time>09.3 s</time>端盘离桌</a><a class="cue" data-t="13.2" href="#R38-13.2"><img loading="lazy" src="reach/R38-2.jpg" alt=""><time>13.2 s</time>扶门前倾</a><a class="cue" data-t="17.2" href="#R38-17.2"><img loading="lazy" src="reach/R38-3.jpg" alt=""><time>17.2 s</time>向里送盘</a></div>
+<div class="bottom"><span>全身侧后方</span><a aria-label="查看 R38 片源" href="https://www.pexels.com/video/6264512/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R38.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="探入" data-room="储物" data-batch="new" id="R39">
+<div class="media">
+<video src="reach/R39.mp4" data-poster="reach/R39.jpg" controls muted playsinline preload="none" aria-label="从玻璃冷柜里取出长花束"></video>
+<button class="cover" hidden aria-label="从头播放 · 从玻璃冷柜里取出长花束"><span></span></button>
+<b>R39　储物 · 探入</b><time>12.4 s</time></div>
+<div class="body">
+<h2><a href="#R39">从玻璃冷柜里取出长花束</a></h2>
+<p>人留在门侧。花束很长，看包装尖端如何先抬起、越过把手，再转到胸前。</p>
+<div class="steps"><a class="cue" data-t="1.3" href="#R39-1.3"><img loading="lazy" src="reach/R39-1.jpg" alt=""><time>01.3 s</time>打开柜门</a><a class="cue" data-t="3.8" href="#R39-3.8"><img loading="lazy" src="reach/R39-2.jpg" alt=""><time>03.8 s</time>探向深处</a><a class="cue" data-t="5.5" href="#R39-5.5"><img loading="lazy" src="reach/R39-3.jpg" alt=""><time>05.5 s</time>举出花束</a></div>
+<div class="bottom"><span>上身侧面</span><a aria-label="查看 R39 片源" href="https://www.pexels.com/video/a-woman-getting-a-bouquet-of-flowers-from-the-fridge-5404702/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R39.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="高处" data-room="厨房" data-batch="new" id="R40">
+<div class="media">
+<video src="reach/R40.mp4" data-poster="reach/R40.jpg" controls muted playsinline preload="none" aria-label="隔着摆满餐具的台面取酒瓶"></video>
+<button class="cover" hidden aria-label="从头播放 · 隔着摆满餐具的台面取酒瓶"><span></span></button>
+<b>R40　厨房 · 高处</b><time>09.1 s</time></div>
+<div class="body">
+<h2><a href="#R40">隔着摆满餐具的台面取酒瓶</a></h2>
+<p>瓶子横放在转角层架上。看手臂斜着越过杯盏，瓶身出架后再立起来。</p>
+<div class="steps"><a class="cue" data-t="1.4" href="#R40-1.4"><img loading="lazy" src="reach/R40-1.jpg" alt=""><time>01.4 s</time>伸向架内</a><a class="cue" data-t="4.1" href="#R40-4.1"><img loading="lazy" src="reach/R40-2.jpg" alt=""><time>04.1 s</time>转动瓶颈</a><a class="cue" data-t="6.2" href="#R40-6.2"><img loading="lazy" src="reach/R40-3.jpg" alt=""><time>06.2 s</time>收回转身</a></div>
+<div class="bottom"><span>台面挡腿</span><a aria-label="查看 R40 片源" href="https://www.pexels.com/video/woman-taking-a-bottle-of-wine-7315103/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R40.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="低处" data-room="收纳" data-batch="new" id="R41">
+<div class="media">
+<video src="reach/R41.mp4" data-poster="reach/R41.jpg" controls muted playsinline preload="none" aria-label="从衣柜摘下长裤，俯身收进行李箱"></video>
+<button class="cover" hidden aria-label="从头播放 · 从衣柜摘下长裤，俯身收进行李箱"><span></span></button>
+<b>R41　收纳 · 低处</b><time>16.8 s</time></div>
+<div class="body">
+<h2><a href="#R41">从衣柜摘下长裤，俯身收进行李箱</a></h2>
+<p>先把衣架让出，随后把长裤收到身前。接近箱子时，手臂跟着躯干一起降低。</p>
+<div class="steps"><a class="cue" data-t="1.4" href="#R41-1.4"><img loading="lazy" src="reach/R41-1.jpg" alt=""><time>01.4 s</time>抬臂取衣</a><a class="cue" data-t="10.3" href="#R41-10.3"><img loading="lazy" src="reach/R41-2.jpg" alt=""><time>10.3 s</time>折叠长裤</a><a class="cue" data-t="13.3" href="#R41-13.3"><img loading="lazy" src="reach/R41-3.jpg" alt=""><time>13.3 s</time>俯身放下</a></div>
+<div class="bottom"><span>箱内局部出画</span><a aria-label="查看 R41 片源" href="https://www.pexels.com/video/9141952/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R41.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="探入" data-room="厨房" data-batch="new" id="R42">
+<div class="media">
+<video src="reach/R42.mp4" data-poster="reach/R42.jpg" controls muted playsinline preload="none" aria-label="推开木柜滑门，从上层取玻璃杯"></video>
+<button class="cover" hidden aria-label="从头播放 · 推开木柜滑门，从上层取玻璃杯"><span></span></button>
+<b>R42　厨房 · 探入</b><time>14.3 s</time></div>
+<div class="body">
+<h2><a href="#R42">推开木柜滑门，从上层取玻璃杯</a></h2>
+<p>下层放着碗碟。看手怎样从仅打开一半的柜口伸进上格，先退出手臂，再把门推回。</p>
+<div class="steps"><a class="cue" data-t="2.3" href="#R42-2.3"><img loading="lazy" src="reach/R42-1.jpg" alt=""><time>02.3 s</time>推开滑门</a><a class="cue" data-t="6.1" href="#R42-6.1"><img loading="lazy" src="reach/R42-2.jpg" alt=""><time>06.1 s</time>抬臂取杯</a><a class="cue" data-t="9.3" href="#R42-9.3"><img loading="lazy" src="reach/R42-3.jpg" alt=""><time>09.3 s</time>收杯关门</a></div>
+<div class="bottom"><span>头顶出画</span><a aria-label="查看 R42 片源" href="https://www.pexels.com/video/person-getting-a-glass-inside-a-cabinet-7303639/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R42.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="越过" data-room="起居" data-batch="new" id="R43">
+<div class="media">
+<video src="reach/R43.mp4" data-poster="reach/R43.jpg" controls muted playsinline preload="none" aria-label="跪坐在纸箱旁，越过箱盖取物"></video>
+<button class="cover" hidden aria-label="从头播放 · 跪坐在纸箱旁，越过箱盖取物"><span></span></button>
+<b>R43　起居 · 越过</b><time>24.4 s</time></div>
+<div class="body">
+<h2><a href="#R43">跪坐在纸箱旁，越过箱盖取物</a></h2>
+<p>两人各占一侧。对比展开盖板前后的手臂走向，尤其是肘部怎样绕开立起的箱盖。</p>
+<div class="steps"><a class="cue" data-t="3.1" href="#R43-3.1"><img loading="lazy" src="reach/R43-1.jpg" alt=""><time>03.1 s</time>向外折盖</a><a class="cue" data-t="10.4" href="#R43-10.4"><img loading="lazy" src="reach/R43-2.jpg" alt=""><time>10.4 s</time>低头下探</a><a class="cue" data-t="19.4" href="#R43-19.4"><img loading="lazy" src="reach/R43-3.jpg" alt=""><time>19.4 s</time>移动物件</a></div>
+<div class="bottom"><span>顶视双人</span><a aria-label="查看 R43 片源" href="https://www.pexels.com/video/4569927/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R43.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="低处" data-room="厨房" data-batch="new" id="R44">
+<div class="media">
+<video src="reach/R44.mp4" data-poster="reach/R44.jpg" controls muted playsinline preload="none" aria-label="侧身将盘子放入低位洗碗机"></video>
+<button class="cover" hidden aria-label="从头播放 · 侧身将盘子放入低位洗碗机"><span></span></button>
+<b>R44　厨房 · 低处</b><time>28.1 s</time></div>
+<div class="body">
+<h2><a href="#R44">侧身将盘子放入低位洗碗机</a></h2>
+<p>另一人从侧面递盘。手先抬过碗篮边缘再下落，腰背跟着盘子向前送。</p>
+<div class="steps"><a class="cue" data-t="1.2" href="#R44-1.2"><img loading="lazy" src="reach/R44-1.jpg" alt=""><time>01.2 s</time>接过餐盘</a><a class="cue" data-t="7.8" href="#R44-7.8"><img loading="lazy" src="reach/R44-2.jpg" alt=""><time>07.8 s</time>弯腰放盘</a><a class="cue" data-t="20.4" href="#R44-20.4"><img loading="lazy" src="reach/R44-3.jpg" alt=""><time>20.4 s</time>回身再接</a></div>
+<div class="bottom"><span>下肢出画</span><a aria-label="查看 R44 片源" href="https://www.pexels.com/video/6248179/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R44.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="低处" data-room="起居" data-batch="new" id="R45">
+<div class="media">
+<video src="reach/R45.mp4" data-poster="reach/R45.jpg" controls muted playsinline preload="none" aria-label="走到沙发边，俯身把食物倒进地上的碗"></video>
+<button class="cover" hidden aria-label="从头播放 · 走到沙发边，俯身把食物倒进地上的碗"><span></span></button>
+<b>R45　起居 · 低处</b><time>16.5 s</time></div>
+<div class="body">
+<h2><a href="#R45">走到沙发边，俯身把食物倒进地上的碗</a></h2>
+<p>碗紧靠沙发前沿。观察脚停在哪里，身体怎样向前折，手里的容器怎样降到碗口上方。</p>
+<div class="steps"><a class="cue" data-t="5.7" href="#R45-5.7"><img loading="lazy" src="reach/R45-1.jpg" alt=""><time>05.7 s</time>靠近碗边</a><a class="cue" data-t="9.3" href="#R45-9.3"><img loading="lazy" src="reach/R45-2.jpg" alt=""><time>09.3 s</time>俯身下放</a><a class="cue" data-t="12.1" href="#R45-12.1"><img loading="lazy" src="reach/R45-3.jpg" alt=""><time>12.1 s</time>收手直起</a></div>
+<div class="bottom"><span>站位可见</span><a aria-label="查看 R45 片源" href="https://www.pexels.com/video/8433823/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R45.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="低处" data-room="起居" data-batch="new" id="R46">
+<div class="media">
+<video src="reach/R46.mp4" data-poster="reach/R46.jpg" controls muted playsinline preload="none" aria-label="跪在壁炉外，将木柴送进炉膛"></video>
+<button class="cover" hidden aria-label="从头播放 · 跪在壁炉外，将木柴送进炉膛"><span></span></button>
+<b>R46　起居 · 低处</b><time>18.0 s</time></div>
+<div class="body">
+<h2><a href="#R46">跪在壁炉外，将木柴送进炉膛</a></h2>
+<p>膝盖留在壁炉前。手从炉框下方探进，调整木柴时肩部随之降低。</p>
+<div class="steps"><a class="cue" data-t="1.9" href="#R46-1.9"><img loading="lazy" src="reach/R46-1.jpg" alt=""><time>01.9 s</time>贴近炉口</a><a class="cue" data-t="7.5" href="#R46-7.5"><img loading="lazy" src="reach/R46-2.jpg" alt=""><time>07.5 s</time>向内送柴</a><a class="cue" data-t="15.2" href="#R46-15.2"><img loading="lazy" src="reach/R46-3.jpg" alt=""><time>15.2 s</time>调整位置</a></div>
+<div class="bottom"><span>炉内偏暗</span><a aria-label="查看 R46 片源" href="https://www.pexels.com/video/woman-putting-wood-log-in-fireplace-6607114/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R46.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="高处" data-room="厨房" data-batch="new" id="R47">
+<div class="media">
+<video src="reach/R47.mp4" data-poster="reach/R47.jpg" controls muted playsinline preload="none" aria-label="拉开吊柜，把白盘取到身前"></video>
+<button class="cover" hidden aria-label="从头播放 · 拉开吊柜，把白盘取到身前"><span></span></button>
+<b>R47　厨房 · 高处</b><time>18.5 s</time></div>
+<div class="body">
+<h2><a href="#R47">拉开吊柜，把白盘取到身前</a></h2>
+<p>柜门迎面打开，身后是操作台。她先侧身，再把白盘水平移出，收回手肘后转身。</p>
+<div class="steps"><a class="cue" data-t="9.7" href="#R47-9.7"><img loading="lazy" src="reach/R47-1.jpg" alt=""><time>09.7 s</time>抬手开柜</a><a class="cue" data-t="12.9" href="#R47-12.9"><img loading="lazy" src="reach/R47-2.jpg" alt=""><time>12.9 s</time>伸进上层</a><a class="cue" data-t="15.7" href="#R47-15.7"><img loading="lazy" src="reach/R47-3.jpg" alt=""><time>15.7 s</time>持盘离开</a></div>
+<div class="bottom"><span>近景跟拍</span><a aria-label="查看 R47 片源" href="https://www.pexels.com/video/woman-in-hijab-getting-a-white-plate-from-the-wooden-cabinet-4912716/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R47.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="探入" data-room="收纳" data-batch="new" id="R48">
+<div class="media">
+<video src="reach/R48.mp4" data-poster="reach/R48.jpg" controls muted playsinline preload="none" aria-label="一手扶着衣柜门，另一手抽出叠衣"></video>
+<button class="cover" hidden aria-label="从头播放 · 一手扶着衣柜门，另一手抽出叠衣"><span></span></button>
+<b>R48　收纳 · 探入</b><time>26.2 s</time></div>
+<div class="body">
+<h2><a href="#R48">一手扶着衣柜门，另一手抽出叠衣</a></h2>
+<p>床铺就在身后，先转肩靠近柜内，双手把衣物托到门外，再腾出一只手关门。</p>
+<div class="steps"><a class="cue" data-t="3.9" href="#R48-3.9"><img loading="lazy" src="reach/R48-1.jpg" alt=""><time>03.9 s</time>侧向打开</a><a class="cue" data-t="11.9" href="#R48-11.9"><img loading="lazy" src="reach/R48-2.jpg" alt=""><time>11.9 s</time>伸手取衣</a><a class="cue" data-t="18.4" href="#R48-18.4"><img loading="lazy" src="reach/R48-3.jpg" alt=""><time>18.4 s</time>衣物出柜</a></div>
+<div class="bottom"><span>腰部以下出画</span><a aria-label="查看 R48 片源" href="https://www.pexels.com/video/woman-taking-out-clothes-from-a-wardrobe-6717421/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R48.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="低处" data-room="厨房" data-batch="new" id="R49">
+<div class="media">
+<video src="reach/R49.mp4" data-poster="reach/R49.jpg" controls muted playsinline preload="none" aria-label="弯下腰，把烤好的食物端出烤箱"></video>
+<button class="cover" hidden aria-label="从头播放 · 弯下腰，把烤好的食物端出烤箱"><span></span></button>
+<b>R49　厨房 · 低处</b><time>12.9 s</time></div>
+<div class="body">
+<h2><a href="#R49">弯下腰，把烤好的食物端出烤箱</a></h2>
+<p>下翻门挡在腰下。两手从盘子两边托住，先沿导轨拉出再把盘子端高。</p>
+<div class="steps"><a class="cue" data-t="2.8" href="#R49-2.8"><img loading="lazy" src="reach/R49-1.jpg" alt=""><time>02.8 s</time>俯身开门</a><a class="cue" data-t="6.6" href="#R49-6.6"><img loading="lazy" src="reach/R49-2.jpg" alt=""><time>06.6 s</time>戴手套探入</a><a class="cue" data-t="10.6" href="#R49-10.6"><img loading="lazy" src="reach/R49-3.jpg" alt=""><time>10.6 s</time>端出烤盘</a></div>
+<div class="bottom"><span>中途镜头推近</span><a aria-label="查看 R49 片源" href="https://www.pexels.com/video/a-man-getting-something-from-the-oven-9058210/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R49.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="探入" data-room="洗护" data-batch="new" id="R50">
+<div class="media">
+<video src="reach/R50.mp4" data-poster="reach/R50.jpg" controls muted playsinline preload="none" aria-label="跪坐在机门旁，伸到滚筒深处接衣物"></video>
+<button class="cover" hidden aria-label="从头播放 · 跪坐在机门旁，伸到滚筒深处接衣物"><span></span></button>
+<b>R50　洗护 · 探入</b><time>10.2 s</time></div>
+<div class="body">
+<h2><a href="#R50">跪坐在机门旁，伸到滚筒深处接衣物</a></h2>
+<p>先接过孩子递来的衣物，再转向低处圆口。注意她保持跪姿时肩膀怎样向机内移动。</p>
+<div class="steps"><a class="cue" data-t="1.8" href="#R50-1.8"><img loading="lazy" src="reach/R50-1.jpg" alt=""><time>01.8 s</time>接住衣物</a><a class="cue" data-t="6.9" href="#R50-6.9"><img loading="lazy" src="reach/R50-2.jpg" alt=""><time>06.9 s</time>侧转身体</a><a class="cue" data-t="9.5" href="#R50-9.5"><img loading="lazy" src="reach/R50-3.jpg" alt=""><time>09.5 s</time>深伸手臂</a></div>
+<div class="bottom"><span>同伴短时遮挡</span><a aria-label="查看 R50 片源" href="https://www.pexels.com/video/boy-removing-clothes-in-washing-machine-7413446/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R50.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="高处" data-room="厨房" data-batch="new" id="R51">
+<div class="media">
+<video src="reach/R51.mp4" data-poster="reach/R51.jpg" controls muted playsinline preload="none" aria-label="双手抬到脸旁，把大碗安放在层架上"></video>
+<button class="cover" hidden aria-label="从头播放 · 双手抬到脸旁，把大碗安放在层架上"><span></span></button>
+<b>R51　厨房 · 高处</b><time>17.6 s</time></div>
+<div class="body">
+<h2><a href="#R51">双手抬到脸旁，把大碗安放在层架上</a></h2>
+<p>碗口和上层板之间余量很小。手指先绕到碗两侧，在同一高度向里推，再放开。</p>
+<div class="steps"><a class="cue" data-t="0.3" href="#R51-0.3"><img loading="lazy" src="reach/R51-1.jpg" alt=""><time>00.3 s</time>扶住碗沿</a><a class="cue" data-t="3.8" href="#R51-3.8"><img loading="lazy" src="reach/R51-2.jpg" alt=""><time>03.8 s</time>往里推碗</a><a class="cue" data-t="8.2" href="#R51-8.2"><img loading="lazy" src="reach/R51-3.jpg" alt=""><time>08.2 s</time>双手撤回</a></div>
+<div class="bottom"><span>近景侧面</span><a aria-label="查看 R51 片源" href="https://www.pexels.com/video/9733297/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R51.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="探入" data-room="厨房" data-batch="new" id="R52">
+<div class="media">
+<video src="reach/R52.mp4" data-poster="reach/R52.jpg" controls muted playsinline preload="none" aria-label="在两人共用的窄处打开冰箱取物"></video>
+<button class="cover" hidden aria-label="从头播放 · 在两人共用的窄处打开冰箱取物"><span></span></button>
+<b>R52　厨房 · 探入</b><time>08.0 s</time></div>
+<div class="body">
+<h2><a href="#R52">在两人共用的窄处打开冰箱取物</a></h2>
+<p>另一人靠在身后，冰箱门朝侧面打开。留意取物者把东西移到肩旁再转身。</p>
+<div class="steps"><a class="cue" data-t="1.3" href="#R52-1.3"><img loading="lazy" src="reach/R52-1.jpg" alt=""><time>01.3 s</time>拉开冰箱</a><a class="cue" data-t="3.7" href="#R52-3.7"><img loading="lazy" src="reach/R52-2.jpg" alt=""><time>03.7 s</time>探向层架</a><a class="cue" data-t="6.1" href="#R52-6.1"><img loading="lazy" src="reach/R52-3.jpg" alt=""><time>06.1 s</time>转身交接</a></div>
+<div class="bottom"><span>同伴遮住手腕</span><a aria-label="查看 R52 片源" href="https://www.pexels.com/video/two-women-getting-something-from-the-fridge-4915209/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R52.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="越过" data-room="起居" data-batch="new" id="R53">
+<div class="media">
+<video src="reach/R53.mp4" data-poster="reach/R53.jpg" controls muted playsinline preload="none" aria-label="从茶几远侧够玩具，再放进藤篮"></video>
+<button class="cover" hidden aria-label="从头播放 · 从茶几远侧够玩具，再放进藤篮"><span></span></button>
+<b>R53　起居 · 越过</b><time>10.0 s</time></div>
+<div class="body">
+<h2><a href="#R53">从茶几远侧够玩具，再放进藤篮</a></h2>
+<p>低桌隔开身体和散落的玩具。伸向远侧时，一只手撑在桌面，另一只手沿桌面前移。</p>
+<div class="steps"><a class="cue" data-t="0.4" href="#R53-0.4"><img loading="lazy" src="reach/R53-1.jpg" alt=""><time>00.4 s</time>俯身收拾</a><a class="cue" data-t="1.4" href="#R53-1.4"><img loading="lazy" src="reach/R53-2.jpg" alt=""><time>01.4 s</time>伸到篮内</a><a class="cue" data-t="9.1" href="#R53-9.1"><img loading="lazy" src="reach/R53-3.jpg" alt=""><time>09.1 s</time>再次前探</a></div>
+<div class="bottom"><span>儿童侧面</span><a aria-label="查看 R53 片源" href="https://www.pexels.com/video/kid-cleaning-up-toys-after-playing-6622797/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R53.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="探入" data-room="厨房" data-batch="new" id="R54">
+<div class="media">
+<video src="reach/R54.mp4" data-poster="reach/R54.jpg" controls muted playsinline preload="none" aria-label="从冰箱门架里拿出小罐"></video>
+<button class="cover" hidden aria-label="从头播放 · 从冰箱门架里拿出小罐"><span></span></button>
+<b>R54　厨房 · 探入</b><time>12.4 s</time></div>
+<div class="body">
+<h2><a href="#R54">从冰箱门架里拿出小罐</a></h2>
+<p>先把小罐从同一排物品之间向上提，再越过门架前沿。对照上层和下层的伸手高度。</p>
+<div class="steps"><a class="cue" data-t="0.9" href="#R54-0.9"><img loading="lazy" src="reach/R54-1.jpg" alt=""><time>00.9 s</time>抬手选罐</a><a class="cue" data-t="4.1" href="#R54-4.1"><img loading="lazy" src="reach/R54-2.jpg" alt=""><time>04.1 s</time>取过挡条</a><a class="cue" data-t="8.7" href="#R54-8.7"><img loading="lazy" src="reach/R54-3.jpg" alt=""><time>08.7 s</time>手移向下层</a></div>
+<div class="bottom"><span>下肢出画</span><a aria-label="查看 R54 片源" href="https://www.pexels.com/video/woman-checking-items-inside-her-refrigerator-6994733/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R54.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="探入" data-room="厨房" data-batch="new" id="R55">
+<div class="media">
+<video src="reach/R55.mp4" data-poster="reach/R55.jpg" controls muted playsinline preload="none" aria-label="隔着水槽把玻璃杯送入吊柜"></video>
+<button class="cover" hidden aria-label="从头播放 · 隔着水槽把玻璃杯送入吊柜"><span></span></button>
+<b>R55　厨房 · 探入</b><time>10.0 s</time></div>
+<div class="body">
+<h2><a href="#R55">隔着水槽把玻璃杯送入吊柜</a></h2>
+<p>水槽和台面挡在身前，肘部抬起才能把杯子放到层板上。关门前先把手收出柜口。</p>
+<div class="steps"><a class="cue" data-t="0.3" href="#R55-0.3"><img loading="lazy" src="reach/R55-1.jpg" alt=""><time>00.3 s</time>探入柜底</a><a class="cue" data-t="3.7" href="#R55-3.7"><img loading="lazy" src="reach/R55-2.jpg" alt=""><time>03.7 s</time>再次举杯</a><a class="cue" data-t="7.6" href="#R55-7.6"><img loading="lazy" src="reach/R55-3.jpg" alt=""><time>07.6 s</time>退出关门</a></div>
+<div class="bottom"><span>上身侧后方</span><a aria-label="查看 R55 片源" href="https://www.pexels.com/video/a-woman-putting-glasses-in-the-cabinet-9462945/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R55.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="低处" data-room="书架" data-batch="new" id="R56">
+<div class="media">
+<video src="reach/R56.mp4" data-poster="reach/R56.jpg" controls muted playsinline preload="none" aria-label="在两排书架间屈身查看低层的书"></video>
+<button class="cover" hidden aria-label="从头播放 · 在两排书架间屈身查看低层的书"><span></span></button>
+<b>R56　书架 · 低处</b><time>11.4 s</time></div>
+<div class="body">
+<h2><a href="#R56">在两排书架间屈身查看低层的书</a></h2>
+<p>书包放在脚边，弯腰时要给它留出空间。适合看站位和探手，取书结果不清楚。</p>
+<div class="steps"><a class="cue" data-t="0.8" href="#R56-0.8"><img loading="lazy" src="reach/R56-1.jpg" alt=""><time>00.8 s</time>向前俯身</a><a class="cue" data-t="4.4" href="#R56-4.4"><img loading="lazy" src="reach/R56-2.jpg" alt=""><time>04.4 s</time>手探低层</a><a class="cue" data-t="8.9" href="#R56-8.9"><img loading="lazy" src="reach/R56-3.jpg" alt=""><time>08.9 s</time>沿架侧移</a></div>
+<div class="bottom"><span>书包挡住一侧手</span><a aria-label="查看 R56 片源" href="https://www.pexels.com/video/8410976/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R56.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="越过" data-room="洗护" data-batch="new" id="R57">
+<div class="media">
+<video src="reach/R57.mp4" data-poster="reach/R57.jpg" controls muted playsinline preload="none" aria-label="俯到推车深处，捞起布草送入机内"></video>
+<button class="cover" hidden aria-label="从头播放 · 俯到推车深处，捞起布草送入机内"><span></span></button>
+<b>R57　洗护 · 越过</b><time>30.5 s</time></div>
+<div class="body">
+<h2><a href="#R57">俯到推车深处，捞起布草送入机内</a></h2>
+<p>车筐和机门高度不同。看她如何从筐里抱起织物、转肩，再从上方斜着送入圆口。</p>
+<div class="steps"><a class="cue" data-t="5.3" href="#R57-5.3"><img loading="lazy" src="reach/R57-1.jpg" alt=""><time>05.3 s</time>提起布草</a><a class="cue" data-t="10.7" href="#R57-10.7"><img loading="lazy" src="reach/R57-2.jpg" alt=""><time>10.7 s</time>伸回车内</a><a class="cue" data-t="17.1" href="#R57-17.1"><img loading="lazy" src="reach/R57-3.jpg" alt=""><time>17.1 s</time>向圆口推送</a></div>
+<div class="bottom"><span>车沿挡住下肢</span><a aria-label="查看 R57 片源" href="https://www.pexels.com/video/woman-putting-white-towels-inside-a-washing-machine-8756707/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R57.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="低处" data-room="起居" data-batch="new" id="R58">
+<div class="media">
+<video src="reach/R58.mp4" data-poster="reach/R58.jpg" controls muted playsinline preload="none" aria-label="进门后把购物袋放进挂架下的窄格"></video>
+<button class="cover" hidden aria-label="从头播放 · 进门后把购物袋放进挂架下的窄格"><span></span></button>
+<b>R58　起居 · 低处</b><time>15.3 s</time></div>
+<div class="body">
+<h2><a href="#R58">进门后把购物袋放进挂架下的窄格</a></h2>
+<p>一边是门，一边是挂架。先把手提袋挪到挂物下方，再沿层板放稳。左侧镜子可以补看另一面。</p>
+<div class="steps"><a class="cue" data-t="3.8" href="#R58-3.8"><img loading="lazy" src="reach/R58-1.jpg" alt=""><time>03.8 s</time>提袋进门</a><a class="cue" data-t="7.3" href="#R58-7.3"><img loading="lazy" src="reach/R58-2.jpg" alt=""><time>07.3 s</time>斜向放袋</a><a class="cue" data-t="10.8" href="#R58-10.8"><img loading="lazy" src="reach/R58-3.jpg" alt=""><time>10.8 s</time>排好第二袋</a></div>
+<div class="bottom"><span>镜面同时映出正面</span><a aria-label="查看 R58 片源" href="https://www.pexels.com/video/7567996/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R58.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="高处" data-room="收纳" data-batch="new" id="R59">
+<div class="media">
+<video src="reach/R59.mp4" data-poster="reach/R59.jpg" controls muted playsinline preload="none" aria-label="从挂衣杆旁的高格抽出本子"></video>
+<button class="cover" hidden aria-label="从头播放 · 从挂衣杆旁的高格抽出本子"><span></span></button>
+<b>R59　收纳 · 高处</b><time>07.0 s</time></div>
+<div class="body">
+<h2><a href="#R59">从挂衣杆旁的高格抽出本子</a></h2>
+<p>架子左边挂着衣服，右边是窄格。人朝格子偏转，把本子从横杆旁拉出。</p>
+<div class="steps"><a class="cue" data-t="1.2" href="#R59-1.2"><img loading="lazy" src="reach/R59-1.jpg" alt=""><time>01.2 s</time>抬手探格</a><a class="cue" data-t="3.2" href="#R59-3.2"><img loading="lazy" src="reach/R59-2.jpg" alt=""><time>03.2 s</time>向外抽取</a><a class="cue" data-t="5.5" href="#R59-5.5"><img loading="lazy" src="reach/R59-3.jpg" alt=""><time>05.5 s</time>收到胸前</a></div>
+<div class="bottom"><span>下肢出画</span><a aria-label="查看 R59 片源" href="https://www.pexels.com/video/12690612/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R59.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="探入" data-room="起居" data-batch="new" id="R60">
+<div class="media">
+<video src="reach/R60.mp4" data-poster="reach/R60.jpg" controls muted playsinline preload="none" aria-label="跪在大纸箱旁，反复取放折好的衣物"></video>
+<button class="cover" hidden aria-label="从头播放 · 跪在大纸箱旁，反复取放折好的衣物"><span></span></button>
+<b>R60　起居 · 探入</b><time>16.6 s</time></div>
+<div class="body">
+<h2><a href="#R60">跪在大纸箱旁，反复取放折好的衣物</a></h2>
+<p>箱盖挡住身前，手从两片盖板之间进出。观察上身怎样跟着手的深度前倾，又向侧边转。</p>
+<div class="steps"><a class="cue" data-t="1.8" href="#R60-1.8"><img loading="lazy" src="reach/R60-1.jpg" alt=""><time>01.8 s</time>向下伸手</a><a class="cue" data-t="5.1" href="#R60-5.1"><img loading="lazy" src="reach/R60-2.jpg" alt=""><time>05.1 s</time>托起衣物</a><a class="cue" data-t="11.8" href="#R60-11.8"><img loading="lazy" src="reach/R60-3.jpg" alt=""><time>11.8 s</time>侧转再探</a></div>
+<div class="bottom"><span>前板遮住落点</span><a aria-label="查看 R60 片源" href="https://www.pexels.com/video/a-woman-putting-the-folded-clothes-on-a-cardboard-box-6654087/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R60.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="探入" data-room="储物" data-batch="new" id="R61">
+<div class="media">
+<video src="reach/R61.mp4" data-poster="reach/R61.jpg" controls muted playsinline preload="none" aria-label="从两排玻璃罐之间取用容器"></video>
+<button class="cover" hidden aria-label="从头播放 · 从两排玻璃罐之间取用容器"><span></span></button>
+<b>R61　储物 · 探入</b><time>08.6 s</time></div>
+<div class="body">
+<h2><a href="#R61">从两排玻璃罐之间取用容器</a></h2>
+<p>架前的小桌把人隔开。看她在密集摆放的罐子间收拢双手，再把罐子带到身前。</p>
+<div class="steps"><a class="cue" data-t="0.8" href="#R61-0.8"><img loading="lazy" src="reach/R61-1.jpg" alt=""><time>00.8 s</time>面向柜架</a><a class="cue" data-t="3.8" href="#R61-3.8"><img loading="lazy" src="reach/R61-2.jpg" alt=""><time>03.8 s</time>双手收罐</a><a class="cue" data-t="5.8" href="#R61-5.8"><img loading="lazy" src="reach/R61-3.jpg" alt=""><time>05.8 s</time>转向外侧</a></div>
+<div class="bottom"><span>上身背面</span><a aria-label="查看 R61 片源" href="https://www.pexels.com/video/a-woman-holding-a-clear-glass-jar-7772667/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R61.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="高处" data-room="书架" data-batch="new" id="R62">
+<div class="media">
+<video src="reach/R62.mp4" data-poster="reach/R62.jpg" controls muted playsinline preload="none" aria-label="在书架前踮脚，尝试够顶层的书"></video>
+<button class="cover" hidden aria-label="从头播放 · 在书架前踮脚，尝试够顶层的书"><span></span></button>
+<b>R62　书架 · 高处</b><time>16.9 s</time></div>
+<div class="body">
+<h2><a href="#R62">在书架前踮脚，尝试够顶层的书</a></h2>
+<p>先抬高一侧肩膀，再踮脚补足高度。镜头结束时仍在尝试，只能确认探取动作。</p>
+<div class="steps"><a class="cue" data-t="3.4" href="#R62-3.4"><img loading="lazy" src="reach/R62-1.jpg" alt=""><time>03.4 s</time>找准位置</a><a class="cue" data-t="8.2" href="#R62-8.2"><img loading="lazy" src="reach/R62-2.jpg" alt=""><time>08.2 s</time>踮脚上伸</a><a class="cue" data-t="14.3" href="#R62-14.3"><img loading="lazy" src="reach/R62-3.jpg" alt=""><time>14.3 s</time>维持探取</a></div>
+<div class="bottom"><span>站位可见</span><a aria-label="查看 R62 片源" href="https://www.pexels.com/video/9490099/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R62.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="低处" data-room="厨房" data-batch="new" id="R64">
+<div class="media">
+<video src="reach/R64.mp4" data-poster="reach/R64.jpg" controls muted playsinline preload="none" aria-label="两人侧身让开矮炉门，把模具推进去"></video>
+<button class="cover" hidden aria-label="从头播放 · 两人侧身让开矮炉门，把模具推进去"><span></span></button>
+<b>R64　厨房 · 低处</b><time>10.8 s</time></div>
+<div class="body">
+<h2><a href="#R64">两人侧身让开矮炉门，把模具推进去</a></h2>
+<p>一人靠近炉口，另一人从旁边伸手协助。看两人的手怎样先后退出，为关门留出空间。</p>
+<div class="steps"><a class="cue" data-t="1.1" href="#R64-1.1"><img loading="lazy" src="reach/R64-1.jpg" alt=""><time>01.1 s</time>扶稳模具</a><a class="cue" data-t="3.3" href="#R64-3.3"><img loading="lazy" src="reach/R64-2.jpg" alt=""><time>03.3 s</time>推入下层</a><a class="cue" data-t="7.8" href="#R64-7.8"><img loading="lazy" src="reach/R64-3.jpg" alt=""><time>07.8 s</time>撤手抬门</a></div>
+<div class="bottom"><span>前景有同伴</span><a aria-label="查看 R64 片源" href="https://www.pexels.com/video/5515632/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R64.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="高处" data-room="厨房" data-batch="new" id="R65">
+<div class="media">
+<video src="reach/R65.mp4" data-poster="reach/R65.jpg" controls muted playsinline preload="none" aria-label="绕过外开的柜门，向转角吊柜取物"></video>
+<button class="cover" hidden aria-label="从头播放 · 绕过外开的柜门，向转角吊柜取物"><span></span></button>
+<b>R65　厨房 · 高处</b><time>14.1 s</time></div>
+<div class="body">
+<h2><a href="#R65">绕过外开的柜门，向转角吊柜取物</a></h2>
+<p>转角处只能从一侧接近。开门时肩膀朝外转，手探入时再转回，物件细节看不清。</p>
+<div class="steps"><a class="cue" data-t="5.8" href="#R65-5.8"><img loading="lazy" src="reach/R65-1.jpg" alt=""><time>05.8 s</time>靠近吊柜</a><a class="cue" data-t="8.4" href="#R65-8.4"><img loading="lazy" src="reach/R65-2.jpg" alt=""><time>08.4 s</time>扶门伸手</a><a class="cue" data-t="11.5" href="#R65-11.5"><img loading="lazy" src="reach/R65-3.jpg" alt=""><time>11.5 s</time>落向台面</a></div>
+<div class="bottom"><span>手被身体挡住</span><a aria-label="查看 R65 片源" href="https://www.pexels.com/video/6225063/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R65.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="低处" data-room="储物" data-batch="new" id="R66">
+<div class="media">
+<video src="reach/R66.mp4" data-poster="reach/R66.jpg" controls muted playsinline preload="none" aria-label="从桌边抽屉拿文件，放到纸箱里的盆栽旁"></video>
+<button class="cover" hidden aria-label="从头播放 · 从桌边抽屉拿文件，放到纸箱里的盆栽旁"><span></span></button>
+<b>R66　储物 · 低处</b><time>36.8 s</time></div>
+<div class="body">
+<h2><a href="#R66">从桌边抽屉拿文件，放到纸箱里的盆栽旁</a></h2>
+<p>桌面上已有一个装盆栽的箱子。看文件如何先沿抽屉上移，再斜着插进箱子空隙。</p>
+<div class="steps"><a class="cue" data-t="8.8" href="#R66-8.8"><img loading="lazy" src="reach/R66-1.jpg" alt=""><time>08.8 s</time>拉开抽屉</a><a class="cue" data-t="12.4" href="#R66-12.4"><img loading="lazy" src="reach/R66-2.jpg" alt=""><time>12.4 s</time>向上抽出</a><a class="cue" data-t="16.7" href="#R66-16.7"><img loading="lazy" src="reach/R66-3.jpg" alt=""><time>16.7 s</time>越过箱沿</a></div>
+<div class="bottom"><span>近侧箱板遮挡</span><a aria-label="查看 R66 片源" href="https://www.pexels.com/video/9365581/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R66.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="越过" data-room="厨房" data-batch="new" id="R67">
+<div class="media">
+<video src="reach/R67.mp4" data-poster="reach/R67.jpg" controls muted playsinline preload="none" aria-label="贴近复古烤箱，把白色烤皿放入中层"></video>
+<button class="cover" hidden aria-label="从头播放 · 贴近复古烤箱，把白色烤皿放入中层"><span></span></button>
+<b>R67　厨房 · 越过</b><time>28.0 s</time></div>
+<div class="body">
+<h2><a href="#R67">贴近复古烤箱，把白色烤皿放入中层</a></h2>
+<p>门板下翻后几乎贴着身体。双手贴住器皿两侧，肩膀向前送，放平后才后退。</p>
+<div class="steps"><a class="cue" data-t="4.0" href="#R67-4"><img loading="lazy" src="reach/R67-1.jpg" alt=""><time>04.0 s</time>拉下炉门</a><a class="cue" data-t="10.6" href="#R67-10.6"><img loading="lazy" src="reach/R67-2.jpg" alt=""><time>10.6 s</time>双手送皿</a><a class="cue" data-t="16.8" href="#R67-16.8"><img loading="lazy" src="reach/R67-3.jpg" alt=""><time>16.8 s</time>撤手关门</a></div>
+<div class="bottom"><span>侧后方近景</span><a aria-label="查看 R67 片源" href="https://www.pexels.com/video/6829268/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R67.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="高处" data-room="书架" data-batch="new" id="R68">
+<div class="media">
+<video src="reach/R68.mp4" data-poster="reach/R68.jpg" controls muted playsinline preload="none" aria-label="从窄书柜顶格抽下蓝书"></video>
+<button class="cover" hidden aria-label="从头播放 · 从窄书柜顶格抽下蓝书"><span></span></button>
+<b>R68　书架 · 高处</b><time>05.1 s</time></div>
+<div class="body">
+<h2><a href="#R68">从窄书柜顶格抽下蓝书</a></h2>
+<p>镜子和书柜之间空间有限。手先向上探入，再把书往身体一侧斜着带出。</p>
+<div class="steps"><a class="cue" data-t="0.8" href="#R68-0.8"><img loading="lazy" src="reach/R68-1.jpg" alt=""><time>00.8 s</time>伸向顶格</a><a class="cue" data-t="2.4" href="#R68-2.4"><img loading="lazy" src="reach/R68-2.jpg" alt=""><time>02.4 s</time>抽出书脊</a><a class="cue" data-t="4.4" href="#R68-4.4"><img loading="lazy" src="reach/R68-3.jpg" alt=""><time>04.4 s</time>降到胸前</a></div>
+<div class="bottom"><span>画面只含上身</span><a aria-label="查看 R68 片源" href="https://www.pexels.com/video/8165912/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R68.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="高处" data-room="厨房" data-batch="new" id="R69">
+<div class="media">
+<video src="reach/R69.mp4" data-poster="reach/R69.jpg" controls muted playsinline preload="none" aria-label="在高柜里取叠盘，腾手继续探取"></video>
+<button class="cover" hidden aria-label="从头播放 · 在高柜里取叠盘，腾手继续探取"><span></span></button>
+<b>R69　厨房 · 高处</b><time>13.3 s</time></div>
+<div class="body">
+<h2><a href="#R69">在高柜里取叠盘，腾手继续探取</a></h2>
+<p>一只手托住已拿出的盘子，另一只手从盘上方探回层板，留意前臂和柜口的位置。</p>
+<div class="steps"><a class="cue" data-t="1.4" href="#R69-1.4"><img loading="lazy" src="reach/R69-1.jpg" alt=""><time>01.4 s</time>伸入柜中</a><a class="cue" data-t="5.4" href="#R69-5.4"><img loading="lazy" src="reach/R69-2.jpg" alt=""><time>05.4 s</time>托出白盘</a><a class="cue" data-t="9.5" href="#R69-9.5"><img loading="lazy" src="reach/R69-3.jpg" alt=""><time>09.5 s</time>单手再探</a></div>
+<div class="bottom"><span>上身近景</span><a aria-label="查看 R69 片源" href="https://www.pexels.com/video/8727625/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R69.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="探入" data-room="收纳" data-batch="new" id="R70">
+<div class="media">
+<video src="reach/R70.mp4" data-poster="reach/R70.jpg" controls muted playsinline preload="none" aria-label="拉开双扇衣柜门，向里整理白裙"></video>
+<button class="cover" hidden aria-label="从头播放 · 拉开双扇衣柜门，向里整理白裙"><span></span></button>
+<b>R70　收纳 · 探入</b><time>18.2 s</time></div>
+<div class="body">
+<h2><a href="#R70">拉开双扇衣柜门，向里整理白裙</a></h2>
+<p>先让开向外转动的门板，再贴近衣架。看抓住衣料后，手怎样从柜内向外移动。</p>
+<div class="steps"><a class="cue" data-t="3.1" href="#R70-3.1"><img loading="lazy" src="reach/R70-1.jpg" alt=""><time>03.1 s</time>分开柜门</a><a class="cue" data-t="8.9" href="#R70-8.9"><img loading="lazy" src="reach/R70-2.jpg" alt=""><time>08.9 s</time>探向衣架</a><a class="cue" data-t="13.2" href="#R70-13.2"><img loading="lazy" src="reach/R70-3.jpg" alt=""><time>13.2 s</time>整理裙身</a></div>
+<div class="bottom"><span>裙摆遮住手指</span><a aria-label="查看 R70 片源" href="https://www.pexels.com/video/8890619/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R70.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="越过" data-room="起居" data-batch="new" id="R71">
+<div class="media">
+<video src="reach/R71.mp4" data-poster="reach/R71.jpg" controls muted playsinline preload="none" aria-label="隔着床沿把枕头逐个收起来"></video>
+<button class="cover" hidden aria-label="从头播放 · 隔着床沿把枕头逐个收起来"><span></span></button>
+<b>R71　起居 · 越过</b><time>10.0 s</time></div>
+<div class="body">
+<h2><a href="#R71">隔着床沿把枕头逐个收起来</a></h2>
+<p>一只手把枕头抱到身侧，另一只手越过床沿去取下一只。第二次比第一次伸得更远。</p>
+<div class="steps"><a class="cue" data-t="1.2" href="#R71-1.2"><img loading="lazy" src="reach/R71-1.jpg" alt=""><time>01.2 s</time>向里俯身</a><a class="cue" data-t="4.5" href="#R71-4.5"><img loading="lazy" src="reach/R71-2.jpg" alt=""><time>04.5 s</time>提起枕头</a><a class="cue" data-t="6.1" href="#R71-6.1"><img loading="lazy" src="reach/R71-3.jpg" alt=""><time>06.1 s</time>伸向另一只</a></div>
+<div class="bottom"><span>床沿挡腿</span><a aria-label="查看 R71 片源" href="https://www.pexels.com/video/6940122/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R71.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="越过" data-room="厨房" data-batch="new" id="R72">
+<div class="media">
+<video src="reach/R72.mp4" data-poster="reach/R72.jpg" controls muted playsinline preload="none" aria-label="从深炉腔抽出烤盘，托盘时腾手关门"></video>
+<button class="cover" hidden aria-label="从头播放 · 从深炉腔抽出烤盘，托盘时腾手关门"><span></span></button>
+<b>R72　厨房 · 越过</b><time>18.1 s</time></div>
+<div class="body">
+<h2><a href="#R72">从深炉腔抽出烤盘，托盘时腾手关门</a></h2>
+<p>站在炉门斜侧，双手前探后沿搁架拉出烤盘。看盘子离开门板正上方时怎样换手。</p>
+<div class="steps"><a class="cue" data-t="3.6" href="#R72-3.6"><img loading="lazy" src="reach/R72-1.jpg" alt=""><time>03.6 s</time>向下开门</a><a class="cue" data-t="7.3" href="#R72-7.3"><img loading="lazy" src="reach/R72-2.jpg" alt=""><time>07.3 s</time>伸到内层</a><a class="cue" data-t="12.4" href="#R72-12.4"><img loading="lazy" src="reach/R72-3.jpg" alt=""><time>12.4 s</time>托盘关门</a></div>
+<div class="bottom"><span>侧后方近景</span><a aria-label="查看 R72 片源" href="https://www.pexels.com/video/7394050/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R72.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="高处" data-room="储物" data-batch="new" id="R73">
+<div class="media">
+<video src="reach/R73.mp4" data-poster="reach/R73.jpg" controls muted playsinline preload="none" aria-label="在狭窄货架间抬手选取商品"></video>
+<button class="cover" hidden aria-label="从头播放 · 在狭窄货架间抬手选取商品"><span></span></button>
+<b>R73　储物 · 高处</b><time>10.0 s</time></div>
+<div class="body">
+<h2><a href="#R73">在狭窄货架间抬手选取商品</a></h2>
+<p>货架分列两侧，手提袋占着一边。看人偏向哪只脚，再把远侧的商品带回身前。</p>
+<div class="steps"><a class="cue" data-t="2.5" href="#R73-2.5"><img loading="lazy" src="reach/R73-1.jpg" alt=""><time>02.5 s</time>面向货架</a><a class="cue" data-t="4.8" href="#R73-4.8"><img loading="lazy" src="reach/R73-2.jpg" alt=""><time>04.8 s</time>伸向高层</a><a class="cue" data-t="6.1" href="#R73-6.1"><img loading="lazy" src="reach/R73-3.jpg" alt=""><time>06.1 s</time>收回查看</a></div>
+<div class="bottom"><span>侧面远景</span><a aria-label="查看 R73 片源" href="https://www.pexels.com/video/6097040/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R73.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="低处" data-room="收纳" data-batch="new" id="R74">
+<div class="media">
+<video src="reach/R74.mp4" data-poster="reach/R74.jpg" controls muted playsinline preload="none" aria-label="越过打开的行李箱，放好衣物再合盖"></video>
+<button class="cover" hidden aria-label="从头播放 · 越过打开的行李箱，放好衣物再合盖"><span></span></button>
+<b>R74　收纳 · 低处</b><time>21.5 s</time></div>
+<div class="body">
+<h2><a href="#R74">越过打开的行李箱，放好衣物再合盖</a></h2>
+<p>行李箱摊开占了身前的大半空间。先把衣物压到低于箱沿的位置，再换手去够远端的盖子。</p>
+<div class="steps"><a class="cue" data-t="3.1" href="#R74-3.1"><img loading="lazy" src="reach/R74-1.jpg" alt=""><time>03.1 s</time>收拢衣物</a><a class="cue" data-t="6.2" href="#R74-6.2"><img loading="lazy" src="reach/R74-2.jpg" alt=""><time>06.2 s</time>俯身压实</a><a class="cue" data-t="10.1" href="#R74-10.1"><img loading="lazy" src="reach/R74-3.jpg" alt=""><time>10.1 s</time>翻下箱盖</a></div>
+<div class="bottom"><span>坐姿全景</span><a aria-label="查看 R74 片源" href="https://www.pexels.com/video/a-woman-packing-a-suitcase-on-the-floor-7429303/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R74.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="高处" data-room="洗护" data-batch="new" id="R75">
+<div class="media">
+<video src="reach/R75.mp4" data-poster="reach/R75.jpg" controls muted playsinline preload="none" aria-label="抬起双臂，整理顶格里的一摞毛巾"></video>
+<button class="cover" hidden aria-label="从头播放 · 抬起双臂，整理顶格里的一摞毛巾"><span></span></button>
+<b>R75　洗护 · 高处</b><time>16.6 s</time></div>
+<div class="body">
+<h2><a href="#R75">抬起双臂，整理顶格里的一摞毛巾</a></h2>
+<p>头顶的架子很深，叠放的毛巾又贴着格板。看她如何托起一侧，再用另一只手把外沿推齐。</p>
+<div class="steps"><a class="cue" data-t="0.7" href="#R75-0.7"><img loading="lazy" src="reach/R75-1.jpg" alt=""><time>00.7 s</time>托住下沿</a><a class="cue" data-t="6.1" href="#R75-6.1"><img loading="lazy" src="reach/R75-2.jpg" alt=""><time>06.1 s</time>两侧推齐</a><a class="cue" data-t="12.4" href="#R75-12.4"><img loading="lazy" src="reach/R75-3.jpg" alt=""><time>12.4 s</time>再调前沿</a></div>
+<div class="bottom"><span>上身近景</span><a aria-label="查看 R75 片源" href="https://www.pexels.com/video/limpar-limpo-minimalista-guarda-roupa-5892548/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R75.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="低处" data-room="厨房" data-batch="new" id="R76">
+<div class="media">
+<video src="reach/R76.mp4" data-poster="reach/R76.jpg" controls muted playsinline preload="none" aria-label="从嵌入式烤箱端出食物，转身放到桌上"></video>
+<button class="cover" hidden aria-label="从头播放 · 从嵌入式烤箱端出食物，转身放到桌上"><span></span></button>
+<b>R76　厨房 · 低处</b><time>24.7 s</time></div>
+<div class="body">
+<h2><a href="#R76">从嵌入式烤箱端出食物，转身放到桌上</a></h2>
+<p>两只手同时伸进炉腔，先将烤盘移出炉架，再转向前方的餐桌。</p>
+<div class="steps"><a class="cue" data-t="2.6" href="#R76-2.6"><img loading="lazy" src="reach/R76-1.jpg" alt=""><time>02.6 s</time>打开炉门</a><a class="cue" data-t="7.2" href="#R76-7.2"><img loading="lazy" src="reach/R76-2.jpg" alt=""><time>07.2 s</time>戴手套取盘</a><a class="cue" data-t="13.4" href="#R76-13.4"><img loading="lazy" src="reach/R76-3.jpg" alt=""><time>13.4 s</time>转到桌边</a></div>
+<div class="bottom"><span>炉口光线较暗</span><a aria-label="查看 R76 片源" href="https://www.pexels.com/video/5974756/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R76.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="高处" data-room="洗护" data-batch="new" id="R77">
+<div class="media">
+<video src="reach/R77.mp4" data-poster="reach/R77.jpg" controls muted playsinline preload="none" aria-label="从上层滚筒口拉出白色织物"></video>
+<button class="cover" hidden aria-label="从头播放 · 从上层滚筒口拉出白色织物"><span></span></button>
+<b>R77　洗护 · 高处</b><time>13.2 s</time></div>
+<div class="body">
+<h2><a href="#R77">从上层滚筒口拉出白色织物</a></h2>
+<p>旁边的人托住衣篮，取衣者把两手举到头部上方。看布料怎样越过机口的下沿，再向外展开。</p>
+<div class="steps"><a class="cue" data-t="0.6" href="#R77-0.6"><img loading="lazy" src="reach/R77-1.jpg" alt=""><time>00.6 s</time>拉开圆门</a><a class="cue" data-t="6.9" href="#R77-6.9"><img loading="lazy" src="reach/R77-2.jpg" alt=""><time>06.9 s</time>抬臂上探</a><a class="cue" data-t="9.5" href="#R77-9.5"><img loading="lazy" src="reach/R77-3.jpg" alt=""><time>09.5 s</time>拉出织物</a></div>
+<div class="bottom"><span>同伴托住衣篮</span><a aria-label="查看 R77 片源" href="https://www.pexels.com/video/5892544/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R77.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="高处" data-room="书架" data-batch="new" id="R78">
+<div class="media">
+<video src="reach/R78.mp4" data-poster="reach/R78.jpg" controls muted playsinline preload="none" aria-label="从孩子身后伸手，把高层的书取下来"></video>
+<button class="cover" hidden aria-label="从头播放 · 从孩子身后伸手，把高层的书取下来"><span></span></button>
+<b>R78　书架 · 高处</b><time>13.1 s</time></div>
+<div class="body">
+<h2><a href="#R78">从孩子身后伸手，把高层的书取下来</a></h2>
+<p>身前已经有人。成人从孩子肩旁伸手取书，再把书移到更低、更靠外的位置。</p>
+<div class="steps"><a class="cue" data-t="2.1" href="#R78-2.1"><img loading="lazy" src="reach/R78-1.jpg" alt=""><time>02.1 s</time>站到一侧</a><a class="cue" data-t="4.1" href="#R78-4.1"><img loading="lazy" src="reach/R78-2.jpg" alt=""><time>04.1 s</time>抬手取书</a><a class="cue" data-t="6.5" href="#R78-6.5"><img loading="lazy" src="reach/R78-3.jpg" alt=""><time>06.5 s</time>降低交接</a></div>
+<div class="bottom"><span>双人站位可见</span><a aria-label="查看 R78 片源" href="https://www.pexels.com/video/8122891/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R78.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="低处" data-room="起居" data-batch="new" id="R79">
+<div class="media">
+<video src="reach/R79.mp4" data-poster="reach/R79.jpg" controls muted playsinline preload="none" aria-label="弯腰将坐垫放进两侧扶手之间"></video>
+<button class="cover" hidden aria-label="从头播放 · 弯腰将坐垫放进两侧扶手之间"><span></span></button>
+<b>R79　起居 · 低处</b><time>10.0 s</time></div>
+<div class="body">
+<h2><a href="#R79">弯腰将坐垫放进两侧扶手之间</a></h2>
+<p>藤椅的两侧扶手高于座面。先把坐垫降到扶手之间，再伸手推向靠背，最后转身入座。</p>
+<div class="steps"><a class="cue" data-t="0.3" href="#R79-0.3"><img loading="lazy" src="reach/R79-1.jpg" alt=""><time>00.3 s</time>持垫前倾</a><a class="cue" data-t="1.6" href="#R79-1.6"><img loading="lazy" src="reach/R79-2.jpg" alt=""><time>01.6 s</time>按进椅座</a><a class="cue" data-t="4.6" href="#R79-4.6"><img loading="lazy" src="reach/R79-3.jpg" alt=""><time>04.6 s</time>收手转身</a></div>
+<div class="bottom"><span>站位可见</span><a aria-label="查看 R79 片源" href="https://www.pexels.com/video/a-woman-putting-a-pillow-on-a-chair-7216746/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R79.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="探入" data-room="厨房" data-batch="new" id="R80">
+<div class="media">
+<video src="reach/R80.mp4" data-poster="reach/R80.jpg" controls muted playsinline preload="none" aria-label="在转角台面侧身，把餐盒放进微波炉"></video>
+<button class="cover" hidden aria-label="从头播放 · 在转角台面侧身，把餐盒放进微波炉"><span></span></button>
+<b>R80　厨房 · 探入</b><time>14.5 s</time></div>
+<div class="body">
+<h2><a href="#R80">在转角台面侧身，把餐盒放进微波炉</a></h2>
+<p>开着的机门挡在身体一侧。看她如何先转肩再前探，手退出后才回到台面前。</p>
+<div class="steps"><a class="cue" data-t="1.1" href="#R80-1.1"><img loading="lazy" src="reach/R80-1.jpg" alt=""><time>01.1 s</time>拿稳餐盒</a><a class="cue" data-t="4.6" href="#R80-4.6"><img loading="lazy" src="reach/R80-2.jpg" alt=""><time>04.6 s</time>探向炉腔</a><a class="cue" data-t="8.8" href="#R80-8.8"><img loading="lazy" src="reach/R80-3.jpg" alt=""><time>08.8 s</time>回到台面</a></div>
+<div class="bottom"><span>身体遮住落点</span><a aria-label="查看 R80 片源" href="https://www.pexels.com/video/a-woman-placing-plastic-containers-inside-a-microwave-8550694/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R80.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="探入" data-room="洗护" data-batch="new" id="R81">
+<div class="media">
+<video src="reach/R81.mp4" data-poster="reach/R81.jpg" controls muted playsinline preload="none" aria-label="两人从同一机口抽出成团布草"></video>
+<button class="cover" hidden aria-label="从头播放 · 两人从同一机口抽出成团布草"><span></span></button>
+<b>R81　洗护 · 探入</b><time>31.0 s</time></div>
+<div class="body">
+<h2><a href="#R81">两人从同一机口抽出成团布草</a></h2>
+<p>圆口只够两人从两侧伸手。观察谁先让出门扇的空间，怎样交替把布草拉出来。</p>
+<div class="steps"><a class="cue" data-t="5.2" href="#R81-5.2"><img loading="lazy" src="reach/R81-1.jpg" alt=""><time>05.2 s</time>扶门让位</a><a class="cue" data-t="9.1" href="#R81-9.1"><img loading="lazy" src="reach/R81-2.jpg" alt=""><time>09.1 s</time>探进滚筒</a><a class="cue" data-t="15.8" href="#R81-15.8"><img loading="lazy" src="reach/R81-3.jpg" alt=""><time>15.8 s</time>向外抽出</a></div>
+<div class="bottom"><span>两侧机门可见</span><a aria-label="查看 R81 片源" href="https://www.pexels.com/video/8756712/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R81.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="高处" data-room="收纳" data-batch="new" id="R82">
+<div class="media">
+<video src="reach/R82.mp4" data-poster="reach/R82.jpg" controls muted playsinline preload="none" aria-label="从紧挨的衣架之间挑出一件浅色衣服"></video>
+<button class="cover" hidden aria-label="从头播放 · 从紧挨的衣架之间挑出一件浅色衣服"><span></span></button>
+<b>R82　收纳 · 高处</b><time>11.7 s</time></div>
+<div class="body">
+<h2><a href="#R82">从紧挨的衣架之间挑出一件浅色衣服</a></h2>
+<p>衣物挂得很密。先沿杆拨出空位，再抬起挂钩，让衣服离开旁边的深色外套。</p>
+<div class="steps"><a class="cue" data-t="1.4" href="#R82-1.4"><img loading="lazy" src="reach/R82-1.jpg" alt=""><time>01.4 s</time>指向衣架</a><a class="cue" data-t="3.4" href="#R82-3.4"><img loading="lazy" src="reach/R82-2.jpg" alt=""><time>03.4 s</time>抬起挂钩</a><a class="cue" data-t="6.1" href="#R82-6.1"><img loading="lazy" src="reach/R82-3.jpg" alt=""><time>06.1 s</time>拿到身前</a></div>
+<div class="bottom"><span>肩部以上近景</span><a aria-label="查看 R82 片源" href="https://www.pexels.com/video/woman-choosing-clothes-9146515/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R82.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="探入" data-room="收纳" data-batch="new" id="R83">
+<div class="media">
+<video src="reach/R83.mp4" data-poster="reach/R83.jpg" controls muted playsinline preload="none" aria-label="从侧面拉出衣物，再放到身前比对"></video>
+<button class="cover" hidden aria-label="从头播放 · 从侧面拉出衣物，再放到身前比对"><span></span></button>
+<b>R83　收纳 · 探入</b><time>10.7 s</time></div>
+<div class="body">
+<h2><a href="#R83">从侧面拉出衣物，再放到身前比对</a></h2>
+<p>身后还有人，衣架前的站位有限。看她先侧身拨开衣物，再向外伸直双臂。</p>
+<div class="steps"><a class="cue" data-t="0.8" href="#R83-0.8"><img loading="lazy" src="reach/R83-1.jpg" alt=""><time>00.8 s</time>靠近横杆</a><a class="cue" data-t="3.7" href="#R83-3.7"><img loading="lazy" src="reach/R83-2.jpg" alt=""><time>03.7 s</time>拉开衣物</a><a class="cue" data-t="7.4" href="#R83-7.4"><img loading="lazy" src="reach/R83-3.jpg" alt=""><time>07.4 s</time>向外比对</a></div>
+<div class="bottom"><span>全身侧面</span><a aria-label="查看 R83 片源" href="https://www.pexels.com/video/a-woman-choosing-a-dress-8217242/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R83.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="高处" data-room="厨房" data-batch="new" id="R84">
+<div class="media">
+<video src="reach/R84.mp4" data-poster="reach/R84.jpg" controls muted playsinline preload="none" aria-label="先在台面整理，再把罐子举上壁架"></video>
+<button class="cover" hidden aria-label="从头播放 · 先在台面整理，再把罐子举上壁架"><span></span></button>
+<b>R84　厨房 · 高处</b><time>41.6 s</time></div>
+<div class="body">
+<h2><a href="#R84">先在台面整理，再把罐子举上壁架</a></h2>
+<p>壁架和台面之间有一段距离。看罐底怎样先高过层板，再向墙边平移。</p>
+<div class="steps"><a class="cue" data-t="12.1" href="#R84-12.1"><img loading="lazy" src="reach/R84-1.jpg" alt=""><time>12.1 s</time>台面取罐</a><a class="cue" data-t="29.3" href="#R84-29.3"><img loading="lazy" src="reach/R84-2.jpg" alt=""><time>29.3 s</time>抬到架上</a><a class="cue" data-t="35.3" href="#R84-35.3"><img loading="lazy" src="reach/R84-3.jpg" alt=""><time>35.3 s</time>移到里侧</a></div>
+<div class="bottom"><span>近景只见部分身体</span><a aria-label="查看 R84 片源" href="https://www.pexels.com/video/man-putting-jars-on-shelves-8286870/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R84.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="高处" data-room="储物" data-batch="new" id="R85">
+<div class="media">
+<video src="reach/R85.mp4" data-poster="reach/R85.jpg" controls muted playsinline preload="none" aria-label="在摆满玻璃杯的架子上探取"></video>
+<button class="cover" hidden aria-label="从头播放 · 在摆满玻璃杯的架子上探取"><span></span></button>
+<b>R85　储物 · 高处</b><time>12.4 s</time></div>
+<div class="body">
+<h2><a href="#R85">在摆满玻璃杯的架子上探取</a></h2>
+<p>玻璃杯紧挨着排列。看双手怎样穿过空位，在架子里面逐个调整杯子的位置。</p>
+<div class="steps"><a class="cue" data-t="0.6" href="#R85-0.6"><img loading="lazy" src="reach/R85-1.jpg" alt=""><time>00.6 s</time>抬手靠近</a><a class="cue" data-t="4.8" href="#R85-4.8"><img loading="lazy" src="reach/R85-2.jpg" alt=""><time>04.8 s</time>伸到杯间</a><a class="cue" data-t="9.8" href="#R85-9.8"><img loading="lazy" src="reach/R85-3.jpg" alt=""><time>09.8 s</time>双手调整</a></div>
+<div class="bottom"><span>前景杯具遮手</span><a aria-label="查看 R85 片源" href="https://www.pexels.com/video/5707921/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R85.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="探入" data-room="收纳" data-batch="new" id="R86">
+<div class="media">
+<video src="reach/R86.mp4" data-poster="reach/R86.jpg" controls muted playsinline preload="none" aria-label="侧身从打开的储物柜里取包"></video>
+<button class="cover" hidden aria-label="从头播放 · 侧身从打开的储物柜里取包"><span></span></button>
+<b>R86　收纳 · 探入</b><time>13.2 s</time></div>
+<div class="body">
+<h2><a href="#R86">侧身从打开的储物柜里取包</a></h2>
+<p>柜门向走道打开。包离开柜子后从肩侧绕到背后，人同时向过道转身。</p>
+<div class="steps"><a class="cue" data-t="5.3" href="#R86-5.3"><img loading="lazy" src="reach/R86-1.jpg" alt=""><time>05.3 s</time>转向柜里</a><a class="cue" data-t="7.4" href="#R86-7.4"><img loading="lazy" src="reach/R86-2.jpg" alt=""><time>07.4 s</time>拉出背包</a><a class="cue" data-t="10.8" href="#R86-10.8"><img loading="lazy" src="reach/R86-3.jpg" alt=""><time>10.8 s</time>提上肩头</a></div>
+<div class="bottom"><span>柜门局部遮挡</span><a aria-label="查看 R86 片源" href="https://www.pexels.com/video/woman-getting-her-things-from-the-locker-5382873/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R86.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="高处" data-room="厨房" data-batch="new" id="R87">
+<div class="media">
+<video src="reach/R87.mp4" data-poster="reach/R87.jpg" controls muted playsinline preload="none" aria-label="两人共用窄厨房，在高处取用食材"></video>
+<button class="cover" hidden aria-label="从头播放 · 两人共用窄厨房，在高处取用食材"><span></span></button>
+<b>R87　厨房 · 高处</b><time>51.2 s</time></div>
+<div class="body">
+<h2><a href="#R87">两人共用窄厨房，在高处取用食材</a></h2>
+<p>柜子在水槽上方，两人站到同一段台前。比较独自和并肩时，哪一侧手臂可以伸到高处。</p>
+<div class="steps"><a class="cue" data-t="2.6" href="#R87-2.6"><img loading="lazy" src="reach/R87-1.jpg" alt=""><time>02.6 s</time>越过台面</a><a class="cue" data-t="25.8" href="#R87-25.8"><img loading="lazy" src="reach/R87-2.jpg" alt=""><time>25.8 s</time>侧身让位</a><a class="cue" data-t="42.1" href="#R87-42.1"><img loading="lazy" src="reach/R87-3.jpg" alt=""><time>42.1 s</time>再次上探</a></div>
+<div class="bottom"><span>双人偶有遮挡</span><a aria-label="查看 R87 片源" href="https://www.pexels.com/video/5674172/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R87.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="低处" data-room="起居" data-batch="new" id="R88">
+<div class="media">
+<video src="reach/R88.mp4" data-poster="reach/R88.jpg" controls muted playsinline preload="none" aria-label="越过前排纸箱，抱起靠窗的箱子"></video>
+<button class="cover" hidden aria-label="从头播放 · 越过前排纸箱，抱起靠窗的箱子"><span></span></button>
+<b>R88　起居 · 低处</b><time>16.0 s</time></div>
+<div class="body">
+<h2><a href="#R88">越过前排纸箱，抱起靠窗的箱子</a></h2>
+<p>旁边还有一排纸箱。看他伸手到外侧抓住箱壁，先抬高到能越过旁边的箱角，再递给同伴。</p>
+<div class="steps"><a class="cue" data-t="0.9" href="#R88-0.9"><img loading="lazy" src="reach/R88-1.jpg" alt=""><time>00.9 s</time>探向箱后</a><a class="cue" data-t="3.5" href="#R88-3.5"><img loading="lazy" src="reach/R88-2.jpg" alt=""><time>03.5 s</time>双手抱箱</a><a class="cue" data-t="8.9" href="#R88-8.9"><img loading="lazy" src="reach/R88-3.jpg" alt=""><time>08.9 s</time>转身交接</a></div>
+<div class="bottom"><span>局部逆光</span><a aria-label="查看 R88 片源" href="https://www.pexels.com/video/5495836/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R88.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="探入" data-room="书架" data-batch="new" id="R89">
+<div class="media">
+<video src="reach/R89.mp4" data-poster="reach/R89.jpg" controls muted playsinline preload="none" aria-label="从长桌旁走到玻璃书柜取书"></video>
+<button class="cover" hidden aria-label="从头播放 · 从长桌旁走到玻璃书柜取书"><span></span></button>
+<b>R89　书架 · 探入</b><time>36.8 s</time></div>
+<div class="body">
+<h2><a href="#R89">从长桌旁走到玻璃书柜取书</a></h2>
+<p>桌椅和打开的柜门限制了转身方向。带书退出时先把书收近胸前，再沿桌边移动。</p>
+<div class="steps"><a class="cue" data-t="3.9" href="#R89-3.9"><img loading="lazy" src="reach/R89-1.jpg" alt=""><time>03.9 s</time>打开柜门</a><a class="cue" data-t="9.8" href="#R89-9.8"><img loading="lazy" src="reach/R89-2.jpg" alt=""><time>09.8 s</time>侧身抽书</a><a class="cue" data-t="16.4" href="#R89-16.4"><img loading="lazy" src="reach/R89-3.jpg" alt=""><time>16.4 s</time>带书转身</a></div>
+<div class="bottom"><span>桌椅挡腿</span><a aria-label="查看 R89 片源" href="https://www.pexels.com/video/5985472/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R89.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="高处" data-room="收纳" data-batch="new" id="R90">
+<div class="media">
+<video src="reach/R90.mp4" data-poster="reach/R90.jpg" controls muted playsinline preload="none" aria-label="沿墙架从最高层整理到接近地面"></video>
+<button class="cover" hidden aria-label="从头播放 · 沿墙架从最高层整理到接近地面"><span></span></button>
+<b>R90　收纳 · 高处</b><time>52.1 s</time></div>
+<div class="body">
+<h2><a href="#R90">沿墙架从最高层整理到接近地面</a></h2>
+<p>在摆件和书之间伸手清理。脚跟、肩膀和工具的位置都看得见，适合对照同一人的高低动作。</p>
+<div class="steps"><a class="cue" data-t="11.9" href="#R90-11.9"><img loading="lazy" src="reach/R90-1.jpg" alt=""><time>11.9 s</time>踮脚探顶层</a><a class="cue" data-t="29.9" href="#R90-29.9"><img loading="lazy" src="reach/R90-2.jpg" alt=""><time>29.9 s</time>横移换层</a><a class="cue" data-t="44.2" href="#R90-44.2"><img loading="lazy" src="reach/R90-3.jpg" alt=""><time>44.2 s</time>弯腰够低层</a></div>
+<div class="bottom"><span>站位可见</span><a aria-label="查看 R90 片源" href="https://www.pexels.com/video/woman-books-girl-house-4109215/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R90.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="探入" data-room="厨房" data-batch="new" id="R91">
+<div class="media">
+<video src="reach/R91.mp4" data-poster="reach/R91.jpg" controls muted playsinline preload="none" aria-label="从同伴手里接水果，再转向冰箱层架"></video>
+<button class="cover" hidden aria-label="从头播放 · 从同伴手里接水果，再转向冰箱层架"><span></span></button>
+<b>R91　厨房 · 探入</b><time>16.0 s</time></div>
+<div class="body">
+<h2><a href="#R91">从同伴手里接水果，再转向冰箱层架</a></h2>
+<p>一边是敞开的门架，一边是递水果的人。留意上身如何来回转动，向内递送时怎样让过挡边。</p>
+<div class="steps"><a class="cue" data-t="1.9" href="#R91-1.9"><img loading="lazy" src="reach/R91-1.jpg" alt=""><time>01.9 s</time>伸向架内</a><a class="cue" data-t="8.0" href="#R91-8"><img loading="lazy" src="reach/R91-2.jpg" alt=""><time>08.0 s</time>再次前探</a><a class="cue" data-t="12.8" href="#R91-12.8"><img loading="lazy" src="reach/R91-3.jpg" alt=""><time>12.8 s</time>转身接取</a></div>
+<div class="bottom"><span>下肢出画</span><a aria-label="查看 R91 片源" href="https://www.pexels.com/video/6248171/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R91.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="越过" data-room="洗护" data-batch="new" id="R92">
+<div class="media">
+<video src="reach/R92.mp4" data-poster="reach/R92.jpg" controls muted playsinline preload="none" aria-label="抱着大洗衣篮，单手去拿矮柜上的瓶子"></video>
+<button class="cover" hidden aria-label="从头播放 · 抱着大洗衣篮，单手去拿矮柜上的瓶子"><span></span></button>
+<b>R92　洗护 · 越过</b><time>19.3 s</time></div>
+<div class="body">
+<h2><a href="#R92">抱着大洗衣篮，单手去拿矮柜上的瓶子</a></h2>
+<p>洗衣篮占满胸前。看他怎样从篮子外侧伸手，越过前排小瓶提起后面的容器。</p>
+<div class="steps"><a class="cue" data-t="6.6" href="#R92-6.6"><img loading="lazy" src="reach/R92-1.jpg" alt=""><time>06.6 s</time>带篮靠近</a><a class="cue" data-t="8.2" href="#R92-8.2"><img loading="lazy" src="reach/R92-2.jpg" alt=""><time>08.2 s</time>单臂探取</a><a class="cue" data-t="10.6" href="#R92-10.6"><img loading="lazy" src="reach/R92-3.jpg" alt=""><time>10.6 s</time>提起瓶子</a></div>
+<div class="bottom"><span>低机位侧拍</span><a aria-label="查看 R92 片源" href="https://www.pexels.com/video/a-man-holding-a-laundry-basket-and-picking-up-a-cleaning-product-10566662/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R92.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="高处" data-room="厨房" data-batch="new" id="R93">
+<div class="media">
+<video src="reach/R93.mp4" data-poster="reach/R93.jpg" controls muted playsinline preload="none" aria-label="绕过岛台，到冰箱旁伸手够吊柜"></video>
+<button class="cover" hidden aria-label="从头播放 · 绕过岛台，到冰箱旁伸手够吊柜"><span></span></button>
+<b>R93　厨房 · 高处</b><time>13.8 s</time></div>
+<div class="body">
+<h2><a href="#R93">绕过岛台，到冰箱旁伸手够吊柜</a></h2>
+<p>站位夹在冰箱和台面之间。看她从斜方向靠近并向上探手，物品被柜门遮住。</p>
+<div class="steps"><a class="cue" data-t="1.8" href="#R93-1.8"><img loading="lazy" src="reach/R93-1.jpg" alt=""><time>01.8 s</time>走过岛台</a><a class="cue" data-t="5.1" href="#R93-5.1"><img loading="lazy" src="reach/R93-2.jpg" alt=""><time>05.1 s</time>踮脚上探</a><a class="cue" data-t="7.1" href="#R93-7.1"><img loading="lazy" src="reach/R93-3.jpg" alt=""><time>07.1 s</time>降下手臂</a></div>
+<div class="bottom"><span>后段绿植挡镜头</span><a aria-label="查看 R93 片源" href="https://www.pexels.com/video/3769953/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R93.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="越过" data-room="收纳" data-batch="new" id="R94">
+<div class="media">
+<video src="reach/R94.mp4" data-poster="reach/R94.jpg" controls muted playsinline preload="none" aria-label="在沙发前盘腿，左右转身收衣入箱"></video>
+<button class="cover" hidden aria-label="从头播放 · 在沙发前盘腿，左右转身收衣入箱"><span></span></button>
+<b>R94　收纳 · 越过</b><time>22.6 s</time></div>
+<div class="body">
+<h2><a href="#R94">在沙发前盘腿，左右转身收衣入箱</a></h2>
+<p>右侧是衣堆，左侧是敞开的箱子。坐姿不变，比较两次够取时躯干和手臂的转角。</p>
+<div class="steps"><a class="cue" data-t="3.1" href="#R94-3.1"><img loading="lazy" src="reach/R94-1.jpg" alt=""><time>03.1 s</time>收拢裤腿</a><a class="cue" data-t="12.9" href="#R94-12.9"><img loading="lazy" src="reach/R94-2.jpg" alt=""><time>12.9 s</time>越过箱沿</a><a class="cue" data-t="18.9" href="#R94-18.9"><img loading="lazy" src="reach/R94-3.jpg" alt=""><time>18.9 s</time>反向再取</a></div>
+<div class="bottom"><span>俯视全身</span><a aria-label="查看 R94 片源" href="https://www.pexels.com/video/man-packing-his-clothes-in-the-luggage-7429279/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R94.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="低处" data-room="储物" data-batch="new" id="R95">
+<div class="media">
+<video src="reach/R95.mp4" data-poster="reach/R95.jpg" controls muted playsinline preload="none" aria-label="在冷柜前从中层换到最低一排"></video>
+<button class="cover" hidden aria-label="从头播放 · 在冷柜前从中层换到最低一排"><span></span></button>
+<b>R95　储物 · 低处</b><time>10.0 s</time></div>
+<div class="body">
+<h2><a href="#R95">在冷柜前从中层换到最低一排</a></h2>
+<p>身侧提篮和肩上的袋子都占空间。看低头弯膝时，手沿哪一侧伸向底层。</p>
+<div class="steps"><a class="cue" data-t="1.3" href="#R95-1.3"><img loading="lazy" src="reach/R95-1.jpg" alt=""><time>01.3 s</time>查看包装</a><a class="cue" data-t="4.1" href="#R95-4.1"><img loading="lazy" src="reach/R95-2.jpg" alt=""><time>04.1 s</time>送回架前</a><a class="cue" data-t="7.4" href="#R95-7.4"><img loading="lazy" src="reach/R95-3.jpg" alt=""><time>07.4 s</time>屈膝下探</a></div>
+<div class="bottom"><span>手袋挡住落点</span><a aria-label="查看 R95 片源" href="https://www.pexels.com/video/9015744/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R95.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="越过" data-room="洗护" data-batch="new" id="R96">
+<div class="media">
+<video src="reach/R96.mp4" data-poster="reach/R96.jpg" controls muted playsinline preload="none" aria-label="抱着大捆布草走近推车，抬过车沿"></video>
+<button class="cover" hidden aria-label="从头播放 · 抱着大捆布草走近推车，抬过车沿"><span></span></button>
+<b>R96　洗护 · 越过</b><time>13.6 s</time></div>
+<div class="body">
+<h2><a href="#R96">抱着大捆布草走近推车，抬过车沿</a></h2>
+<p>布草挡住身前的视线，双手也无法腾出。落进车筐以前先把整捆举到车沿上方。</p>
+<div class="steps"><a class="cue" data-t="0.6" href="#R96-0.6"><img loading="lazy" src="reach/R96-1.jpg" alt=""><time>00.6 s</time>抱衣接近</a><a class="cue" data-t="3.6" href="#R96-3.6"><img loading="lazy" src="reach/R96-2.jpg" alt=""><time>03.6 s</time>抬过车沿</a><a class="cue" data-t="5.4" href="#R96-5.4"><img loading="lazy" src="reach/R96-3.jpg" alt=""><time>05.4 s</time>松手退开</a></div>
+<div class="bottom"><span>全身正面</span><a aria-label="查看 R96 片源" href="https://www.pexels.com/video/man-putting-laundry-in-a-cart-8756955/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R96.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="探入" data-room="书架" data-batch="new" id="R97">
+<div class="media">
+<video src="reach/R97.mp4" data-poster="reach/R97.jpg" controls muted playsinline preload="none" aria-label="两排书架之间，侧向抽出一册书"></video>
+<button class="cover" hidden aria-label="从头播放 · 两排书架之间，侧向抽出一册书"><span></span></button>
+<b>R97　书架 · 探入</b><time>19.0 s</time></div>
+<div class="body">
+<h2><a href="#R97">两排书架之间，侧向抽出一册书</a></h2>
+<p>人面向过道，一只手斜着伸进右边的书架。等书完全离开相邻的书后，再换成双手托住。</p>
+<div class="steps"><a class="cue" data-t="3.7" href="#R97-3.7"><img loading="lazy" src="reach/R97-1.jpg" alt=""><time>03.7 s</time>沿架找书</a><a class="cue" data-t="7.2" href="#R97-7.2"><img loading="lazy" src="reach/R97-2.jpg" alt=""><time>07.2 s</time>拉出书脊</a><a class="cue" data-t="11.7" href="#R97-11.7"><img loading="lazy" src="reach/R97-3.jpg" alt=""><time>11.7 s</time>双手接书</a></div>
+<div class="bottom"><span>下肢出画</span><a aria-label="查看 R97 片源" href="https://www.pexels.com/video/8199378/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R97.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="低处" data-room="起居" data-batch="new" id="R98">
+<div class="media">
+<video src="reach/R98.mp4" data-poster="reach/R98.jpg" controls muted playsinline preload="none" aria-label="从一堆纸箱之间俯身搬出小箱子"></video>
+<button class="cover" hidden aria-label="从头播放 · 从一堆纸箱之间俯身搬出小箱子"><span></span></button>
+<b>R98　起居 · 低处</b><time>10.6 s</time></div>
+<div class="body">
+<h2><a href="#R98">从一堆纸箱之间俯身搬出小箱子</a></h2>
+<p>纸箱围住一块很窄的落脚区。看穿绿色长裤的人如何先探到箱子两边，把它提过相邻箱沿。</p>
+<div class="steps"><a class="cue" data-t="2.1" href="#R98-2.1"><img loading="lazy" src="reach/R98-1.jpg" alt=""><time>02.1 s</time>贴近纸箱</a><a class="cue" data-t="5.4" href="#R98-5.4"><img loading="lazy" src="reach/R98-2.jpg" alt=""><time>05.4 s</time>弯腰抓箱</a><a class="cue" data-t="8.6" href="#R98-8.6"><img loading="lazy" src="reach/R98-3.jpg" alt=""><time>08.6 s</time>侧转抱出</a></div>
+<div class="bottom"><span>双人站位可见</span><a aria-label="查看 R98 片源" href="https://www.pexels.com/video/women-organizing-boxes-7855453/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R98.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="高处" data-room="书架" data-batch="new" id="R99">
+<div class="media">
+<video src="reach/R99.mp4" data-poster="reach/R99.jpg" controls muted playsinline preload="none" aria-label="越过画框，把黑色书册插进壁架"></video>
+<button class="cover" hidden aria-label="从头播放 · 越过画框，把黑色书册插进壁架"><span></span></button>
+<b>R99　书架 · 高处</b><time>13.2 s</time></div>
+<div class="body">
+<h2><a href="#R99">越过画框，把黑色书册插进壁架</a></h2>
+<p>下方摆着画框，双手先举到架面以上，再把书从倾斜调到直立，贴到旁边的书上。</p>
+<div class="steps"><a class="cue" data-t="0.8" href="#R99-0.8"><img loading="lazy" src="reach/R99-1.jpg" alt=""><time>00.8 s</time>抬手托书</a><a class="cue" data-t="3.7" href="#R99-3.7"><img loading="lazy" src="reach/R99-2.jpg" alt=""><time>03.7 s</time>插进空位</a><a class="cue" data-t="6.5" href="#R99-6.5"><img loading="lazy" src="reach/R99-3.jpg" alt=""><time>06.5 s</time>收手查看</a></div>
+<div class="bottom"><span>上身侧后方</span><a aria-label="查看 R99 片源" href="https://www.pexels.com/video/7394169/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R99.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="越过" data-room="起居" data-batch="new" id="R100">
+<div class="media">
+<video src="reach/R100.mp4" data-poster="reach/R100.jpg" controls muted playsinline preload="none" aria-label="隔着扶手，把沙发上的白色长垫拉到外侧"></video>
+<button class="cover" hidden aria-label="从头播放 · 隔着扶手，把沙发上的白色长垫拉到外侧"><span></span></button>
+<b>R100　起居 · 越过</b><time>10.0 s</time></div>
+<div class="body">
+<h2><a href="#R100">隔着扶手，把沙发上的白色长垫拉到外侧</a></h2>
+<p>两人各抓一端。前方的人先把手探进座面内侧，再将长垫带到短扶手外面。</p>
+<div class="steps"><a class="cue" data-t="0.8" href="#R100-0.8"><img loading="lazy" src="reach/R100-1.jpg" alt=""><time>00.8 s</time>俯身探入</a><a class="cue" data-t="3.1" href="#R100-3.1"><img loading="lazy" src="reach/R100-2.jpg" alt=""><time>03.1 s</time>掀起一边</a><a class="cue" data-t="7.7" href="#R100-7.7"><img loading="lazy" src="reach/R100-3.jpg" alt=""><time>07.7 s</time>越过扶手</a></div>
+<div class="bottom"><span>双人站位可见</span><a aria-label="查看 R100 片源" href="https://www.pexels.com/video/7210878/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R100.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="高处" data-room="收纳" data-batch="new" id="R101">
+<div class="media">
+<video src="reach/R101.mp4" data-poster="reach/R101.jpg" controls muted playsinline preload="none" aria-label="站在柜底平台上，拨开挂着的衣物"></video>
+<button class="cover" hidden aria-label="从头播放 · 站在柜底平台上，拨开挂着的衣物"><span></span></button>
+<b>R101　收纳 · 高处</b><time>08.5 s</time></div>
+<div class="body">
+<h2><a href="#R101">站在柜底平台上，拨开挂着的衣物</a></h2>
+<p>柜底平台限制站位。双手交替拨开挤在一起的衣服，伸到垂下的衣摆后面，最后放手。</p>
+<div class="steps"><a class="cue" data-t="1.2" href="#R101-1.2"><img loading="lazy" src="reach/R101-1.jpg" alt=""><time>01.2 s</time>抬手选衣</a><a class="cue" data-t="4.3" href="#R101-4.3"><img loading="lazy" src="reach/R101-2.jpg" alt=""><time>04.3 s</time>向上探取</a><a class="cue" data-t="6.7" href="#R101-6.7"><img loading="lazy" src="reach/R101-3.jpg" alt=""><time>06.7 s</time>放开衣摆</a></div>
+<div class="bottom"><span>全身正面</span><a aria-label="查看 R101 片源" href="https://www.pexels.com/video/8083866/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R101.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="高处" data-room="储物" data-batch="new" id="R102">
+<div class="media">
+<video src="reach/R102.mp4" data-poster="reach/R102.jpg" controls muted playsinline preload="none" aria-label="从上排密集的小罐里取下一罐"></video>
+<button class="cover" hidden aria-label="从头播放 · 从上排密集的小罐里取下一罐"><span></span></button>
+<b>R102　储物 · 高处</b><time>10.4 s</time></div>
+<div class="body">
+<h2><a href="#R102">从上排密集的小罐里取下一罐</a></h2>
+<p>上排摆着一列相近的罐子。只用一只手把目标抽出，等过了层板前沿，另一只手才接住。</p>
+<div class="steps"><a class="cue" data-t="0.5" href="#R102-0.5"><img loading="lazy" src="reach/R102-1.jpg" alt=""><time>00.5 s</time>探向上层</a><a class="cue" data-t="2.8" href="#R102-2.8"><img loading="lazy" src="reach/R102-2.jpg" alt=""><time>02.8 s</time>向外取罐</a><a class="cue" data-t="5.4" href="#R102-5.4"><img loading="lazy" src="reach/R102-3.jpg" alt=""><time>05.4 s</time>收到眼前</a></div>
+<div class="bottom"><span>上身背面</span><a aria-label="查看 R102 片源" href="https://www.pexels.com/video/6023340/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R102.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="探入" data-room="起居" data-batch="new" id="R103">
+<div class="media">
+<video src="reach/R103.mp4" data-poster="reach/R103.jpg" controls muted playsinline preload="none" aria-label="隔着床边纸箱，把长衣物整件抽出来"></video>
+<button class="cover" hidden aria-label="从头播放 · 隔着床边纸箱，把长衣物整件抽出来"><span></span></button>
+<b>R103　起居 · 探入</b><time>15.7 s</time></div>
+<div class="body">
+<h2><a href="#R103">隔着床边纸箱，把长衣物整件抽出来</a></h2>
+<p>箱子放在床上，手必须先越过近侧盖板。衣物被提到肩高后才完全离开纸箱。</p>
+<div class="steps"><a class="cue" data-t="2.2" href="#R103-2.2"><img loading="lazy" src="reach/R103-1.jpg" alt=""><time>02.2 s</time>拨开箱盖</a><a class="cue" data-t="6.1" href="#R103-6.1"><img loading="lazy" src="reach/R103-2.jpg" alt=""><time>06.1 s</time>俯身探入</a><a class="cue" data-t="10.2" href="#R103-10.2"><img loading="lazy" src="reach/R103-3.jpg" alt=""><time>10.2 s</time>上提展开</a></div>
+<div class="bottom"><span>床角挡腿</span><a aria-label="查看 R103 片源" href="https://www.pexels.com/video/woman-unpacking-a-box-4278126/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R103.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="高处" data-room="储物" data-batch="new" id="R104">
+<div class="media">
+<video src="reach/R104.mp4" data-poster="reach/R104.jpg" controls muted playsinline preload="none" aria-label="提着布袋，从蔬菜架高层取一包食材"></video>
+<button class="cover" hidden aria-label="从头播放 · 提着布袋，从蔬菜架高层取一包食材"><span></span></button>
+<b>R104　储物 · 高处</b><time>10.0 s</time></div>
+<div class="body">
+<h2><a href="#R104">提着布袋，从蔬菜架高层取一包食材</a></h2>
+<p>下层菜筐向过道突出。站在筐外向上伸手，取出后退回过道，再把手臂收回身前。</p>
+<div class="steps"><a class="cue" data-t="1.2" href="#R104-1.2"><img loading="lazy" src="reach/R104-1.jpg" alt=""><time>01.2 s</time>找到位置</a><a class="cue" data-t="4.2" href="#R104-4.2"><img loading="lazy" src="reach/R104-2.jpg" alt=""><time>04.2 s</time>向上探取</a><a class="cue" data-t="6.6" href="#R104-6.6"><img loading="lazy" src="reach/R104-3.jpg" alt=""><time>06.6 s</time>后退收手</a></div>
+<div class="bottom"><span>全身侧面</span><a aria-label="查看 R104 片源" href="https://www.pexels.com/video/7125840/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R104.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="高处" data-room="书架" data-batch="new" id="R105">
+<div class="media">
+<video src="reach/R105.mp4" data-poster="reach/R105.jpg" controls muted playsinline preload="none" aria-label="在孩子身侧，向高处格架伸手"></video>
+<button class="cover" hidden aria-label="从头播放 · 在孩子身侧，向高处格架伸手"><span></span></button>
+<b>R105　书架 · 高处</b><time>24.6 s</time></div>
+<div class="body">
+<h2><a href="#R105">在孩子身侧，向高处格架伸手</a></h2>
+<p>书架由许多窄格组成，孩子坐在旁边。观察他单手伸到上方、另一手留在胸前的分工。</p>
+<div class="steps"><a class="cue" data-t="1.2" href="#R105-1.2"><img loading="lazy" src="reach/R105-1.jpg" alt=""><time>01.2 s</time>抬手指向</a><a class="cue" data-t="3.7" href="#R105-3.7"><img loading="lazy" src="reach/R105-2.jpg" alt=""><time>03.7 s</time>伸入上格</a><a class="cue" data-t="8.6" href="#R105-8.6"><img loading="lazy" src="reach/R105-3.jpg" alt=""><time>08.6 s</time>收回查看</a></div>
+<div class="bottom"><span>全身侧面</span><a aria-label="查看 R105 片源" href="https://www.pexels.com/video/a-girl-sitting-on-the-floor-and-a-man-looking-at-a-bookshelf-8655989/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R105.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="低处" data-room="起居" data-batch="new" id="R106">
+<div class="media">
+<video src="reach/R106.mp4" data-poster="reach/R106.jpg" controls muted playsinline preload="none" aria-label="把小茶几放到沙发和地毯之间"></video>
+<button class="cover" hidden aria-label="从头播放 · 把小茶几放到沙发和地毯之间"><span></span></button>
+<b>R106　起居 · 低处</b><time>10.0 s</time></div>
+<div class="body">
+<h2><a href="#R106">把小茶几放到沙发和地毯之间</a></h2>
+<p>双手分开抓住台面，让靠沙发一侧的桌腿先接近地面。再看手怎样扶着两边调整位置。</p>
+<div class="steps"><a class="cue" data-t="1.9" href="#R106-1.9"><img loading="lazy" src="reach/R106-1.jpg" alt=""><time>01.9 s</time>斜着搬入</a><a class="cue" data-t="4.6" href="#R106-4.6"><img loading="lazy" src="reach/R106-2.jpg" alt=""><time>04.6 s</time>降下桌腿</a><a class="cue" data-t="8.4" href="#R106-8.4"><img loading="lazy" src="reach/R106-3.jpg" alt=""><time>08.4 s</time>松手退开</a></div>
+<div class="bottom"><span>全身侧面</span><a aria-label="查看 R106 片源" href="https://www.pexels.com/video/7216748/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R106.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="探入" data-room="收纳" data-batch="new" id="R107">
+<div class="media">
+<video src="reach/R107.mp4" data-poster="reach/R107.jpg" controls muted playsinline preload="none" aria-label="从落地衣架上取一件针织衫"></video>
+<button class="cover" hidden aria-label="从头播放 · 从落地衣架上取一件针织衫"><span></span></button>
+<b>R107　收纳 · 探入</b><time>12.3 s</time></div>
+<div class="body">
+<h2><a href="#R107">从落地衣架上取一件针织衫</a></h2>
+<p>侧边的支架限制了抽出的方向。先顺着挂杆移到开口，再向上提，避免勾住相邻衣架。</p>
+<div class="steps"><a class="cue" data-t="2.6" href="#R107-2.6"><img loading="lazy" src="reach/R107-1.jpg" alt=""><time>02.6 s</time>推开衣架</a><a class="cue" data-t="7.3" href="#R107-7.3"><img loading="lazy" src="reach/R107-2.jpg" alt=""><time>07.3 s</time>抬高挂钩</a><a class="cue" data-t="9.4" href="#R107-9.4"><img loading="lazy" src="reach/R107-3.jpg" alt=""><time>09.4 s</time>带衣转身</a></div>
+<div class="bottom"><span>全身侧面</span><a aria-label="查看 R107 片源" href="https://www.pexels.com/video/woman-looking-at-clothes-in-a-clothing-rack-8580894/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R107.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="越过" data-room="起居" data-batch="new" id="R108">
+<div class="media">
+<video src="reach/R108.mp4" data-poster="reach/R108.jpg" controls muted playsinline preload="none" aria-label="在床边收起枕头，再撑住床面去够远侧"></video>
+<button class="cover" hidden aria-label="从头播放 · 在床边收起枕头，再撑住床面去够远侧"><span></span></button>
+<b>R108　起居 · 越过</b><time>10.0 s</time></div>
+<div class="body">
+<h2><a href="#R108">在床边收起枕头，再撑住床面去够远侧</a></h2>
+<p>床沿限制站位。移开枕头后，一手留在床面作支撑，另一手伸到更远的一边。</p>
+<div class="steps"><a class="cue" data-t="1.8" href="#R108-1.8"><img loading="lazy" src="reach/R108-1.jpg" alt=""><time>01.8 s</time>压平枕面</a><a class="cue" data-t="5.5" href="#R108-5.5"><img loading="lazy" src="reach/R108-2.jpg" alt=""><time>05.5 s</time>双手提起</a><a class="cue" data-t="9.3" href="#R108-9.3"><img loading="lazy" src="reach/R108-3.jpg" alt=""><time>09.3 s</time>支撑前伸</a></div>
+<div class="bottom"><span>床挡住腿部</span><a aria-label="查看 R108 片源" href="https://www.pexels.com/video/a-woman-is-putting-pillows-on-a-bed-9472827/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R108.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="高处" data-room="书架" data-batch="new" id="R109">
+<div class="media">
+<video src="reach/R109.mp4" data-poster="reach/R109.jpg" controls muted playsinline preload="none" aria-label="从通道走到书架前，抬臂够上排书"></video>
+<button class="cover" hidden aria-label="从头播放 · 从通道走到书架前，抬臂够上排书"><span></span></button>
+<b>R109　书架 · 高处</b><time>18.6 s</time></div>
+<div class="body">
+<h2><a href="#R109">从通道走到书架前，抬臂够上排书</a></h2>
+<p>从较远处选定目标，到架前只再挪一小步。看肩膀怎样逐渐抬高，手指才够到书脊。</p>
+<div class="steps"><a class="cue" data-t="5.8" href="#R109-5.8"><img loading="lazy" src="reach/R109-1.jpg" alt=""><time>05.8 s</time>沿架靠近</a><a class="cue" data-t="12.8" href="#R109-12.8"><img loading="lazy" src="reach/R109-2.jpg" alt=""><time>12.8 s</time>伸到高层</a><a class="cue" data-t="16.2" href="#R109-16.2"><img loading="lazy" src="reach/R109-3.jpg" alt=""><time>16.2 s</time>带书收回</a></div>
+<div class="bottom"><span>下肢局部出画</span><a aria-label="查看 R109 片源" href="https://www.pexels.com/video/man-picking-a-book-in-a-library-7778358/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R109.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="越过" data-room="起居" data-batch="new" id="R110">
+<div class="media">
+<video src="reach/R110.mp4" data-poster="reach/R110.jpg" controls muted playsinline preload="none" aria-label="隔着窄桌，踮脚擦到圆镜上沿"></video>
+<button class="cover" hidden aria-label="从头播放 · 隔着窄桌，踮脚擦到圆镜上沿"><span></span></button>
+<b>R110　起居 · 越过</b><time>10.2 s</time></div>
+<div class="body">
+<h2><a href="#R110">隔着窄桌，踮脚擦到圆镜上沿</a></h2>
+<p>窄桌和花架限制脚的位置。手里拿着抹布，先伸到镜子上缘，再向靠近绿植的一侧移动。</p>
+<div class="steps"><a class="cue" data-t="1.7" href="#R110-1.7"><img loading="lazy" src="reach/R110-1.jpg" alt=""><time>01.7 s</time>靠近镜子</a><a class="cue" data-t="5.6" href="#R110-5.6"><img loading="lazy" src="reach/R110-2.jpg" alt=""><time>05.6 s</time>踮脚伸臂</a><a class="cue" data-t="8.1" href="#R110-8.1"><img loading="lazy" src="reach/R110-3.jpg" alt=""><time>08.1 s</time>横向擦拭</a></div>
+<div class="bottom"><span>站位可见</span><a aria-label="查看 R110 片源" href="https://www.pexels.com/video/7551093/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R110.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="越过" data-room="厨房" data-batch="new" id="R111">
+<div class="media">
+<video src="reach/R111.mp4" data-poster="reach/R111.jpg" controls muted playsinline preload="none" aria-label="沿着支起的炉门从高位烤箱抽出长烤盘"></video>
+<button class="cover" hidden aria-label="从头播放 · 沿着支起的炉门从高位烤箱抽出长烤盘"><span></span></button>
+<b>R111　厨房 · 越过</b><time>17.3 s</time></div>
+<div class="body">
+<h2><a href="#R111">沿着支起的炉门从高位烤箱抽出长烤盘</a></h2>
+<p>用隔热布护住双手，先水平拉出烤盘。长边越过炉门后才转身把盘放到窗边。</p>
+<div class="steps"><a class="cue" data-t="6.2" href="#R111-6.2"><img loading="lazy" src="reach/R111-1.jpg" alt=""><time>06.2 s</time>打开炉门</a><a class="cue" data-t="11.2" href="#R111-11.2"><img loading="lazy" src="reach/R111-2.jpg" alt=""><time>11.2 s</time>两手探入</a><a class="cue" data-t="14.8" href="#R111-14.8"><img loading="lazy" src="reach/R111-3.jpg" alt=""><time>14.8 s</time>转向窗边</a></div>
+<div class="bottom"><span>腰部以上</span><a aria-label="查看 R111 片源" href="https://www.pexels.com/video/5309779/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R111.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="探入" data-room="书架" data-batch="new" id="R112">
+<div class="media">
+<video src="reach/R112.mp4" data-poster="reach/R112.jpg" controls muted playsinline preload="none" aria-label="背着书包，在桌椅和书架之间抽书"></video>
+<button class="cover" hidden aria-label="从头播放 · 背着书包，在桌椅和书架之间抽书"><span></span></button>
+<b>R112　书架 · 探入</b><time>16.0 s</time></div>
+<div class="body">
+<h2><a href="#R112">背着书包，在桌椅和书架之间抽书</a></h2>
+<p>另一侧是有人坐着的长桌。背包占住身后空间，抽书时身体侧转，让书绕开相邻的书脊。</p>
+<div class="steps"><a class="cue" data-t="1.3" href="#R112-1.3"><img loading="lazy" src="reach/R112-1.jpg" alt=""><time>01.3 s</time>摸到书脊</a><a class="cue" data-t="4.7" href="#R112-4.7"><img loading="lazy" src="reach/R112-2.jpg" alt=""><time>04.7 s</time>抽出深色书</a><a class="cue" data-t="6.4" href="#R112-6.4"><img loading="lazy" src="reach/R112-3.jpg" alt=""><time>06.4 s</time>转肩收回</a></div>
+<div class="bottom"><span>侧身中景</span><a aria-label="查看 R112 片源" href="https://www.pexels.com/video/8199440/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
+<a href="reach/R112.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
+</div></article>
+<article data-tag="越过" data-room="厨房" data-batch="old" id="R01">
+<div class="media">
+<video src="reach/R01.mp4" data-poster="reach/R01.jpg" controls muted playsinline preload="none" aria-label="侧身把烤盘送进炉内"></video>
 <button class="cover" hidden aria-label="从头播放 · 侧身把烤盘送进炉内"><span></span></button>
-<b>R01　越过</b><time>33.6 s</time></div>
+<b>R01　厨房 · 越过</b><time>33.6 s</time></div>
 <div class="body">
 <h2><a href="#R01">侧身把烤盘送进炉内</a></h2>
 <p>圆桌与放平的炉门夹住站位。看她怎样侧身前倾，送盘后先收手再关门。</p>
-<div class="steps"><a class="cue" data-t="7.1" href="#R01-7.1"><img src="reach/R01-1.jpg" alt=""><time>07.1 s</time>拉下炉门</a><a class="cue" data-t="15.2" href="#R01-15.2"><img src="reach/R01-2.jpg" alt=""><time>15.2 s</time>探身送盘</a><a class="cue" data-t="22.5" href="#R01-22.5"><img src="reach/R01-3.jpg" alt=""><time>22.5 s</time>收手关门</a></div>
+<div class="steps"><a class="cue" data-t="7.1" href="#R01-7.1"><img loading="lazy" src="reach/R01-1.jpg" alt=""><time>07.1 s</time>拉下炉门</a><a class="cue" data-t="15.2" href="#R01-15.2"><img loading="lazy" src="reach/R01-2.jpg" alt=""><time>15.2 s</time>探身送盘</a><a class="cue" data-t="22.5" href="#R01-22.5"><img loading="lazy" src="reach/R01-3.jpg" alt=""><time>22.5 s</time>收手关门</a></div>
 <div class="bottom"><span>腿部局部遮挡</span><a aria-label="查看 R01 片源" href="https://www.pexels.com/video/a-woman-baking-in-an-oven-8279744/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
 <a href="reach/R01.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
 </div></article>
-<article data-tag="低处" id="R02">
+<article data-tag="低处" data-room="洗护" data-batch="old" id="R02">
 <div class="media">
-<video src="reach/R02.mp4" poster="reach/R02.jpg" controls muted playsinline preload="none" aria-label="屈膝伸进低位滚筒取衣"></video>
+<video src="reach/R02.mp4" data-poster="reach/R02.jpg" controls muted playsinline preload="none" aria-label="屈膝伸进低位滚筒取衣"></video>
 <button class="cover" hidden aria-label="从头播放 · 屈膝伸进低位滚筒取衣"><span></span></button>
-<b>R02　低处</b><time>16.5 s</time></div>
+<b>R02　洗护 · 低处</b><time>16.5 s</time></div>
 <div class="body">
 <h2><a href="#R02">屈膝伸进低位滚筒取衣</a></h2>
 <p>衣篓挡在膝前。先看前两件衣物，再看最后一次怎样低头、送肩，把手探到深处。</p>
-<div class="steps"><a class="cue" data-t="1.3" href="#R02-1.3"><img src="reach/R02-1.jpg" alt=""><time>01.3 s</time>取出衣物</a><a class="cue" data-t="7.4" href="#R02-7.4"><img src="reach/R02-2.jpg" alt=""><time>07.4 s</time>低头深探</a><a class="cue" data-t="10.1" href="#R02-10.1"><img src="reach/R02-3.jpg" alt=""><time>10.1 s</time>撤手关门</a></div>
+<div class="steps"><a class="cue" data-t="1.3" href="#R02-1.3"><img loading="lazy" src="reach/R02-1.jpg" alt=""><time>01.3 s</time>取出衣物</a><a class="cue" data-t="7.4" href="#R02-7.4"><img loading="lazy" src="reach/R02-2.jpg" alt=""><time>07.4 s</time>低头深探</a><a class="cue" data-t="10.1" href="#R02-10.1"><img loading="lazy" src="reach/R02-3.jpg" alt=""><time>10.1 s</time>撤手关门</a></div>
 <div class="bottom"><span>桶内接触不可见</span><a aria-label="查看 R02 片源" href="https://www.pexels.com/video/man-removing-clothes-from-washing-machine-5592719/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
 <a href="reach/R02.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
 </div></article>
-<article data-tag="高处" id="R03">
+<article data-tag="高处" data-room="收纳" data-batch="old" id="R03">
 <div class="media">
-<video src="reach/R03.mp4" poster="reach/R03.jpg" controls muted playsinline preload="none" aria-label="隔着操作台取下高处红罐"></video>
+<video src="reach/R03.mp4" data-poster="reach/R03.jpg" controls muted playsinline preload="none" aria-label="隔着操作台取下高处红罐"></video>
 <button class="cover" hidden aria-label="从头播放 · 隔着操作台取下高处红罐"><span></span></button>
-<b>R03　高处</b><time>11.8 s</time></div>
+<b>R03　收纳 · 高处</b><time>11.8 s</time></div>
 <div class="body">
 <h2><a href="#R03">隔着操作台取下高处红罐</a></h2>
 <p>先扶台面，再向上伸双臂。留意红罐离开层板后，怎样经过悬挂的杯子落到台面。</p>
-<div class="steps"><a class="cue" data-t="0.7" href="#R03-0.7"><img src="reach/R03-1.jpg" alt=""><time>00.7 s</time>扶住台面</a><a class="cue" data-t="3.3" href="#R03-3.3"><img src="reach/R03-2.jpg" alt=""><time>03.3 s</time>伸向高架</a><a class="cue" data-t="6.2" href="#R03-6.2"><img src="reach/R03-3.jpg" alt=""><time>06.2 s</time>取罐下放</a></div>
+<div class="steps"><a class="cue" data-t="0.7" href="#R03-0.7"><img loading="lazy" src="reach/R03-1.jpg" alt=""><time>00.7 s</time>扶住台面</a><a class="cue" data-t="3.3" href="#R03-3.3"><img loading="lazy" src="reach/R03-2.jpg" alt=""><time>03.3 s</time>伸向高架</a><a class="cue" data-t="6.2" href="#R03-6.2"><img loading="lazy" src="reach/R03-3.jpg" alt=""><time>06.2 s</time>取罐下放</a></div>
 <div class="bottom"><span>脚部出画</span><a aria-label="查看 R03 片源" href="https://www.pexels.com/video/a-woman-reaching-a-jar-from-the-shelves-5453398/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
 <a href="reach/R03.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
 </div></article>
-<article data-tag="越过" id="R04">
+<article data-tag="越过" data-room="洗护" data-batch="old" id="R04">
 <div class="media">
-<video src="reach/R04.mp4" poster="reach/R04.jpg" controls muted playsinline preload="none" aria-label="隔着推车往机内送毛巾"></video>
+<video src="reach/R04.mp4" data-poster="reach/R04.jpg" controls muted playsinline preload="none" aria-label="隔着推车往机内送毛巾"></video>
 <button class="cover" hidden aria-label="从头播放 · 隔着推车往机内送毛巾"><span></span></button>
-<b>R04　越过</b><time>18.0 s</time></div>
+<b>R04　洗护 · 越过</b><time>18.0 s</time></div>
 <div class="body">
 <h2><a href="#R04">隔着推车往机内送毛巾</a></h2>
 <p>推车占据机门前的位置。人站在车侧，反复从篮内提起毛巾、越过车沿再递进圆口。</p>
-<div class="steps"><a class="cue" data-t="0.6" href="#R04-0.6"><img src="reach/R04-1.jpg" alt=""><time>00.6 s</time>俯身取巾</a><a class="cue" data-t="2.4" href="#R04-2.4"><img src="reach/R04-2.jpg" alt=""><time>02.4 s</time>越过车沿</a><a class="cue" data-t="5.4" href="#R04-5.4"><img src="reach/R04-3.jpg" alt=""><time>05.4 s</time>再次伸入</a></div>
+<div class="steps"><a class="cue" data-t="0.6" href="#R04-0.6"><img loading="lazy" src="reach/R04-1.jpg" alt=""><time>00.6 s</time>俯身取巾</a><a class="cue" data-t="2.4" href="#R04-2.4"><img loading="lazy" src="reach/R04-2.jpg" alt=""><time>02.4 s</time>越过车沿</a><a class="cue" data-t="5.4" href="#R04-5.4"><img loading="lazy" src="reach/R04-3.jpg" alt=""><time>05.4 s</time>再次伸入</a></div>
 <div class="bottom"><span>能看见站位</span><a aria-label="查看 R04 片源" href="https://www.pexels.com/video/woman-putting-towels-in-a-washing-machine-8756941/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
 <a href="reach/R04.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
 </div></article>
-<article data-tag="低处" id="R05">
+<article data-tag="低处" data-room="收纳" data-batch="old" id="R05">
 <div class="media">
-<video src="reach/R05.mp4" poster="reach/R05.jpg" controls muted playsinline preload="none" aria-label="在床侧拉开低抽屉收衣"></video>
+<video src="reach/R05.mp4" data-poster="reach/R05.jpg" controls muted playsinline preload="none" aria-label="在床侧拉开低抽屉收衣"></video>
 <button class="cover" hidden aria-label="从头播放 · 在床侧拉开低抽屉收衣"><span></span></button>
-<b>R05　低处</b><time>22.9 s</time></div>
+<b>R05　收纳 · 低处</b><time>22.9 s</time></div>
 <div class="body">
 <h2><a href="#R05">在床侧拉开低抽屉收衣</a></h2>
 <p>床边限制靠近的方向。一手拉出抽屉，另一手放入衣物，保持前倾整理后推回。</p>
-<div class="steps"><a class="cue" data-t="3.7" href="#R05-3.7"><img src="reach/R05-1.jpg" alt=""><time>03.7 s</time>转向床头</a><a class="cue" data-t="6.7" href="#R05-6.7"><img src="reach/R05-2.jpg" alt=""><time>06.7 s</time>拉开抽屉</a><a class="cue" data-t="14.6" href="#R05-14.6"><img src="reach/R05-3.jpg" alt=""><time>14.6 s</time>起身推回</a></div>
+<div class="steps"><a class="cue" data-t="3.7" href="#R05-3.7"><img loading="lazy" src="reach/R05-1.jpg" alt=""><time>03.7 s</time>转向床头</a><a class="cue" data-t="6.7" href="#R05-6.7"><img loading="lazy" src="reach/R05-2.jpg" alt=""><time>06.7 s</time>拉开抽屉</a><a class="cue" data-t="14.6" href="#R05-14.6"><img loading="lazy" src="reach/R05-3.jpg" alt=""><time>14.6 s</time>起身推回</a></div>
 <div class="bottom"><span>床挡住下肢</span><a aria-label="查看 R05 片源" href="https://www.pexels.com/video/woman-putting-clothes-inside-the-drawer-6792549/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
 <a href="reach/R05.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
 </div></article>
-<article data-tag="高处" id="R06">
+<article data-tag="高处" data-room="厨房" data-batch="old" id="R06">
 <div class="media">
-<video src="reach/R06.mp4" poster="reach/R06.jpg" controls muted playsinline preload="none" aria-label="从水槽上方的吊柜取摆件"></video>
+<video src="reach/R06.mp4" data-poster="reach/R06.jpg" controls muted playsinline preload="none" aria-label="从水槽上方的吊柜取摆件"></video>
 <button class="cover" hidden aria-label="从头播放 · 从水槽上方的吊柜取摆件"><span></span></button>
-<b>R06　高处</b><time>07.1 s</time></div>
+<b>R06　厨房 · 高处</b><time>07.1 s</time></div>
 <div class="body">
 <h2><a href="#R06">从水槽上方的吊柜取摆件</a></h2>
 <p>台面让人无法站到目标正下方。看左手支撑、另一只手伸向顶层，再将摆件降到胸前。</p>
-<div class="steps"><a class="cue" data-t="0.0" href="#R06-0"><img src="reach/R06-1.jpg" alt=""><time>00.0 s</time>扶台探取</a><a class="cue" data-t="1.5" href="#R06-1.5"><img src="reach/R06-2.jpg" alt=""><time>01.5 s</time>拿出摆件</a><a class="cue" data-t="3.7" href="#R06-3.7"><img src="reach/R06-3.jpg" alt=""><time>03.7 s</time>收臂关门</a></div>
+<div class="steps"><a class="cue" data-t="0.0" href="#R06-0"><img loading="lazy" src="reach/R06-1.jpg" alt=""><time>00.0 s</time>扶台探取</a><a class="cue" data-t="1.5" href="#R06-1.5"><img loading="lazy" src="reach/R06-2.jpg" alt=""><time>01.5 s</time>拿出摆件</a><a class="cue" data-t="3.7" href="#R06-3.7"><img loading="lazy" src="reach/R06-3.jpg" alt=""><time>03.7 s</time>收臂关门</a></div>
 <div class="bottom"><span>从伸手中段开始</span><a aria-label="查看 R06 片源" href="https://www.pexels.com/video/man-taking-a-decoration-from-a-cabinet-9241578/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
 <a href="reach/R06.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
 </div></article>
-<article data-tag="越过" id="R07">
+<article data-tag="越过" data-room="厨房" data-batch="old" id="R07">
 <div class="media">
-<video src="reach/R07.mp4" poster="reach/R07.jpg" controls muted playsinline preload="none" aria-label="越过炉门送入整盘纸杯蛋糕"></video>
+<video src="reach/R07.mp4" data-poster="reach/R07.jpg" controls muted playsinline preload="none" aria-label="越过炉门送入整盘纸杯蛋糕"></video>
 <button class="cover" hidden aria-label="从头播放 · 越过炉门送入整盘纸杯蛋糕"><span></span></button>
-<b>R07　越过</b><time>13.9 s</time></div>
+<b>R07　厨房 · 越过</b><time>13.9 s</time></div>
 <div class="body">
 <h2><a href="#R07">越过炉门送入整盘纸杯蛋糕</a></h2>
 <p>端盘时腾出一只手开门，再换双手保持烤盘水平，沿搁架送进炉腔。</p>
-<div class="steps"><a class="cue" data-t="0.7" href="#R07-0.7"><img src="reach/R07-1.jpg" alt=""><time>00.7 s</time>单手开门</a><a class="cue" data-t="3.2" href="#R07-3.2"><img src="reach/R07-2.jpg" alt=""><time>03.2 s</time>双手托盘</a><a class="cue" data-t="5.4" href="#R07-5.4"><img src="reach/R07-3.jpg" alt=""><time>05.4 s</time>送入撤手</a></div>
+<div class="steps"><a class="cue" data-t="0.7" href="#R07-0.7"><img loading="lazy" src="reach/R07-1.jpg" alt=""><time>00.7 s</time>单手开门</a><a class="cue" data-t="3.2" href="#R07-3.2"><img loading="lazy" src="reach/R07-2.jpg" alt=""><time>03.2 s</time>双手托盘</a><a class="cue" data-t="5.4" href="#R07-5.4"><img loading="lazy" src="reach/R07-3.jpg" alt=""><time>05.4 s</time>送入撤手</a></div>
 <div class="bottom"><span>上身近景</span><a aria-label="查看 R07 片源" href="https://www.pexels.com/video/a-woman-baking-cupcakes-in-the-oven-7525299/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
 <a href="reach/R07.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
 </div></article>
-<article data-tag="探入" id="R08">
+<article data-tag="探入" data-room="书架" data-batch="old" id="R08">
 <div class="media">
-<video src="reach/R08.mp4" poster="reach/R08.jpg" controls muted playsinline preload="none" aria-label="打开玻璃门，从书柜深处取书"></video>
+<video src="reach/R08.mp4" data-poster="reach/R08.jpg" controls muted playsinline preload="none" aria-label="打开玻璃门，从书柜深处取书"></video>
 <button class="cover" hidden aria-label="从头播放 · 打开玻璃门，从书柜深处取书"><span></span></button>
-<b>R08　探入</b><time>32.7 s</time></div>
+<b>R08　书架 · 探入</b><time>32.7 s</time></div>
 <div class="body">
 <h2><a href="#R08">打开玻璃门，从书柜深处取书</a></h2>
 <p>玻璃门向外打开。人留在门的一侧，手臂从门框内探入，书沿原路抽出。</p>
-<div class="steps"><a class="cue" data-t="9.1" href="#R08-9.1"><img src="reach/R08-1.jpg" alt=""><time>09.1 s</time>开玻璃门</a><a class="cue" data-t="17.3" href="#R08-17.3"><img src="reach/R08-2.jpg" alt=""><time>17.3 s</time>向里探手</a><a class="cue" data-t="25.4" href="#R08-25.4"><img src="reach/R08-3.jpg" alt=""><time>25.4 s</time>抽出书</a></div>
+<div class="steps"><a class="cue" data-t="9.1" href="#R08-9.1"><img loading="lazy" src="reach/R08-1.jpg" alt=""><time>09.1 s</time>开玻璃门</a><a class="cue" data-t="17.3" href="#R08-17.3"><img loading="lazy" src="reach/R08-2.jpg" alt=""><time>17.3 s</time>向里探手</a><a class="cue" data-t="25.4" href="#R08-25.4"><img loading="lazy" src="reach/R08-3.jpg" alt=""><time>25.4 s</time>抽出书</a></div>
 <div class="bottom"><span>玻璃反光遮挡手部</span><a aria-label="查看 R08 片源" href="https://www.pexels.com/video/a-man-opening-a-cabinet-shelf-and-looking-and-getting-a-book-there-8322011/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
 <a href="reach/R08.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
 </div></article>
-<article data-tag="高处" id="R09">
+<article data-tag="高处" data-room="洗护" data-batch="old" id="R09">
 <div class="media">
-<video src="reach/R09.mp4" poster="reach/R09.jpg" controls muted playsinline preload="none" aria-label="抱着衣篓向上层滚筒送衣"></video>
+<video src="reach/R09.mp4" data-poster="reach/R09.jpg" controls muted playsinline preload="none" aria-label="抱着衣篓向上层滚筒送衣"></video>
 <button class="cover" hidden aria-label="从头播放 · 抱着衣篓向上层滚筒送衣"><span></span></button>
-<b>R09　高处</b><time>11.0 s</time></div>
+<b>R09　洗护 · 高处</b><time>11.0 s</time></div>
 <div class="body">
 <h2><a href="#R09">抱着衣篓向上层滚筒送衣</a></h2>
 <p>一侧身体托住衣篓，另一只手拉开高位机门，抬肘把衣物送过圆形开口。</p>
-<div class="steps"><a class="cue" data-t="3.6" href="#R09-3.6"><img src="reach/R09-1.jpg" alt=""><time>03.6 s</time>侧身开门</a><a class="cue" data-t="6.5" href="#R09-6.5"><img src="reach/R09-2.jpg" alt=""><time>06.5 s</time>托篓取衣</a><a class="cue" data-t="8.5" href="#R09-8.5"><img src="reach/R09-3.jpg" alt=""><time>08.5 s</time>抬手送入</a></div>
+<div class="steps"><a class="cue" data-t="3.6" href="#R09-3.6"><img loading="lazy" src="reach/R09-1.jpg" alt=""><time>03.6 s</time>侧身开门</a><a class="cue" data-t="6.5" href="#R09-6.5"><img loading="lazy" src="reach/R09-2.jpg" alt=""><time>06.5 s</time>托篓取衣</a><a class="cue" data-t="8.5" href="#R09-8.5"><img loading="lazy" src="reach/R09-3.jpg" alt=""><time>08.5 s</time>抬手送入</a></div>
 <div class="bottom"><span>脚部出画</span><a aria-label="查看 R09 片源" href="https://www.pexels.com/video/woman-washing-clothes-5892554/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
 <a href="reach/R09.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
 </div></article>
-<article data-tag="高处" id="R10">
+<article data-tag="高处" data-room="厨房" data-batch="old" id="R10">
 <div class="media">
-<video src="reach/R10.mp4" poster="reach/R10.jpg" controls muted playsinline preload="none" aria-label="绕过垂下的绿植，把罐子放上层架"></video>
+<video src="reach/R10.mp4" data-poster="reach/R10.jpg" controls muted playsinline preload="none" aria-label="绕过垂下的绿植，把罐子放上层架"></video>
 <button class="cover" hidden aria-label="从头播放 · 绕过垂下的绿植，把罐子放上层架"><span></span></button>
-<b>R10　高处</b><time>12.3 s</time></div>
+<b>R10　厨房 · 高处</b><time>12.3 s</time></div>
 <div class="body">
 <h2><a href="#R10">绕过垂下的绿植，把罐子放上层架</a></h2>
 <p>隔着水槽连续摆两只罐。比较第二次前伸时，手和罐子相对枝叶、层板的位置。</p>
-<div class="steps"><a class="cue" data-t="0.6" href="#R10-0.6"><img src="reach/R10-1.jpg" alt=""><time>00.6 s</time>抬起第一罐</a><a class="cue" data-t="4.4" href="#R10-4.4"><img src="reach/R10-2.jpg" alt=""><time>04.4 s</time>回台取罐</a><a class="cue" data-t="7.4" href="#R10-7.4"><img src="reach/R10-3.jpg" alt=""><time>07.4 s</time>向里摆放</a></div>
+<div class="steps"><a class="cue" data-t="0.6" href="#R10-0.6"><img loading="lazy" src="reach/R10-1.jpg" alt=""><time>00.6 s</time>抬起第一罐</a><a class="cue" data-t="4.4" href="#R10-4.4"><img loading="lazy" src="reach/R10-2.jpg" alt=""><time>04.4 s</time>回台取罐</a><a class="cue" data-t="7.4" href="#R10-7.4"><img loading="lazy" src="reach/R10-3.jpg" alt=""><time>07.4 s</time>向里摆放</a></div>
 <div class="bottom"><span>枝叶遮住落点</span><a aria-label="查看 R10 片源" href="https://www.pexels.com/video/woman-putting-jars-into-cabinet-8580900/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
 <a href="reach/R10.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
 </div></article>
-<article data-tag="越过" id="R11">
+<article data-tag="越过" data-room="厨房" data-batch="old" id="R11">
 <div class="media">
-<video src="reach/R11.mp4" poster="reach/R11.jpg" controls muted playsinline preload="none" aria-label="一手扶住下翻门，另一手推进烤盘"></video>
+<video src="reach/R11.mp4" data-poster="reach/R11.jpg" controls muted playsinline preload="none" aria-label="一手扶住下翻门，另一手推进烤盘"></video>
 <button class="cover" hidden aria-label="从头播放 · 一手扶住下翻门，另一手推进烤盘"><span></span></button>
-<b>R11　越过</b><time>08.9 s</time></div>
+<b>R11　厨房 · 越过</b><time>08.9 s</time></div>
 <div class="body">
 <h2><a href="#R11">一手扶住下翻门，另一手推进烤盘</a></h2>
 <p>炉门落在身前。对照 R07，看她怎样分开双手的任务，在门板上方伸臂再抽回。</p>
-<div class="steps"><a class="cue" data-t="1.1" href="#R11-1.1"><img src="reach/R11-1.jpg" alt=""><time>01.1 s</time>拉下炉门</a><a class="cue" data-t="3.5" href="#R11-3.5"><img src="reach/R11-2.jpg" alt=""><time>03.5 s</time>扶门送盘</a><a class="cue" data-t="6.7" href="#R11-6.7"><img src="reach/R11-3.jpg" alt=""><time>06.7 s</time>收臂合门</a></div>
+<div class="steps"><a class="cue" data-t="1.1" href="#R11-1.1"><img loading="lazy" src="reach/R11-1.jpg" alt=""><time>01.1 s</time>拉下炉门</a><a class="cue" data-t="3.5" href="#R11-3.5"><img loading="lazy" src="reach/R11-2.jpg" alt=""><time>03.5 s</time>扶门送盘</a><a class="cue" data-t="6.7" href="#R11-6.7"><img loading="lazy" src="reach/R11-3.jpg" alt=""><time>06.7 s</time>收臂合门</a></div>
 <div class="bottom"><span>膝盖以下出画</span><a aria-label="查看 R11 片源" href="https://www.pexels.com/video/a-young-woman-putting-a-bake-pan-in-the-oven-12691854/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
 <a href="reach/R11.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
 </div></article>
-<article data-tag="探入" id="R12">
+<article data-tag="探入" data-room="厨房" data-batch="old" id="R12">
 <div class="media">
-<video src="reach/R12.mp4" poster="reach/R12.jpg" controls muted playsinline preload="none" aria-label="让开上翻的柜门，再取出玻璃杯"></video>
+<video src="reach/R12.mp4" data-poster="reach/R12.jpg" controls muted playsinline preload="none" aria-label="让开上翻的柜门，再取出玻璃杯"></video>
 <button class="cover" hidden aria-label="从头播放 · 让开上翻的柜门，再取出玻璃杯"><span></span></button>
-<b>R12　探入</b><time>11.1 s</time></div>
+<b>R12　厨房 · 探入</b><time>11.1 s</time></div>
 <div class="body">
 <h2><a href="#R12">让开上翻的柜门，再取出玻璃杯</a></h2>
 <p>柜门先向外抬起。留意前臂收回的时机，以及手怎样从门板下方探入、带杯退出。</p>
-<div class="steps"><a class="cue" data-t="0.1" href="#R12-0.1"><img src="reach/R12-1.jpg" alt=""><time>00.1 s</time>按开柜门</a><a class="cue" data-t="1.9" href="#R12-1.9"><img src="reach/R12-2.jpg" alt=""><time>01.9 s</time>抬臂探入</a><a class="cue" data-t="3.6" href="#R12-3.6"><img src="reach/R12-3.jpg" alt=""><time>03.6 s</time>带杯收回</a></div>
+<div class="steps"><a class="cue" data-t="0.1" href="#R12-0.1"><img loading="lazy" src="reach/R12-1.jpg" alt=""><time>00.1 s</time>按开柜门</a><a class="cue" data-t="1.9" href="#R12-1.9"><img loading="lazy" src="reach/R12-2.jpg" alt=""><time>01.9 s</time>抬臂探入</a><a class="cue" data-t="3.6" href="#R12-3.6"><img loading="lazy" src="reach/R12-3.jpg" alt=""><time>03.6 s</time>带杯收回</a></div>
 <div class="bottom"><span>手在柜内短暂遮挡</span><a aria-label="查看 R12 片源" href="https://www.pexels.com/video/a-woman-opening-a-button-operated-cabinets-4005225/" target="_blank" rel="noopener">来源 ↗</a><button class="copy" hidden>复制片段链接</button></div>
 <a href="reach/R12.mp4" class="retry" hidden>载入失败，单独打开视频 ↗</a>
 </div></article></main>
-<footer><p>每条保留单一机位的原始片长。标注来自画面观察，无法据此测量三维间隙或确认有无碰撞。<br>素材来自 <a href="https://www.pexels.com/license/">Pexels</a>，各条的来源可在卡片里打开。横竖屏均保留完整画幅。</p><a href="#top">返回顶部 ↑</a></footer>
+<div class="pages" hidden><a href="#top">回到筛选 ↑</a><div class="pager"><button data-turn="-1">上一页</button><select aria-label="跳到第几页"></select><button data-turn="1">下一页</button></div></div>
+<footer><p>每条保留原片时长。按首要空间限制分类，同一场地可能出现多次。脚部、目标物和抓握有时会被遮挡。<br>实拍素材来自 <a href="https://www.pexels.com/license/">Pexels</a>，各卡片附原始来源。单个视角无法确认三维间隙或碰撞。</p><a href="#top">返回顶部 ↑</a></footer>
 <script>
-const all=s=>Array.from(document.querySelectorAll(s)),cards=all('article'),vids=all('video')
-let speed=1
-function filter(kind){
- let count=0
- for(const a of cards){
-  a.hidden=kind!==''&&a.dataset.tag!==kind
-  if(a.hidden)a.querySelector('video').pause()
-  else count++
+const all=s=>Array.from(document.querySelectorAll(s)),one=s=>document.querySelector(s)
+const cards=all('article'),vids=all('video'),room=one('#room'),batch=one('#batch'),limit=12
+let speed=1,page=0,kind='',matches=[]
+function refill(){
+ const group=cards.filter(c=>(!batch.value||batch.value===c.dataset.batch)&&(!room.value||room.value===c.dataset.room))
+ matches=group.filter(c=>!kind||c.dataset.tag===kind)
+ for(const b of all('[data-kind]')){
+  const k=b.dataset.kind
+  b.textContent=(k||'全部')+' '+(k?group.filter(c=>c.dataset.tag===k).length:group.length)
+  b.setAttribute('aria-pressed',kind===k)
  }
- for(const b of all('[data-kind]'))b.setAttribute('aria-pressed',b.dataset.kind===kind)
- document.getElementById('count').textContent=kind?kind+' · '+count+' 条':'12 条新实拍'
+}
+function show(n){
+ const pages=Math.ceil(matches.length/limit)
+ page=Math.max(0,Math.min(pages-1,n))
+ const current=matches.slice(page*limit,page*limit+limit)
+ for(const c of cards){
+  c.hidden=!current.includes(c)
+  const v=c.querySelector('video')
+  if(c.hidden){if(!v.paused)v.pause()}
+  else if(!v.hasAttribute('poster'))v.poster=v.dataset.poster
+ }
+ one('#count').textContent=matches.length?(page*limit+1)+'–'+(page*limit+current.length)+' / '+matches.length+' 条':'0 条'
+ one('#empty').hidden=!!matches.length
+ one('.pages').hidden=pages<2
+ for(const pager of all('.pager')){
+  pager.hidden=pages<2
+  const selector=pager.querySelector('select')
+  selector.replaceChildren(...Array.from({length:pages},(_,i)=>new Option((i+1)+' / '+pages,i)))
+  selector.value=page
+ }
+ for(const b of all('[data-turn]'))b.disabled=+b.dataset.turn===1?page>=pages-1:page===0
+}
+function browse(n,scroll=false){
+ refill();show(n)
+ const state=new URLSearchParams()
+ if(batch.value!=='new')state.set('b',batch.value||'all')
+ if(room.value)state.set('r',room.value)
+ if(kind)state.set('k',kind)
+ if(page)state.set('p',page+1)
+ history.replaceState(null,'',location.pathname+(state.size?'#list-'+state:''))
+ if(scroll)window.scrollTo(0,0)
 }
 function mark(a,t){
  for(const c of cards)c.classList.toggle('selected',c===a)
@@ -248,7 +1502,6 @@ function mark(a,t){
 }
 function apply(a,t){
  const v=a.querySelector('video')
- if(a.hidden)filter('')
  mark(a,t)
  if(t===null)return
  for(const o of vids)if(o!==v&&!o.paused)o.pause()
@@ -278,17 +1531,33 @@ for(const a of cards){
   catch{prompt('复制当前片段链接',url)}
  }
 }
-for(const b of all('[data-kind]'))b.onclick=()=>{filter(b.dataset.kind);history.replaceState(null,'',location.pathname+location.search)}
+for(const b of all('[data-kind]'))b.onclick=()=>{kind=b.dataset.kind;browse(0)}
+for(const b of all('[data-turn]'))b.onclick=()=>browse(page+Number(b.dataset.turn),true)
+for(const b of all('.pager select'))b.onchange=()=>browse(+b.value,true)
+room.onchange=batch.onchange=()=>browse(0)
+one('#clear').onclick=()=>{kind=room.value='';browse(0)}
 for(const b of all('[data-rate]'))b.onclick=()=>{
  speed=Number(b.dataset.rate)
  for(const v of vids)v.defaultPlaybackRate=v.playbackRate=speed
  for(const other of all('[data-rate]'))other.setAttribute('aria-pressed',other===b)
 }
-document.querySelector('nav').hidden=false
+one('nav').hidden=one('.toolbar').hidden=false
 function openLink(){
- const m=/^#(R(?:0[1-9]|1[0-2]))(?:-(\d{1,2}(?:\.\d)?))?$/.exec(location.hash)
- if(!m)return
- const a=document.getElementById(m[1])
+ const m=/^#(R\d{2,3})(?:-(\d{1,3}(?:\.\d)?))?$/.exec(location.hash)
+ const a=m&&document.getElementById(m[1])
+ if(!a){
+  if(location.hash==='#top'&&matches.length)return
+  const q=new URLSearchParams(location.hash.startsWith('#list-')?location.hash.slice(6):'')
+  batch.value=({old:'old',all:''})[q.get('b')]??'new'
+  room.value=q.get('r')||''
+  if(room.selectedIndex<0)room.value=''
+  kind=all('[data-kind]').some(b=>b.dataset.kind===q.get('k'))?q.get('k'):''
+  refill();show(Number.parseInt(q.get('p'),10)-1||0);return
+ }
+ if(!matches.includes(a)){
+  kind=room.value='';batch.value=a.dataset.batch;refill()
+ }
+ show(Math.floor(matches.indexOf(a)/limit))
  apply(a,m[2]===undefined?null:Number(m[2]))
  a.scrollIntoView({block:'center'})
 }
