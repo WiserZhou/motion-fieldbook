@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="第三人称实拍选片册，观察人在窄道、台阶、车门和柜架周围如何通行与取物。"><meta name="robots" content="noindex"><title>走动与取物 · 实拍选片册</title>
+<style>
+:root{--bg:#f5f8f7;--fg:#17201f;--muted:#5b6867;--line:#d8dfdb;--a:#146755;--b:#a54c20;--y:#ad323d;--paper:white}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+a,button,input{font:inherit;color:inherit} a{text-decoration:none}button,a,select{touch-action:manipulation}
+button{border:0;background:none;padding:0;cursor:pointer}button:hover,a:hover{color:var(--a)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #219375;outline-offset:3px} [hidden]{display:none!important}
+.wrap{max-width:1500px;margin:auto;padding-inline:clamp(14px,3.6vw,60px)}
+header{padding:26px 0 16px}header>div,.line,.foot,.trow,.options,.controls,.playhead,.brand,.bar,.toolbar,nav,.counter{display:flex;align-items:center;gap:10px}
+header>div,.line,.foot,.trow,.playhead,.controls,.toolbar{justify-content:space-between}
+.brand{font-size:13px;font-weight:670;letter-spacing:.1em;color:var(--a)}
+.film{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--a);color:white}
+svg{display:block;flex-shrink:0}
+h1{font-size:clamp(27px,3vw,38px);font-weight:740;line-height:1.2;margin:16px 0 8px;letter-spacing:.02em}
+p{margin:0;color:var(--muted);font-size:14px}
+#share,.action,.lite{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px;line-height:1.3;border-radius:9px;padding:10px 14px;font-weight:560}
+#share,.lite{background:var(--paper);border:1px solid var(--line)}#share:hover,.lite:hover{border-color:var(--a)}
+.action{color:white;background:var(--a)}.action:hover{color:white;background:#0a513e}
+.stick{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{flex-wrap:wrap;padding-block:10px}
+nav{flex-wrap:wrap;gap:5px}nav button{display:flex;align-items:center;gap:8px;border-radius:9px;padding:9px 13px;white-space:nowrap;font-weight:580;font-size:14px}
+nav button[aria-pressed=true]{background:var(--fg);color:#fff}nav button:not([aria-pressed=true]):hover{background:#e2ebe6}
+nav span,.mono,code,time{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+nav span{opacity:.78;font-weight:500;font-size:12px}
+.options{font-size:13px;gap:16px}
+.options label{display:flex;gap:5px;align-items:center;cursor:pointer;color:var(--muted)}input{accent-color:var(--a)}
+.trow{margin:20px 0 12px;flex-wrap:wrap}.trow h2{font-size:18px;margin:0;display:flex;align-items:center;gap:8px}
+.trow p{font-size:13px}.trow i{display:inline-block;background:var(--a);width:8px;height:8px;border-radius:50%}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+article{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:box-shadow .15s,border .15s}
+article:has(.fav[aria-pressed=true]){border-color:#60a98c;box-shadow:0 0 0 1px #60a98c}
+.media{background:#131b1a;position:relative;isolation:isolate;aspect-ratio:16/9.6;display:block;width:100%;overflow:hidden}
+.media:before{content:'';position:absolute;inset:-16%;background:var(--image) center center/cover;filter:blur(18px);opacity:.38;z-index:-1}
+.media img{width:100%;height:100%;display:block;object-fit:contain}
+.media time,.launch{position:absolute;background:#101816dc;color:white;bottom:10px;padding:3px 7px;border-radius:6px;font-size:12px}
+.media time{right:10px}.launch{left:10px;display:flex;align-items:center;justify-content:center;border-radius:50%;width:34px;height:34px;background:#fffffff2;color:var(--fg)}
+.media:hover .launch{background:#fff;color:var(--a);transform:scale(1.1)}
+.desc{padding:13px 14px 12px}.line{gap:5px}
+.line b{display:flex;align-items:center;gap:8px;min-width:0;font-weight:650;font-size:16px;line-height:1.35}
+code{font-size:12px;padding:4px 7px;background:#e2f2eb;border-radius:6px;color:var(--a);letter-spacing:.025em}
+.B code{color:var(--b);background:#faecdf}.Y code{color:var(--y);background:#fae8eb}
+.fav{width:30px;height:30px;display:grid;place-items:center;flex:none;border-radius:7px;color:#616e6a}
+.fav:hover{background:#e5f2ec}.fav[aria-pressed=true]{color:#0d7058;background:#e5f2ec}.fav[aria-pressed=true] svg{fill:currentColor}
+.foot{color:var(--muted);font-size:12px;flex-wrap:wrap;gap:4px;padding-top:7px}.foot a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#c4c9c7}
+.foot .notes{display:flex;align-items:center;gap:7px}.notes span+span:before{content:'· ';margin-right:2px}
+.youtube{padding-top:6px}.youtube .trow i{background:var(--y)}
+.trip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#152021;gap:2px;position:relative}
+.trip img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}.trip:hover{filter:brightness(1.14)}
+#chosen{margin:14px 0 0;padding:12px 14px;border:1px solid #b4cac0;border-radius:10px;background:#ebf4f0;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+#codes{flex:1;min-width:8em;font-size:14px;overflow-wrap:anywhere;user-select:all}
+#none{text-align:center;padding:54px 12px}
+footer{margin:30px 0 0;padding:20px 0 32px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+details{margin-top:10px;max-width:860px}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit}
+dialog{padding:0;border:0;border-radius:16px;width:min(1100px,95vw);max-width:96vw;background:#161f1d;color:white;box-shadow:0 14px 70px #0006}
+dialog::backdrop{background:#0a1111d9;backdrop-filter:blur(3px)}body:has(dialog[open]){overflow:hidden}
+dialog video{display:block;width:100%;height:min(70dvh,690px);background:#070b0a;object-fit:contain}
+.playhead,.controls{padding:12px 17px;gap:12px}.playhead h2{font-size:17px;margin:0}.playhead>div{display:flex;align-items:center;gap:10px}
+dialog button{color:#e0ebe7;background:#263430;border-radius:9px;padding:7px 12px;font-size:14px;display:flex;align-items:center;gap:6px}dialog button:hover{background:#384943;color:white}
+dialog .fav{color:white}dialog .fav:hover{color:#192819}.controls label{font-size:14px}.controls input{accent-color:#95d5ba}
+dialog a{font-size:13px;color:#b1c5bc}.controls a:hover{color:white}.controls button:disabled{opacity:.42;cursor:default}
+#status{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:10;padding:10px 18px;border-radius:10px;background:#183d33;color:white;font-size:14px}
+@media(max-width:1060px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.options{gap:10px}nav button{padding:8px 9px}}
+@media(max-width:740px){header{padding-top:15px}.toolbar{gap:4px}.options{width:100%;justify-content:space-between}.grid{gap:11px}.desc{padding:9px}.line b{font-size:14px}nav{gap:2px}nav button{font-size:13px;gap:4px;padding:7px 8px}.trow p,footer{font-size:12px}.controls{flex-wrap:wrap;padding:10px}dialog video{height:56dvh}.bar{gap:5px}dialog button{padding:7px 8px}}
+@media(max-width:600px){.grid{grid-template-columns:1fr;gap:15px}.trow{margin:14px 0 10px;gap:3px}.desc{padding:10px 13px}.line b{font-size:16px}header p{font-size:13px}.stick{position:static}.controls a{display:none}.controls{gap:6px}.playhead h2{font-size:15px}.playhead{padding:11px}.playhead .bar{gap:3px}#share,.action{font-size:13px;padding:9px 10px}.media{aspect-ratio:16/10}}
+
+#issue{padding:10px 18px;background:#563b24}#issue a{color:white;text-decoration:underline}
+header p{font-size:16px}.trow i{display:none}.foot{font-size:13px}.trip{min-height:68px;color:white}
+body{min-height:100dvh}.media .launch{box-shadow:0 1px 7px #0003}
+#status{z-index:100;background:#124d3e;white-space:nowrap}
+nav span{font-size:13px}#shareOne{white-space:nowrap}
+@media(max-width:550px){.playhead{flex-wrap:wrap}.playhead .bar{width:100%;justify-content:flex-end}.controls{justify-content:space-between}.controls .bar{gap:6px}header p{font-size:14px}#share{padding:8px 10px;font-size:13px}.brand{font-size:12px}nav button{font-size:14px}.media{aspect-ratio:16/10}.media time{font-size:13px}}
+
+.mini{display:inline-flex;align-items:center;justify-content:center;font-size:14px;color:var(--a);text-decoration:underline;text-underline-offset:4px}
+.trip.simple{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px;background:#f6efee;color:#8b252c;min-height:0}
+#thumbs{color:#8b252c;white-space:nowrap;padding:4px 8px;border:1px solid #dec6c2;border-radius:7px}
+.header-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header>.line{flex-wrap:wrap}
+@media(max-width:550px){.header-actions{gap:10px}#share{padding:7px}.mini{font-size:13px}}
+</style></head>
+<body>
+<header class="wrap"><div class="line" style="margin-top:22px">
+<div class="brand"><span class="film"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.7" fill="none"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 8h18M3 16h18M8 3v5m8-5v5M8 16v5m8-5v5"/></svg></span>第三人称实拍选片册</div>
+<div class="header-actions"><a class="mini" href="lite.html">轻量版</a><button id="share">复制链接</button></div></div>
+<h1>走动避障与受限空间取物</h1>
+<p>看人怎样绕开障碍、调整落脚点，或在狭小空间伸手取物。</p>
+</header>
+<div class="stick"><div class="wrap toolbar"><nav id="tabs" aria-label="筛选视频"></nav>
+<div class="options"><label><input type="checkbox" id="hd">只看高清</label>
+<button class="action" id="run">连续播放</button></div></div></div>
+<main class="wrap">
+<div id="chosen" hidden><strong>已选</strong><span id="codes" class="mono"></span><button id="copy" class="lite">复制编号</button></div>
+<section id="local"><div class="trow"><h2><i></i><span id="count"></span></h2><p id="intro"></p></div><div class="grid" id="cards"></div></section>
+<section class="youtube" id="yt"><div class="trow"><h2><i></i><span id="ycount"></span></h2><p>点标题卡片前往 YouTube。仅初筛，未核对全片。</p><button id="thumbs" type="button">加载 YouTube 缩略图</button></div><div class="grid" id="links"></div></section>
+<p hidden id="none">还没有选片。点片名旁的书签即可加入。</p>
+<footer>视频来自 <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels</a>，全程静音。点书签收藏，选择仅存于当前浏览器。YouTube 候选在原站播放。</footer></main>
+<dialog id="viewer" aria-labelledby="vtitle">
+<div class="playhead"><div><code id="vkey"></code><h2 id="vtitle"></h2></div><div class="bar"><button id="shareOne">分享本片</button><button class="fav" id="mark" aria-label="选中当前片"></button><button id="close" aria-label="关闭">关闭　×</button></div></div>
+<video controlslist="nodownload" id="film" controls muted playsinline preload="none"></video>
+<div id="issue" hidden>暂时无法播放，请打开<a id="backup" target="_blank" rel="noopener noreferrer">原片页面</a>。</div><div class="controls"><div class="bar"><button id="prev">上一条</button><button id="next">下一条</button></div>
+<a id="source" target="_blank" rel="noopener noreferrer">查看来源</a>
+<div class="bar"><label><input type="checkbox" id="auto"> 连播</label><span id="position" class="mono"></span></div></div>
+</dialog>
+<div id="status" role="status" hidden></div>
+
+<script>
+'use strict'
+const movies=[{"key":"A01","id":"12187771","label":"沿倒木过溪","tag":"林地","note":"远景","dur":13.246567,"at":9.6,"source":"Pexels","width":1280,"height":720,"url":"https://www.pexels.com/es-es/video/cruce-hombre-caminando-bosque-12187771/","cdn":"https://videos.pexels.com/video-files/12187771/12187771-hd_1920_1080_30fps.mp4","cover":"posters/A01.jpg","src":"video/A01.mp4"},{"key":"A02","id":"7567906","label":"抱纸箱提袋下窄梯","tag":"楼梯","note":"","dur":12.8,"at":6.3,"source":"Pexels","width":720,"height":1280,"url":"https://www.pexels.com/video/man-going-downstairs-while-holds-bags-and-boxes-7567906/","cdn":"https://videos.pexels.com/video-files/7567906/7567906-hd_1080_1920_25fps.mp4","cover":"posters/A02.jpg","src":"video/A02.mp4"},{"key":"A04","id":"7348324","label":"溪边换脚跨石","tag":"落脚","note":"","dur":14.708333,"at":7.3,"source":"Pexels","width":1280,"height":720,"url":"https://www.pexels.com/video/a-man-walking-in-a-river-7348324/","cdn":"https://videos.pexels.com/video-files/7348324/7348324-hd_1920_1080_24fps.mp4","cover":"posters/A04.jpg","src":"video/A04.mp4"},{"key":"A05","id":"7253201","label":"提包验票过闸","tag":"闸机","note":"","dur":16.96,"at":5.8,"source":"Pexels","width":720,"height":1280,"url":"https://www.pexels.com/video/man-entering-into-the-metro-7253201/","cdn":"https://videos.pexels.com/video-files/7253201/7253201-hd_1080_1920_25fps.mp4","cover":"posters/A05.jpg","src":"video/A05.mp4"},{"key":"A06","id":"8292924","label":"从小车取箱送上楼","tag":"楼梯","note":"","dur":23.690333,"at":15.0,"source":"Pexels","width":1280,"height":720,"url":"https://www.pexels.com/video/a-man-waving-hi-to-neighbors-while-bringing-a-box-up-the-stairs-8292924/","cdn":"https://videos.pexels.com/video-files/8292924/8292924-hd_1920_1080_30fps.mp4","cover":"posters/A06.jpg","src":"video/A06.mp4"},{"key":"A07","id":"11974307","label":"巷中拐弯跨门槛","tag":"门口","note":"","dur":10.443767,"at":9.3,"source":"Pexels","width":720,"height":1280,"url":"https://www.pexels.com/video/a-young-woman-walking-down-the-street-and-entering-a-house-11974307/","cdn":"https://videos.pexels.com/video-files/11974307/11974307-hd_1080_1920_30fps.mp4","cover":"posters/A07.jpg","src":"video/A07.mp4"},{"key":"A09","id":"17291280","label":"沿曲折石墩过水","tag":"落脚","note":"结束时仍在石上","dur":28.5285,"at":22.7,"source":"Pexels","width":1280,"height":720,"url":"https://www.pexels.com/video/a-person-walking-across-a-stream-of-water-17291280/","cdn":"https://videos.pexels.com/video-files/17291280/17291280-hd_1920_1080_30fps.mp4","cover":"posters/A09.jpg","src":"video/A09.mp4"},{"key":"A10","id":"8726218","label":"张臂转体跨石上岸","tag":"落脚","note":"","dur":12.012,"at":9.5,"source":"Pexels","width":720,"height":1280,"url":"https://www.pexels.com/video/a-man-crossing-a-stream-8726218/","cdn":"https://videos.pexels.com/video-files/8726218/8726218-hd_1080_1920_24fps.mp4","cover":"posters/A10.jpg","src":"video/A10.mp4"},{"key":"A12","id":"9941133","label":"扶岩壁穿过窄缝","tag":"岩缝","note":"上身为主","dur":19.4,"at":6.4,"source":"Pexels","width":1280,"height":676,"url":"https://www.pexels.com/video/video-of-backpacker-walking-in-cave-9941133/","cdn":"https://videos.pexels.com/video-files/9941133/9941133-uhd_4096_2160_25fps.mp4","cover":"posters/A12.jpg","src":"video/A12.mp4"},{"key":"A13","id":"7347876","label":"抱箱子在楼梯转角换向","tag":"楼梯","note":"多人","dur":20.84,"at":12.4,"source":"Pexels","width":1280,"height":720,"url":"https://www.pexels.com/video/family-carrying-boxes-upstairs-7347876/","cdn":"https://videos.pexels.com/video-files/7347876/7347876-hd_1920_1080_25fps.mp4","cover":"posters/A13.jpg","src":"video/A13.mp4"},{"key":"A14","id":"8992813","label":"背外送箱上楼","tag":"楼梯","note":"","dur":12.666667,"at":4.8,"source":"Pexels","width":720,"height":1280,"url":"https://www.pexels.com/video/man-carrying-thermal-bag-going-up-the-stairs-8992813/","cdn":"https://videos.pexels.com/video-files/8992813/8992813-hd_1080_1920_30fps.mp4","cover":"posters/A14.jpg","src":"video/A14.mp4"},{"key":"A15","id":"4277722","label":"两人抬大箱绕过扶手","tag":"楼梯","note":"双人","dur":17.44,"at":7.7,"source":"Pexels","width":1280,"height":720,"url":"https://www.pexels.com/video/a-couple-carrying-boxes-going-up-the-stairs-4277722/","cdn":"https://videos.pexels.com/video-files/4277722/4277722-hd_1920_1080_25fps.mp4","cover":"posters/A15.jpg","src":"video/A15.mp4"},{"key":"A17","id":"8968732","label":"同伴扶手沿原木行走","tag":"林地","note":"两人","dur":12.75,"at":8.2,"source":"Pexels","width":676,"height":1280,"url":"https://www.pexels.com/video/a-woman-walking-on-a-tree-log-8968732/","cdn":"https://videos.pexels.com/video-files/8968732/8968732-uhd_2160_4096_24fps.mp4","cover":"posters/A17.jpg","src":"video/A17.mp4"},{"key":"A18","id":"4081583","label":"从卖场货架间转入主通道","tag":"通道","note":"背面跟拍","dur":25.025,"at":10.8,"source":"Pexels","width":720,"height":1280,"url":"https://www.pexels.com/video/a-man-walking-inside-the-supermarket-4081583/","cdn":"https://videos.pexels.com/video-files/4081583/4081583-hd_1080_1920_30fps.mp4","cover":"posters/A18.jpg","src":"video/A18.mp4"},{"key":"A19","id":"9490101","label":"扶栏沿旋梯下楼","tag":"楼梯","note":"栏杆遮挡","dur":12.76,"at":9.2,"source":"Pexels","width":720,"height":1280,"url":"https://www.pexels.com/video/a-woman-walking-down-the-stairs-9490101/","cdn":"https://videos.pexels.com/video-files/9490101/9490101-hd_1080_1920_25fps.mp4","cover":"posters/A19.jpg","src":"video/A19.mp4"},{"key":"A20","id":"9073198","label":"林道抬脚跨过横木","tag":"落脚","note":"腿部特写","dur":12.2122,"at":4.3,"source":"Pexels","width":1280,"height":720,"url":"https://www.pexels.com/video/close-up-footage-of-a-person-walking-in-a-forest-9073198/","cdn":"https://videos.pexels.com/video-files/9073198/9073198-hd_1920_1080_30fps.mp4","cover":"posters/A20.jpg","src":"video/A20.mp4"},{"key":"B01","id":"8726231","label":"打开尾门，探身取帽","tag":"车厢","note":"","dur":12.012,"at":5.3,"source":"Pexels","width":720,"height":1280,"url":"https://www.pexels.com/video/man-opening-the-trunk-of-his-car-8726231/","cdn":"https://videos.pexels.com/video-files/8726231/8726231-hd_1080_1920_24fps.mp4","cover":"posters/B01.jpg","src":"video/B01.mp4"},{"key":"B04","id":"6646647","label":"从车厢深处搬出物资箱","tag":"车厢","note":"","dur":14.973292,"at":7.4,"source":"Pexels","width":720,"height":1280,"url":"https://www.pexels.com/video/a-person-unloading-boxes-from-a-car-6646647/","cdn":"https://videos.pexels.com/video-files/6646647/6646647-hd_1080_1920_24fps.mp4","cover":"posters/B04.jpg","src":"video/B04.mp4"},{"key":"B09","id":"5901666","label":"屈膝往滚筒里送衣","tag":"低处","note":"滚筒内机位","dur":23.24,"at":11.5,"source":"Pexels","width":1280,"height":676,"url":"https://www.pexels.com/video/a-man-putting-clothes-inside-a-washing-machine-5901666/","cdn":"https://videos.pexels.com/video-files/5901666/5901666-uhd_4096_2160_25fps.mp4","cover":"posters/B09.jpg","src":"video/B09.mp4"},{"key":"B12","id":"10477323","label":"从书架高层抽出书本","tag":"高处","note":"","dur":29.5,"at":12.0,"source":"Pexels","width":1280,"height":720,"url":"https://www.pexels.com/video/librarian-taking-books-from-shelves-10477323/","cdn":"https://videos.pexels.com/video-files/10477323/10477323-hd_1920_1080_30fps.mp4","cover":"posters/B12.jpg","src":"video/B12.mp4"},{"key":"B13","id":"8102400","label":"避开柜门伸手探入","tag":"柜内","note":"柜门遮挡","dur":19.32,"at":5.1,"source":"Pexels","width":1280,"height":720,"url":"https://www.pexels.com/video/a-woman-getting-some-stuff-from-the-cabinet-in-the-office-8102400/","cdn":"https://videos.pexels.com/video-files/8102400/8102400-hd_1920_1080_25fps.mp4","cover":"posters/B13.jpg","src":"video/B13.mp4"},{"key":"B15","id":"7280813","label":"托住衣篓向滚筒伸手","tag":"柜内","note":"放入","dur":10.01,"at":8.9,"source":"Pexels","width":720,"height":1280,"url":"https://www.pexels.com/video/a-woman-holding-a-laundry-basket-7280813/","cdn":"https://videos.pexels.com/video-files/7280813/7280813-hd_1080_1920_24fps.mp4","cover":"posters/B15.jpg","src":"video/B15.mp4"},{"key":"B17","id":"5100065","label":"越过冷柜边沿探取商品","tag":"冷柜","note":"上身为主","dur":12.1121,"at":6.3,"source":"Pexels","width":1280,"height":720,"url":"https://www.pexels.com/video/woman-in-grocery-store-looking-for-frozen-products-5100065/","cdn":"https://videos.pexels.com/video-files/5100065/5100065-hd_1920_1080_30fps.mp4","cover":"posters/B17.jpg","src":"video/B17.mp4"},{"key":"B18","id":"4170834","label":"探入货车搬出纸箱","tag":"车厢","note":"","dur":12.8,"at":8.5,"source":"Pexels","width":720,"height":1280,"url":"https://www.pexels.com/video/a-man-unloading-boxes-from-the-car-4170834/","cdn":"https://videos.pexels.com/video-files/4170834/4170834-hd_1080_1920_25fps.mp4","cover":"posters/B18.jpg","src":"video/B18.mp4"},{"key":"B19","id":"9472856","label":"低头伸入车门放购物袋","tag":"车门","note":"车内视角","dur":13.013,"at":6.5,"source":"Pexels","width":720,"height":1280,"url":"https://www.pexels.com/video/a-woman-in-the-back-seat-of-a-car-with-a-bag-9472856/","cdn":"https://videos.pexels.com/video-files/9472856/9472856-hd_1080_1920_24fps.mp4","cover":"posters/B19.jpg","src":"video/B19.mp4"},{"key":"B20","id":"4005223","label":"将烤盘送入敞开的烤箱","tag":"烤箱","note":"近景","dur":20.286933,"at":6.0,"source":"Pexels","width":1280,"height":720,"url":"https://www.pexels.com/video/a-woman-cooking-in-an-oven-4005223/","cdn":"https://videos.pexels.com/video-files/4005223/4005223-hd_1920_1080_30fps.mp4","cover":"posters/B20.jpg","src":"video/B20.mp4"},{"key":"B21","id":"6549980","label":"在窄书架间抽书带走","tag":"书架","note":"","dur":22.68,"at":9.6,"source":"Pexels","width":720,"height":1280,"url":"https://www.pexels.com/video/man-picking-up-a-book-from-the-shelf-6549980/","cdn":"https://videos.pexels.com/video-files/6549980/6549980-hd_1080_1920_25fps.mp4","cover":"posters/B21.jpg","src":"video/B21.mp4"},{"key":"B22","id":"8889750","label":"打开吊柜伸手取餐盘","tag":"柜内","note":"手臂特写","dur":20.458333,"at":9.5,"source":"Pexels","width":1280,"height":676,"url":"https://www.pexels.com/video/person-getting-plates-in-cabinet-8889750/","cdn":"https://videos.pexels.com/video-files/8889750/8889750-uhd_4096_2160_24fps.mp4","cover":"posters/B22.jpg","src":"video/B22.mp4"},{"key":"B23","id":"8086908","label":"从衣柜隔层取出收纳盒","tag":"柜内","note":"背面视角","dur":19.76,"at":10.1,"source":"Pexels","width":1280,"height":720,"url":"https://www.pexels.com/video/a-man-getting-a-white-box-from-a-cabinet-8086908/","cdn":"https://videos.pexels.com/video-files/8086908/8086908-hd_1920_1080_25fps.mp4","cover":"posters/B23.jpg","src":"video/B23.mp4"},{"key":"B24","id":"5701058","label":"在尾门下整理蔬果","tag":"车厢","note":"双人","dur":13.44,"at":7.5,"source":"Pexels","width":1280,"height":720,"url":"https://www.pexels.com/video/people-putting-their-groceries-into-the-car-trunk-5701058/","cdn":"https://videos.pexels.com/video-files/5701058/5701058-hd_1920_1080_25fps.mp4","cover":"posters/B24.jpg","src":"video/B24.mp4"},{"key":"B25","id":"8580884","label":"抬臂越过层板擦柜内侧","tag":"柜内","note":"探入擦拭","dur":13.833333,"at":8.2,"source":"Pexels","width":1280,"height":720,"url":"https://www.pexels.com/video/a-woman-cleaning-the-kitchen-cabinet-8580884/","cdn":"https://videos.pexels.com/video-files/8580884/8580884-hd_1920_1080_30fps.mp4","cover":"posters/B25.jpg","src":"video/B25.mp4"},{"key":"B26","id":"6550669","label":"从紧排的书中抽出几本","tag":"书架","note":"书架内视角","dur":17.64,"at":9.0,"source":"Pexels","width":720,"height":1280,"url":"https://www.pexels.com/video/a-woman-getting-books-from-the-shelf-6550669/","cdn":"https://videos.pexels.com/video-files/6550669/6550669-hd_1080_1920_25fps.mp4","cover":"posters/B26.jpg","src":"video/B26.mp4"}], online=[{"key":"Y01","id":"bRfvTX5L5j0","label":"侧身穿过农场摆门","group":"A","source":"YouTube","channel":"cupienniusmies","dur":26,"original_title":"Kissing gate","url":"https://www.youtube.com/watch?v=bRfvTX5L5j0","review":"metadata_and_three_public_thumbnails_only","covers":["https://i.ytimg.com/vi/bRfvTX5L5j0/1.jpg","https://i.ytimg.com/vi/bRfvTX5L5j0/2.jpg","https://i.ytimg.com/vi/bRfvTX5L5j0/3.jpg"]},{"key":"Y02","id":"hzR2yPvxNbg","label":"徒步跨越田间栅栏","group":"A","source":"YouTube","channel":"Ellee Seymour","dur":35,"original_title":"Sally's stile","url":"https://www.youtube.com/watch?v=hzR2yPvxNbg","review":"metadata_and_three_public_thumbnails_only","covers":["https://i.ytimg.com/vi/hzR2yPvxNbg/1.jpg","https://i.ytimg.com/vi/hzR2yPvxNbg/2.jpg","https://i.ytimg.com/vi/hzR2yPvxNbg/3.jpg"]},{"key":"Y03","id":"pn0LV8sRlR8","label":"扶两侧岩壁穿狭谷","group":"A","source":"YouTube","channel":"Dye Family","dur":23,"original_title":"Zebra Slot Canyon","url":"https://www.youtube.com/watch?v=pn0LV8sRlR8","review":"metadata_and_three_public_thumbnails_only","covers":["https://i.ytimg.com/vi/pn0LV8sRlR8/1.jpg","https://i.ytimg.com/vi/pn0LV8sRlR8/2.jpg","https://i.ytimg.com/vi/pn0LV8sRlR8/3.jpg"]},{"key":"Y04","id":"mMp3cEUdylc","label":"背重包跨过倒树","group":"A","source":"YouTube","channel":"Karolina Śmiech","dur":12,"original_title":"How to cross a fallen tree with a heavy backpack on","url":"https://www.youtube.com/watch?v=mMp3cEUdylc","review":"metadata_and_three_public_thumbnails_only","covers":["https://i.ytimg.com/vi/mMp3cEUdylc/1.jpg","https://i.ytimg.com/vi/mMp3cEUdylc/2.jpg","https://i.ytimg.com/vi/mMp3cEUdylc/3.jpg"]},{"key":"Y05","id":"XA_MLmU54qI","label":"沿细木过河","group":"A","source":"YouTube","channel":"Kid Thomson Media Productions","dur":30,"original_title":"Crossing the River Ayr over a log","url":"https://www.youtube.com/watch?v=XA_MLmU54qI","review":"metadata_and_three_public_thumbnails_only","covers":["https://i.ytimg.com/vi/XA_MLmU54qI/1.jpg","https://i.ytimg.com/vi/XA_MLmU54qI/2.jpg","https://i.ytimg.com/vi/XA_MLmU54qI/3.jpg"]},{"key":"Y06","id":"L6UlbKlrO1U","label":"背包穿石缝","group":"A","source":"YouTube","channel":"water_skipper","dur":22,"original_title":"squeezing through canyon at Providence Canyon State Park.","url":"https://www.youtube.com/watch?v=L6UlbKlrO1U","review":"metadata_and_three_public_thumbnails_only","covers":["https://i.ytimg.com/vi/L6UlbKlrO1U/1.jpg","https://i.ytimg.com/vi/L6UlbKlrO1U/2.jpg","https://i.ytimg.com/vi/L6UlbKlrO1U/3.jpg"]},{"key":"Y07","id":"G4todvcEKG0","label":"红衣行人踩石过河","group":"A","source":"YouTube","channel":"WildPlacePictures","dur":24,"original_title":"Crossing the wonderful Stepping Stones over the River Dove at Dovedale Derbyshire England","url":"https://www.youtube.com/watch?v=G4todvcEKG0","review":"metadata_and_three_public_thumbnails_only","covers":["https://i.ytimg.com/vi/G4todvcEKG0/1.jpg","https://i.ytimg.com/vi/G4todvcEKG0/2.jpg","https://i.ytimg.com/vi/G4todvcEKG0/3.jpg"]},{"key":"Y08","id":"1gDhq5_W6vA","label":"贴身挤过砂岩裂缝","group":"A","source":"YouTube","channel":"Brian Christensen","dur":48,"original_title":"M.M. in the Squeeze (Joint Trail)","url":"https://www.youtube.com/watch?v=1gDhq5_W6vA","review":"metadata_and_three_public_thumbnails_only","covers":["https://i.ytimg.com/vi/1gDhq5_W6vA/1.jpg","https://i.ytimg.com/vi/1gDhq5_W6vA/2.jpg","https://i.ytimg.com/vi/1gDhq5_W6vA/3.jpg"]},{"key":"Y09","id":"OaRMu68CEBA","label":"登山杖辅助过独木桥","group":"A","source":"YouTube","channel":"idahohikingclub","dur":15,"original_title":"Goose Creek log bridge crossing #2","url":"https://www.youtube.com/watch?v=OaRMu68CEBA","review":"metadata_and_three_public_thumbnails_only","covers":["https://i.ytimg.com/vi/OaRMu68CEBA/1.jpg","https://i.ytimg.com/vi/OaRMu68CEBA/2.jpg","https://i.ytimg.com/vi/OaRMu68CEBA/3.jpg"]},{"key":"Y10","id":"c5CrQ3bkIQM","label":"林间沿原木过沟","group":"A","source":"YouTube","channel":"YouTube","dur":18,"original_title":"Crossing on a log","url":"https://www.youtube.com/watch?v=c5CrQ3bkIQM","review":"metadata_and_three_public_thumbnails_only","covers":["https://i.ytimg.com/vi/c5CrQ3bkIQM/1.jpg","https://i.ytimg.com/vi/c5CrQ3bkIQM/2.jpg","https://i.ytimg.com/vi/c5CrQ3bkIQM/3.jpg"]},{"key":"Y11","id":"WPvDGuZyV4k","label":"贴地找沙发下的钥匙","group":"B","source":"YouTube","channel":"Airbuzz Technologies","dur":12,"original_title":"stock footage man looking under the couch for his keys","url":"https://www.youtube.com/watch?v=WPvDGuZyV4k","review":"metadata_and_three_public_thumbnails_only","covers":["https://i.ytimg.com/vi/WPvDGuZyV4k/1.jpg","https://i.ytimg.com/vi/WPvDGuZyV4k/2.jpg","https://i.ytimg.com/vi/WPvDGuZyV4k/3.jpg"]},{"key":"Y12","id":"HRl9ndAau0g","label":"探进滚筒取衣","group":"B","source":"YouTube","channel":"LaundryExtra","dur":21,"original_title":"Unloading Washing Machine","url":"https://www.youtube.com/watch?v=HRl9ndAau0g","review":"metadata_and_three_public_thumbnails_only","covers":["https://i.ytimg.com/vi/HRl9ndAau0g/1.jpg","https://i.ytimg.com/vi/HRl9ndAau0g/2.jpg","https://i.ytimg.com/vi/HRl9ndAau0g/3.jpg"]},{"key":"Y13","id":"I0gUK4rTAVc","label":"从后备厢卸出刨床","group":"B","source":"YouTube","channel":"Matthias random stuff","dur":32,"original_title":"Unloading a planer from car trunk without lifting","url":"https://www.youtube.com/watch?v=I0gUK4rTAVc","review":"metadata_and_three_public_thumbnails_only","covers":["https://i.ytimg.com/vi/I0gUK4rTAVc/1.jpg","https://i.ytimg.com/vi/I0gUK4rTAVc/2.jpg","https://i.ytimg.com/vi/I0gUK4rTAVc/3.jpg"]},{"key":"Y14","id":"qpUiyNPEht0","label":"从低处洗碗机取餐具","group":"B","source":"YouTube","channel":"Sarah Humby","dur":10,"original_title":"emptying the dishwasher","url":"https://www.youtube.com/watch?v=qpUiyNPEht0","review":"metadata_and_three_public_thumbnails_only","covers":["https://i.ytimg.com/vi/qpUiyNPEht0/1.jpg","https://i.ytimg.com/vi/qpUiyNPEht0/2.jpg","https://i.ytimg.com/vi/qpUiyNPEht0/3.jpg"]},{"key":"Y15","id":"Pg1XzuI9BiI","label":"弯腰往滚筒里装衣","group":"B","source":"YouTube","channel":"Motion Array","dur":18,"original_title":"Filling Washing Machine Stock Video","url":"https://www.youtube.com/watch?v=Pg1XzuI9BiI","review":"metadata_and_three_public_thumbnails_only","covers":["https://i.ytimg.com/vi/Pg1XzuI9BiI/1.jpg","https://i.ytimg.com/vi/Pg1XzuI9BiI/2.jpg","https://i.ytimg.com/vi/Pg1XzuI9BiI/3.jpg"]},{"key":"Y16","id":"5lbFUOjHH7A","label":"俯身从洗碗机取餐具","group":"B","source":"YouTube","channel":"Jessica Diric","dur":46,"original_title":"Faster than Daddy unloading the dishwasher!","url":"https://www.youtube.com/watch?v=5lbFUOjHH7A","review":"metadata_and_three_public_thumbnails_only","covers":["https://i.ytimg.com/vi/5lbFUOjHH7A/1.jpg","https://i.ytimg.com/vi/5lbFUOjHH7A/2.jpg","https://i.ytimg.com/vi/5lbFUOjHH7A/3.jpg"]}]
+const all=[...movies,...online], $=s=>document.querySelector(s)
+const markIcon='<svg width="19" height="20" viewBox="0 0 20 22" stroke="currentColor" stroke-linejoin="round" fill="none" stroke-width="1.8"><path d="M4 3Q4 2 5 2H15Q16 2 16 3V20L10 16L4 20Z"/></svg>'
+const launch='<span class="launch"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2L14 8L4 14Z"/></svg></span>'
+const clock=t=>String(Math.floor(Math.round(t)/60)).padStart(2,'0')+':'+String(Math.round(t)%60).padStart(2,'0')
+const escapeText=s=>String(s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;')
+const storageKey='fieldbook-public-1'
+let saved=new Set()
+try{saved=new Set(JSON.parse(localStorage.getItem(storageKey)||'[]').filter(k=>all.some(r=>r.key===k)))}catch(_){}
+const linkProps='target="_blank" rel="noopener noreferrer"'
+let mode='all',view=[],queue=[],index=0, timer
+const d=$('#viewer'), film=$('#film'), mark=$('#mark')
+mark.innerHTML=markIcon
+function access(r){return r.src}
+let showThumbs=false
+function row(r){
+  const web=r.key[0]==='Y',g=web?r.group:r.key[0],k=r.key
+  const figure=web&&!showThumbs?'<a class="trip simple" '+linkProps+' href="'+r.url+'"><strong>YouTube</strong><span>原站观看</span></a>':web?'<a aria-label="在 YouTube 打开 '+k+'" '+linkProps+' href="'+r.url+'" class="trip">'+r.covers.map((s,i)=>'<img loading="lazy" alt="'+k+' · 缩略图 '+(i+1)+'" src="'+s+'">').join('')+'</a>':
+  '<button class="media" data-play="'+k+'" aria-label="播放 '+k+' '+r.label+'" ><img loading="lazy" alt="'+r.label+'" src="'+r.cover+'">'+launch+'<time>'+clock(r.dur)+'</time></button>'
+  const tag=web? (g==='A'?'走动':'伸手')+' · '+clock(r.dur):r.tag
+  const source=web?'YouTube':'Pexels'
+  return '<article class="'+k[0]+'" data-id="'+k+'">'+figure+
+  '<div class="desc"><div class="line"><b><code>'+k+'</code>'+r.label+'</b><button data-mark="'+k+'" class="fav" aria-label="收藏 '+k+'" aria-pressed="'+saved.has(k)+'">'+markIcon+'</button></div>'+
+  '<div class="foot"><div class="notes"><span>'+tag+'</span>'+(r.note?'<span>'+r.note+'</span>':'')+
+  '</div><a '+linkProps+' title="'+escapeText(web?r.original_title:'查看素材页面')+'" href="'+r.url+'">'+source+'</a></div></div></article>'
+}
+const modes={all:'全部',A:'走动避障',B:'伸手取物',Y:'YouTube',fav:'已选'}
+const isHD=r=>r.width&&Math.min(r.width,r.height)>=720
+function filtered(m){
+ const pool=$('#hd').checked?all.filter(isHD):all
+ return pool.filter(r=>m==='all'||(m==='fav'?saved.has(r.key):r.key[0]===m))
+}
+const order=['A04','B17','A02','B01','A07','B18','A01','B04','A05','B12','A10','B19','A09','B09','A06','B13','A17','B20','A19','B21']
+function sorted(rows){
+  return rows.slice().sort((a,b)=>(order.includes(a.key)?order.indexOf(a.key):50)-(order.includes(b.key)?order.indexOf(b.key):50))
+}
+function update(){
+ if(mode==='Y')$('#hd').checked=false
+ const list=filtered(mode), ext=list.filter(r=>r.key[0]==='Y')
+ view=list.filter(r=>r.key[0]!=='Y')
+ if(mode==='all')view=sorted(view)
+ $('#tabs').innerHTML=Object.entries(modes).map(([id,t])=>'<button data-tab="'+id+'" aria-pressed="'+(id===mode)+'">'+t+'<span>'+(id==='Y'?online.length:id==='fav'?saved.size:filtered(id).length)+'</span></button>').join('')
+ $('#local').hidden=!view.length
+ $('#yt').hidden=!ext.length
+ $('#run').hidden=!view.length
+ $('#none').hidden=list.length!==0
+ $('#none').textContent=saved.size?'所选视频中没有高清条目。取消勾选即可查看其余条目。':'还没有选片。点片名旁的书签即可加入。'
+ $('#chosen').hidden=mode!=='fav'||!saved.size
+ $('#codes').textContent=[...saved].sort().join('  ')
+ const secs=view.reduce((n,r)=>n+r.dur,0)
+ $('#count').textContent='可直接播放 · '+view.length+' 条'
+ $('#intro').textContent='A 走动　B 伸手　·　'+clock(secs)+'　·　静音全片'
+ $('#ycount').textContent='YouTube 候选 · '+ext.length+' 条'
+ $('#cards').innerHTML=view.map(row).join(''); $('#cards').querySelectorAll('img').forEach((el,n)=>{if(n<6)el.loading='eager';const paint=()=>el.parentElement.style.setProperty('--image','url('+el.getAttribute('src')+')');if(el.complete)paint();else el.onload=paint})
+ $('#links').innerHTML=ext.map(row).join('')
+}
+function toggle(key){
+ if(saved.has(key))saved.delete(key);else saved.add(key)
+ try{localStorage.setItem(storageKey,JSON.stringify([...saved]))}catch(_){}
+ update()
+ if(d.open) mark.setAttribute('aria-pressed',String(saved.has(key)))
+}
+function go(to){
+ if(typeof d.showModal!=='function' && queue[to]){location.assign(queue[to].src);return}
+
+ if(to<0||to>=queue.length)return
+ index=to
+ const r=queue[index]
+ $('#vtitle').textContent=r.label
+ $('#vkey').textContent=r.key
+ $('#position').textContent=(index+1)+' / '+queue.length
+ $('#source').href=r.url
+ $('#source').textContent='查看原片'
+ $('#prev').disabled=index===0
+ $('#next').disabled=index===queue.length-1
+ mark.setAttribute('aria-pressed',String(saved.has(r.key)))
+ film.pause();film.muted=true;film.poster=r.cover
+ $('#issue').hidden=true
+ $('#backup').href=r.url
+ film.onerror=()=>{
+    if(!d.open||!film.hasAttribute('src'))return
+    if(film.src!==r.cdn){film.src=r.cdn; film.play().catch(()=>{})}
+    else $('#issue').hidden=false
+ }
+ film.src=access(r)
+ if(!d.open)d.showModal();$('#shareOne').textContent='分享本片'
+ film.play().catch(()=>{})
+}
+function play(key,auto){
+ queue=view.slice()
+ $('#auto').checked=auto
+ go(queue.findIndex(r=>r.key===key))
+}
+$('#thumbs').onclick=()=>{
+ showThumbs=!showThumbs
+ $('#thumbs').textContent=showThumbs?'隐藏缩略图':'加载 YouTube 缩略图'
+ update()
+}
+$('#tabs').onclick=e=>{
+ const el=e.target.closest('[data-tab]')
+ if(el){mode=el.dataset.tab;if(mode==='fav')$('#hd').checked=false;update();window.scrollTo(0,0)}
+}
+$('#hd').onchange=()=>{if(mode==='Y')mode='all';update();window.scrollTo(0,0)}
+$('main').onclick=e=>{
+ const playBtn=e.target.closest('[data-play]'),fav=e.target.closest('[data-mark]')
+ if(playBtn)play(playBtn.dataset.play,false)
+ if(fav)toggle(fav.dataset.mark)
+}
+$('#run').onclick=()=>{if(view.length)play(view[0].key,true)}
+$('#close').onclick=()=>d.close()
+mark.onclick=()=>toggle(queue[index].key)
+$('#prev').onclick=()=>go(index-1)
+$('#next').onclick=()=>go(index+1)
+d.onclose=()=>{film.onerror=null;film.pause();film.removeAttribute('src');film.load()}
+d.onclick=e=>{if(e.target===d)d.close()}
+film.onended=()=>{if($('#auto').checked&&index<queue.length-1)go(index+1)}
+document.addEventListener('keydown',e=>{
+ if(!d.open||e.target===film||e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.key==='ArrowRight')go(index+1)
+ else if(e.key==='ArrowLeft')go(index-1)
+ else if(e.key.toLowerCase()==='s')toggle(queue[index].key)
+})
+$('#copy').onclick=async()=>{
+ const s=$('#codes').textContent
+ let ok=false
+ try{await navigator.clipboard.writeText(s);ok=true}catch(_){
+   const rng=document.createRange(),sel=window.getSelection()
+   rng.selectNodeContents($('#codes'));sel.removeAllRanges();sel.addRange(rng)
+   try{ok=document.execCommand('copy')}catch(_){}
+ }
+ $('#status').textContent=ok?'已复制 '+saved.size+' 个编号':'已选中编号，请按系统复制键'
+ $('#status').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('#status').hidden=true,2300)
+}
+update()
+
+async function share(key,btn){
+ const u=new URL(location.href)
+ u.search='';u.hash=key
+ try{
+   await navigator.clipboard.writeText(u.href)
+   btn.textContent='已复制链接'
+   setTimeout(()=>btn.textContent=key?'分享本片':'复制链接',1800)
+ } catch(e){window.prompt('复制链接',u.href)}
+}
+$('#share').onclick=()=>share('',$('#share'))
+$('#shareOne').onclick=()=>share(queue[index].key,$('#shareOne'))
+function visit(){
+ const k=location.hash.slice(1)
+ if(movies.some(a=>a.key===k)){
+  mode='all';$('#hd').checked=false;update();play(k,false)
+ }
+}
+window.addEventListener('hashchange',visit)
+visit()
+
+</script></body></html>
