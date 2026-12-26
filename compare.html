@@ -87,9 +87,14 @@ aside{display:flex;flex-direction:column;border:1px solid var(--line);border-rad
 @media(max-width:1130px){.wrap{width:98%}main{gap:14px}.tools{font-size:13px}.tools button,.tools select{padding:6px 8px}.tools .group{gap:4px}.control{padding:8px 12px 12px}.details{margin-top:12px}#copy{margin-left:0}.textskip{display:none}.tools #play{min-width:50px}.bar small{display:none}}
 @media(max-width:900px){.wrap{width:min(100%,800px);padding:0 12px 15px}header{margin-bottom:12px;height:55px}main{display:block}aside{margin-top:14px;height:590px}.find{padding:11px 12px}.find .status{padding-bottom:7px}.filter{margin:0}.find form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.clip img{width:132px}.clip strong{font-size:15px}.clip{padding:7px}.clip small{font-size:13px}.foot{margin-top:10px;padding-top:8px}}
 @media(max-width:600px){.wrap{padding:0 9px 15px}header{height:48px;margin-bottom:9px}.brand{gap:7px}.brand svg{width:22px}.extra,.brand i,.brand a,.foot>span{display:none}h1{font-size:16px}.sum{padding:2px 7px;font-size:11px}header>a{font-size:13px}.bar div{font-size:12px;padding:8px 10px;gap:6px}#stage{border-radius:12px}.control{padding:6px 9px 10px}.tools{gap:7px;margin-top:4px}.tools .group{flex:1;justify-content:space-between;gap:4px}.tools button,.tools select{padding:6px 7px;font-size:13px;min-height:33px}.tools select{max-width:94px}.tools #play{min-width:45px}.tools #play svg{display:none}.tools .group:first-child{width:100%;flex:auto}.tools .group:first-child button{flex:1}.tools #contact{flex:1.45}.tools #fullscreen{flex:none;padding:6px 10px}.title{width:100%;flex:auto;gap:9px}h2{font-size:18px}.meta{margin-top:9px;font-size:13px;gap:7px 10px}.details{margin:11px 1px 0}.modes button{padding:4px 12px;font-size:13px}.foot{font-size:12px}.find form{display:block}.filter{margin-top:8px}.clip strong{font-size:14px}.clip img{width:38%}.chip{padding:3px 7px}.find b{font-size:16px}.find .status{padding-bottom:8px}aside{height:610px}.clip small{font-size:12px}#frame{font-size:12px}}
-</style></head>
+</style><script id="long-link">
+if(!location.search&&/^#?(R\d{2,3})?$/.test(location.hash)){
+ const k=location.hash.slice(1)
+ location.replace('rooms.html'+(k?'#'+k+'-motion':''))
+}
+</script></head>
 <body><div class="wrap">
-<header><div class="brand"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="3" width="26" height="22" rx="5" fill="currentColor"/><path d="M14 3v22M6 10l5 4-5 4zM18 10l5 4-5 4z" fill="#fff" stroke="#fff" stroke-width="1.2"/></svg><a href="./">实拍选片册</a><i>/</i><h1>双臂动作对照</h1><span class="sum">100 条</span></div><nav class="group"><a style="font-weight:700;color:#116650" href="rooms.html">100 条新场景 ↗</a><a style="font-weight:650" href="bakehouse.html">R01 精建场景 ↗</a><a class="extra" href="reach.html">原片选片册 ↗</a></nav></header>
+<header><div class="brand"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="3" width="26" height="22" rx="5" fill="currentColor"/><path d="M14 3v22M6 10l5 4-5 4zM18 10l5 4-5 4z" fill="#fff" stroke="#fff" stroke-width="1.2"/></svg><a href="./">实拍选片册</a><i>/</i><h1>双臂动作对照</h1><span class="sum">100 条</span></div><nav class="group"><a style="font-weight:700;color:#116650" href="rooms.html">100 条连续动作 ↗</a><a style="font-weight:650" href="bakehouse.html">R01 精建场景 ↗</a><a class="extra" href="reach.html">原片选片册 ↗</a></nav></header>
 <main><div class="viewer" id="view">
 <section id="stage" aria-label="同步回放">
 <div class="bar"><div><span></span>原视频<small id="leftSub">实拍局部</small></div><div><span></span>重建效果<small id="rightSub">SMPL · 双臂近景</small></div></div>
@@ -105,7 +110,7 @@ aside{display:flex;flex-direction:column;border:1px solid var(--line);border-rad
 </div></div></section>
 <section class="details">
 <div class="line"><div class="title"><span id="key"></span><h2 id="title"></h2></div><div class="modes" aria-label="视角"><button data-mode="arms" aria-pressed="true">双臂近景</button><button data-mode="full" aria-pressed="false">全身</button><button data-mode="room" hidden>整屋双手版</button></div></div>
-<div class="meta"><a hidden id="newRoom" href="bakehouse.html#motion"><b>看新场景 ↗</b></a><span class="chip" id="result"></span><span id="hand"></span><span id="type"></span><a id="context" href="reach.html" target="_blank" rel="noopener">看前后动作 ↗</a><a id="source" target="_blank" rel="noopener">原片来源 ↗</a><button id="copy">复制本条链接</button></div>
+<div class="meta"><a hidden id="newRoom" href="bakehouse.html#motion"><b>看连续动作 ↗</b></a><span class="chip" id="result"></span><span id="hand"></span><span id="type"></span><a id="context" href="reach.html" target="_blank" rel="noopener">旧选片 ↗</a><a id="source" target="_blank" rel="noopener">原片来源 ↗</a><button id="copy">复制本条链接</button></div>
 <div class="foot">
 <details><summary>怎样看这组对照</summary><p>每段只保留伸手过程。原片和仿真以 25 帧 / 秒配对，默认半速循环。选「全身」查看原片完整画面。标记线为仿真手指第一次接触目标附近的显示帧，原片接触时刻可能不同。</p><p>三维动作来自单目实拍拟合及关节控制，重建机位单独选择以看清双臂。被挡或出画的肢体依靠补估，支撑踝固定，通常只有主动手具备五指控制。物理接触按简化碰撞体受力判定。结果为「仅接触」的片段未验证拿稳或取出。</p><p id="metrics"></p></details>
 <span>← → 切换　空格暂停　逗号 / 句号逐帧</span></div>
@@ -154,7 +159,7 @@ function load(r,view,auto=true,position=0){
  const room=mode==='room',full=mode==='full';
  v.pause();cancelAnimationFrame(raf);n=room?79:46;
  $('title').textContent=room?'右手开合柜门，左手取杯':r.title;
- $('key').textContent=r.k;$('newRoom').hidden=false;$('newRoom').href='rooms.html#'+r.k;
+ $('key').textContent=r.k;$('newRoom').hidden=false;$('newRoom').href='rooms.html#'+r.k+'-motion';
  $('leftSub').textContent=full?'实拍全画面':'实拍局部';
  $('rightSub').textContent=room?'SMPL · 整屋双手版':full?'SMPL · 全身':'SMPL · 双臂近景';
  $('result').textContent=room?'开柜取杯':labels[r.kind];$('result').className='chip '+(room?'lift':r.kind);
