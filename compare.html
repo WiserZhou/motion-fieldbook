@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>双臂动作对照 · 100 条实拍与重建</title>
+<style>
+:root{--paper:#f4f6f2;--ink:#18352f;--fade:#536b63;--line:#d7e1da;--jade:#0a6c55;--deep:#102721;--mint:#a5f5d1;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+button,input,select,a{font:inherit;color:inherit}
+a,button,select{touch-action:manipulation;cursor:pointer}
+a{color:var(--jade);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+button{background:none;border:0;padding:0}button:disabled{cursor:default;opacity:.42}
+button:not(:disabled):hover{filter:brightness(.92)}
+:focus-visible{outline:3px solid #df963f;outline-offset:2px}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}svg{width:18px;height:18px;display:block;flex:none}
+.wrap{width:min(96%,1570px);margin:auto;padding:0 10px 24px}
+header,.line,.tools,.group,.status,.icons,.meta,.brand,.foot{display:flex;align-items:center;gap:10px}
+header,.line,.tools,.status,.foot{justify-content:space-between}
+header{height:64px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.brand{gap:12px;font-weight:700;letter-spacing:.02em}.brand svg{color:var(--jade);width:28px;height:28px}.brand i{font-style:normal;color:#afbeb6;font-weight:400}
+h1{font-size:18px;letter-spacing:.02em}.sum{font-size:12px;color:var(--jade);background:#dceee5;padding:3px 9px;border-radius:20px;font-weight:600}
+header a{font-size:14px}main{display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,24vw,365px);gap:20px;align-items:start}
+.viewer{min-width:0}
+#stage{color:white;background:var(--deep);overflow:hidden;border-radius:var(--radius);box-shadow:0 4px 15px #1027210a}
+.bar{display:grid;grid-template-columns:1fr 1fr;font-size:14px;font-weight:600;letter-spacing:.045em}
+.bar div{display:flex;align-items:center;gap:9px;padding:11px 18px}
+.bar div+div{border-left:1px solid #446157}
+.bar span{width:7px;height:7px;border-radius:50%;background:#f8d897}
+.bar div+div span{background:#8de7c3}
+.bar small{font-size:12px;font-weight:450;letter-spacing:0;color:#b7cdc4;margin-left:auto}
+.screen{position:relative;aspect-ratio:2/1;background:#10211e;overflow:hidden}
+.screen:after{content:"";position:absolute;left:calc(50% - 1px);top:0;bottom:0;width:2px;background:var(--deep);pointer-events:none}
+video{display:block;width:100%;height:100%;object-fit:contain;cursor:pointer;touch-action:manipulation}
+#notice{position:absolute;inset:0;background:#14291eda;z-index:2;display:grid;place-content:center;padding:14px;gap:14px;text-align:center}#notice a{color:var(--mint)}
+#stage:fullscreen{border-radius:0;display:flex;flex-direction:column;justify-content:center}
+#stage:fullscreen .screen{height:min(50vw,calc(100dvh - 142px));width:100%;flex:none}
+#stage:fullscreen .bar,#stage:fullscreen .control{width:min(100vw,calc(200dvh - 284px));margin:auto}
+#stage:fullscreen .control{width:100%;max-width:1400px;margin-top:0}#stage:fullscreen .bar{margin-bottom:0}
+.control{padding:10px 17px 14px}
+.trackrow{display:flex;gap:14px;align-items:center;font-variant-numeric:tabular-nums;font-size:13px}
+#frame{color:#f0fff9;white-space:nowrap;min-width:73px;text-align:right}
+.track{position:relative;width:100%;height:24px;display:flex;align-items:center}
+.track i{position:absolute;top:4px;bottom:4px;width:2px;background:#ffca87;pointer-events:none}
+input[type=range]{margin:0;width:100%;cursor:pointer;accent-color:#93ecc4;height:22px}
+.tools{margin-top:6px;flex-wrap:wrap;font-size:14px;gap:7px}
+.group{gap:5px}.tools button,.tools select{color:#f3fcf7;background:#244239;border-radius:7px;padding:7px 11px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:35px}
+.tools button:hover{background:#37574d}.tools #play{background:var(--mint);color:#123329;font-weight:650;min-width:77px}
+#contact{color:#ffdbab}.tools select{border:0;max-width:115px}
+#fullscreen{padding:8px}
+.details{margin:18px 2px 8px}
+.line{align-items:center;flex-wrap:wrap;gap:10px}
+h2{font-size:clamp(19px,1.6vw,25px);letter-spacing:.005em;line-height:1.38;font-weight:650}
+#key{color:var(--jade);font:600 16px ui-monospace,monospace}
+.title{display:flex;align-items:baseline;gap:11px;flex:1}
+.modes{border-radius:10px;background:#e1e9e2;display:flex;padding:3px;gap:2px;flex:none}
+.modes button{padding:6px 13px;border-radius:8px;color:#405c51;font-weight:550;font-size:14px}
+.modes button[aria-pressed=true]{background:white;color:#0c604b;box-shadow:0 1px 3px #1a443320}
+.meta{margin-top:11px;flex-wrap:wrap;font-size:14px;color:var(--fade);gap:7px 13px}
+.chip{font-size:13px;font-weight:600;padding:4px 10px;color:#11674e;border-radius:7px;background:#d9ede1}
+.chip.slide{background:#dce9f6;color:#275c82}.chip.touch{background:#f6ead2;color:#855316}
+#copy{margin-left:auto;color:var(--jade);display:flex;align-items:center;gap:5px}
+#copy:hover{text-decoration:underline}
+.foot{flex-wrap:wrap;align-items:start;margin-top:15px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--fade);gap:9px}
+summary{cursor:pointer;color:var(--jade)}details{flex:1;min-width:185px}
+details p{margin:7px 0;max-width:72ch}
+aside{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);background:white;height:clamp(575px,calc(100dvh - 108px),980px);overflow:hidden}
+.find{padding:15px 13px 12px;border-bottom:1px solid var(--line)}
+.find b{font-size:17px}.find .status{padding:0 2px 11px}.status span{font-variant-numeric:tabular-nums;color:var(--fade);font-size:13px}
+.search{display:flex;align-items:center;gap:9px;padding:6px 10px;background:var(--paper);border:1px solid #dee6dd;border-radius:8px;color:#61766a}
+.search input{border:0;background:none;width:100%;padding:2px;outline:0;color:var(--ink);min-width:0}
+.search:focus-within{border-color:var(--jade)}
+.filter{display:grid;grid-template-columns:1fr 1.1fr;gap:7px;margin-top:8px}
+.filter select{background:white;min-width:0;width:100%;border-radius:8px;font-size:14px;border:1px solid var(--line);padding:7px 5px}
+#list{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:6px 7px 12px;scrollbar-width:thin;scrollbar-color:#adc9ba transparent}
+.clip{width:100%;padding:9px 7px;display:flex;align-items:center;text-align:left;gap:11px;border-radius:10px;border:1px solid transparent}
+.clip:hover{background:#f3f6f3}.clip[aria-current=true]{border-color:#88baa2;background:#e6f5ed}
+.clip img{display:block;width:39%;border-radius:6px;aspect-ratio:2/1;background:#dce8e0}
+.clip div{flex:1;min-width:0}.clip small{display:flex;align-items:center;gap:7px;font-size:12px;color:#587067}
+.clip small b{font:600 12px ui-monospace,monospace;color:#146851}
+.clip strong{margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:550;font-size:14px;line-height:1.4}
+.clip[aria-current=true] strong{color:#095744;font-weight:650}
+#empty{padding:22px;text-align:center;color:var(--fade)}#empty button{margin-top:12px;color:var(--jade);display:block;width:100%;font-weight:650}
+@media(min-width:1700px){.wrap{padding-top:8px}}
+@media(max-width:1130px){.wrap{width:98%}main{gap:14px}.tools{font-size:13px}.tools button,.tools select{padding:6px 8px}.tools .group{gap:4px}.control{padding:8px 12px 12px}.details{margin-top:12px}#copy{margin-left:0}.textskip{display:none}.tools #play{min-width:50px}.bar small{display:none}}
+@media(max-width:900px){.wrap{width:min(100%,800px);padding:0 12px 15px}header{margin-bottom:12px;height:55px}main{display:block}aside{margin-top:14px;height:590px}.find{padding:11px 12px}.find .status{padding-bottom:7px}.filter{margin:0}.find form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.clip img{width:132px}.clip strong{font-size:15px}.clip{padding:7px}.clip small{font-size:13px}.foot{margin-top:10px;padding-top:8px}}
+@media(max-width:600px){.wrap{padding:0 9px 15px}header{height:48px;margin-bottom:9px}.brand{gap:7px}.brand svg{width:22px}.brand i,.brand a,.foot>span{display:none}h1{font-size:16px}.sum{padding:2px 7px;font-size:11px}header>a{font-size:13px}.bar div{font-size:12px;padding:8px 10px;gap:6px}#stage{border-radius:12px}.control{padding:6px 9px 10px}.tools{gap:7px;margin-top:4px}.tools .group{flex:1;justify-content:space-between;gap:4px}.tools button,.tools select{padding:6px 7px;font-size:13px;min-height:33px}.tools select{max-width:94px}.tools #play{min-width:45px}.tools #play svg{display:none}.tools .group:first-child{width:100%;flex:auto}.tools .group:first-child button{flex:1}.tools #contact{flex:1.45}.tools #fullscreen{flex:none;padding:6px 10px}.title{width:100%;flex:auto;gap:9px}h2{font-size:18px}.meta{margin-top:9px;font-size:13px;gap:7px 10px}.details{margin:11px 1px 0}.modes button{padding:4px 12px;font-size:13px}.foot{font-size:12px}.find form{display:block}.filter{margin-top:8px}.clip strong{font-size:14px}.clip img{width:38%}.chip{padding:3px 7px}.find b{font-size:16px}.find .status{padding-bottom:8px}aside{height:610px}.clip small{font-size:12px}#frame{font-size:12px}}
+</style></head>
+<body><div class="wrap">
+<header><div class="brand"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="3" width="26" height="22" rx="5" fill="currentColor"/><path d="M14 3v22M6 10l5 4-5 4zM18 10l5 4-5 4z" fill="#fff" stroke="#fff" stroke-width="1.2"/></svg><a href="./">实拍选片册</a><i>/</i><h1>双臂动作对照</h1><span class="sum">100 条</span></div><a href="reach.html">原片选片册 ↗</a></header>
+<main><div class="viewer" id="view">
+<section id="stage" aria-label="同步回放">
+<div class="bar"><div><span></span>原视频<small id="leftSub">实拍局部</small></div><div><span></span>重建效果<small id="rightSub">SMPL · 双臂近景</small></div></div>
+<div class="screen"><video id="movie" muted playsinline preload="auto" loop controls aria-label="左侧为实拍，右侧为同一时刻的仿真回放"></video><div id="notice" hidden><p>视频暂时没有载入。</p><button id="retry">重新载入</button></div></div>
+<div class="control">
+<div class="trackrow"><div class="track"><input aria-label="同步进度" type="range" id="timeline" min="0" max="45" value="0" step="1"><i id="pin"></i></div><span id="frame">01 / 46 帧</span></div>
+<div class="tools">
+<div class="group"><button id="prev" title="上一条（←）">上一条</button><button id="play" title="播放或暂停（空格）">播放</button><button id="next" title="下一条（→）">下一条</button><button id="contact" title="跳到首次接触附近的显示帧">看接触</button></div>
+<div class="group"><button id="back" title="后退一帧（逗号）">−1 帧</button><button id="forward" title="前进一帧（句号）">+1 帧</button>
+<select aria-label="速度" id="rate"><option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option><option value="1">原速</option></select>
+<select aria-label="播放方式" id="loop"><option value="one">单条循环</option><option value="all">顺序连播</option></select>
+<button id="fullscreen" title="全屏" aria-label="全屏"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></button></div>
+</div></div></section>
+<section class="details">
+<div class="line"><div class="title"><span id="key"></span><h2 id="title"></h2></div><div class="modes" aria-label="视角"><button data-mode="arms" aria-pressed="true">双臂近景</button><button data-mode="full" aria-pressed="false">全身</button><button data-mode="room" hidden>整屋双手版</button></div></div>
+<div class="meta"><span class="chip" id="result"></span><span id="hand"></span><span id="type"></span><a id="context" href="reach.html" target="_blank" rel="noopener">看前后动作 ↗</a><a id="source" target="_blank" rel="noopener">原片来源 ↗</a><button id="copy">复制本条链接</button></div>
+<div class="foot">
+<details><summary>怎样看这组对照</summary><p>每段只保留伸手过程。原片和仿真以 25 帧 / 秒配对，默认半速循环。选「全身」查看原片完整画面。标记线为仿真手指第一次接触目标附近的显示帧，原片接触时刻可能不同。</p><p>三维动作来自单目实拍拟合及关节控制，重建机位单独选择以看清双臂。被挡或出画的肢体依靠补估，支撑踝固定，通常只有主动手具备五指控制。物理接触按简化碰撞体受力判定。结果为「仅接触」的片段未验证拿稳或取出。</p><p id="metrics"></p></details>
+<span>← → 切换　空格暂停　逗号 / 句号逐帧</span></div>
+</section>
+</div>
+<aside aria-label="动作列表">
+<div class="find"><div class="status"><b>动作列表</b><span id="count" aria-live="polite"></span></div>
+<form onsubmit="return false"><label class="search"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none"><circle cx="8.5" cy="8.5" r="6.1"/><path d="m13 13 5 5"/></svg><input type="search" id="q" aria-label="搜索编号或动作" placeholder="搜编号、物品或场景"></label>
+<div class="filter"><select id="category" aria-label="动作类型"><option value="">全部类型</option><option>高处</option><option>低处</option><option>越过</option><option>探入</option></select>
+<select id="outcome" aria-label="仿真结果"><option value="">全部结果</option><option value="lift">夹持抬离 · 38</option><option value="slide">夹边推拉 · 13</option><option value="touch">仅接触 · 49</option></select></div></form>
+</div><div id="list"></div><div id="empty" hidden>没有匹配的片段<button id="reset">清除筛选</button></div></aside></main>
+<noscript>请启用 JavaScript 以按条播放对照。<a href="pairs/R73-arms.mp4">打开第一条视频</a></noscript>
+</div><script>
+const clips=[{"k":"R73","title":"在狭窄货架间抬手选取商品","tag":"高处","kind":"lift","side":"右","at":22,"url":"https://www.pexels.com/video/6097040/","previous":"R73","start":3.5,"wrist":8.0},{"k":"R56","title":"在书架旁弯腰伸手","tag":"低处","kind":"lift","side":"左","at":22,"url":"https://www.pexels.com/video/8410976/","previous":"R56","start":2.9,"wrist":12.3},{"k":"R01","title":"侧身把烤盘送进炉内","tag":"越过","kind":"slide","side":"左","at":33,"url":"https://www.pexels.com/video/a-woman-baking-in-an-oven-8279744/","previous":"R01","start":17.2,"wrist":28.1},{"k":"R31","title":"俯身探向茶几上的果盘","tag":"越过","kind":"lift","side":"左","at":22,"url":"https://www.pexels.com/video/7171531/","previous":"R31","start":6.6,"wrist":12.6},{"k":"R02","title":"屈膝伸进低位滚筒取衣","tag":"低处","kind":"touch","side":"右","at":21,"url":"https://www.pexels.com/video/man-removing-clothes-from-washing-machine-5592719/","previous":"R02","start":8.2,"wrist":22.2},{"k":"R93","title":"绕过岛台，到冰箱旁伸手够吊柜","tag":"高处","kind":"lift","side":"右","at":22,"url":"https://www.pexels.com/video/3769953/","previous":"R93","start":4.8,"wrist":11.0},{"k":"R42","title":"抬手探向木柜上层","tag":"探入","kind":"lift","side":"右","at":22,"url":"https://www.pexels.com/video/person-getting-a-glass-inside-a-cabinet-7303639/","previous":"R42","start":5.2,"wrist":6.6},{"k":"R97","title":"侧身从书架抽书","tag":"探入","kind":"lift","side":"左","at":22,"url":"https://www.pexels.com/video/8199378/","previous":"R97","start":5.9,"wrist":16.7},{"k":"R104","title":"提着布袋，从蔬菜架高层取一包食材","tag":"高处","kind":"lift","side":"右","at":22,"url":"https://www.pexels.com/video/7125840/","previous":"R104","start":3.3,"wrist":8.6},{"k":"R16","title":"扶着柜盖，俯身伸手取瓶","tag":"探入","kind":"lift","side":"右","at":22,"url":"https://www.pexels.com/video/9354211/","previous":"R16","start":2.9,"wrist":16.6},{"k":"R61","title":"从两排玻璃罐之间取用容器","tag":"探入","kind":"lift","side":"右","at":22,"url":"https://www.pexels.com/video/a-woman-holding-a-clear-glass-jar-7772667/","previous":"R61","start":3.6,"wrist":10.8},{"k":"R114","title":"转身伸向冰箱内层","tag":"探入","kind":"lift","side":"左","at":22,"url":"https://www.pexels.com/video/35167323/","previous":"","start":4.0,"wrist":14.4},{"k":"R03","title":"隔着操作台取下高处红罐","tag":"高处","kind":"lift","side":"右","at":22,"url":"https://www.pexels.com/video/a-woman-reaching-a-jar-from-the-shelves-5453398/","previous":"R03","start":2.5,"wrist":12.8},{"k":"R04","title":"隔着推车往机内送毛巾","tag":"越过","kind":"touch","side":"左","at":31,"url":"https://www.pexels.com/video/woman-putting-towels-in-a-washing-machine-8756941/","previous":"R04","start":2.6,"wrist":9.3},{"k":"R05","title":"俯身探向床边低柜","tag":"低处","kind":"touch","side":"左","at":20,"url":"https://www.pexels.com/video/woman-putting-clothes-inside-the-drawer-6792549/","previous":"R05","start":10.4,"wrist":12.9},{"k":"R06","title":"从水槽上方的吊柜取摆件","tag":"高处","kind":"lift","side":"右","at":22,"url":"https://www.pexels.com/video/man-taking-a-decoration-from-a-cabinet-9241578/","previous":"R06","start":0.7,"wrist":12.9},{"k":"R07","title":"越过炉门送入整盘纸杯蛋糕","tag":"越过","kind":"slide","side":"右","at":22,"url":"https://www.pexels.com/video/a-woman-baking-cupcakes-in-the-oven-7525299/","previous":"R07","start":4.8,"wrist":16.9},{"k":"R09","title":"抱着衣篓向上层滚筒送衣","tag":"高处","kind":"touch","side":"右","at":20,"url":"https://www.pexels.com/video/woman-washing-clothes-5892554/","previous":"R09","start":7.8,"wrist":8.9},{"k":"R10","title":"绕过垂下的绿植，把罐子放上层架","tag":"高处","kind":"lift","side":"右","at":22,"url":"https://www.pexels.com/video/woman-putting-jars-into-cabinet-8580900/","previous":"R10","start":7.1,"wrist":16.8},{"k":"R11","title":"一手扶住下翻门，另一手推进烤盘","tag":"越过","kind":"slide","side":"右","at":22,"url":"https://www.pexels.com/video/a-young-woman-putting-a-bake-pan-in-the-oven-12691854/","previous":"R11","start":4.0,"wrist":15.7},{"k":"R15","title":"走到门口，折返去够矮柜上的小物","tag":"低处","kind":"touch","side":"右","at":19,"url":"https://www.pexels.com/video/7986201/","previous":"R15","start":8.4,"wrist":15.3},{"k":"R17","title":"从窄道走近，双手够上层的书","tag":"高处","kind":"lift","side":"右","at":22,"url":"https://www.pexels.com/video/4861027/","previous":"R17","start":19.3,"wrist":17.0},{"k":"R19","title":"俯身伸进滚筒取衣","tag":"探入","kind":"touch","side":"右","at":20,"url":"https://www.pexels.com/video/girl-removing-the-clothes-in-washing-machine-7086407/","previous":"R19","start":8.6,"wrist":28.1},{"k":"R23","title":"俯身到脚边的篮子里取衣物","tag":"低处","kind":"touch","side":"右","at":19,"url":"https://www.pexels.com/video/7676995/","previous":"R23","start":7.9,"wrist":17.4},{"k":"R25","title":"扶着中层烤箱门，单手推进烤盘","tag":"越过","kind":"slide","side":"左","at":22,"url":"https://www.pexels.com/video/6248240/","previous":"R25","start":2.8,"wrist":14.4},{"k":"R26","title":"站在小凳上，向侧下方的衣篮取衣","tag":"低处","kind":"touch","side":"左","at":20,"url":"https://www.pexels.com/video/4555174/","previous":"R26","start":5.6,"wrist":13.5},{"k":"R28","title":"在洗衣机门旁伸手取衣","tag":"探入","kind":"touch","side":"右","at":18,"url":"https://www.pexels.com/video/7940871/","previous":"R28","start":1.2,"wrist":17.1},{"k":"R30","title":"在木架的下两格之间试放花盆","tag":"低处","kind":"touch","side":"左","at":19,"url":"https://www.pexels.com/video/9412044/","previous":"R30","start":4.3,"wrist":13.7},{"k":"R32","title":"俯身伸入低位烤箱","tag":"越过","kind":"slide","side":"左","at":22,"url":"https://www.pexels.com/video/3992462/","previous":"R32","start":4.1,"wrist":14.4},{"k":"R33","title":"蹲下把衣物放进行李箱","tag":"低处","kind":"touch","side":"右","at":28,"url":"https://www.pexels.com/video/woman-folding-a-coat-and-putting-it-inside-a-luggage-9141950/","previous":"R33","start":13.8,"wrist":34.3},{"k":"R34","title":"伸向料理台上方的吊柜","tag":"高处","kind":"lift","side":"右","at":22,"url":"https://www.pexels.com/video/8176159/","previous":"R34","start":19.8,"wrist":16.0},{"k":"R38","title":"探身把烤盘送进炉内","tag":"越过","kind":"slide","side":"左","at":22,"url":"https://www.pexels.com/video/6264512/","previous":"R38","start":17.3,"wrist":13.4},{"k":"R39","title":"从玻璃冷柜里取出长花束","tag":"探入","kind":"touch","side":"右","at":19,"url":"https://www.pexels.com/video/a-woman-getting-a-bouquet-of-flowers-from-the-fridge-5404702/","previous":"R39","start":2.8,"wrist":17.9},{"k":"R44","title":"侧身将盘子放入低位洗碗机","tag":"低处","kind":"touch","side":"左","at":19,"url":"https://www.pexels.com/video/6248179/","previous":"R44","start":5.1,"wrist":21.5},{"k":"R50","title":"跪坐在机门旁伸向滚筒","tag":"探入","kind":"touch","side":"右","at":31,"url":"https://www.pexels.com/video/boy-removing-clothes-in-washing-machine-7413446/","previous":"R50","start":8.1,"wrist":8.1},{"k":"R53","title":"俯身够茶几上的物品","tag":"越过","kind":"lift","side":"右","at":14,"url":"https://www.pexels.com/video/kid-cleaning-up-toys-after-playing-6622797/","previous":"R53","start":5.6,"wrist":26.6},{"k":"R55","title":"越过台面把杯子放进吊柜","tag":"探入","kind":"lift","side":"右","at":22,"url":"https://www.pexels.com/video/a-woman-putting-glasses-in-the-cabinet-9462945/","previous":"R55","start":3.5,"wrist":19.4},{"k":"R57","title":"俯到推车深处，捞起布草送入机内","tag":"越过","kind":"touch","side":"右","at":20,"url":"https://www.pexels.com/video/woman-putting-white-towels-inside-a-washing-machine-8756707/","previous":"R57","start":9.1,"wrist":30.8},{"k":"R59","title":"从挂衣杆旁的高格抽出本子","tag":"高处","kind":"lift","side":"左","at":22,"url":"https://www.pexels.com/video/12690612/","previous":"R59","start":2.2,"wrist":13.4},{"k":"R62","title":"抬手伸向高处的书格","tag":"高处","kind":"lift","side":"右","at":22,"url":"https://www.pexels.com/video/9490099/","previous":"R62","start":7.3,"wrist":20.6},{"k":"R63","title":"俯身伸向沙发坐垫和靠背之间","tag":"越过","kind":"touch","side":"左","at":20,"url":"https://www.pexels.com/video/7210870/","previous":"R63","start":2.2,"wrist":12.9},{"k":"R65","title":"绕过外开的柜门，向转角吊柜取物","tag":"高处","kind":"lift","side":"左","at":22,"url":"https://www.pexels.com/video/6225063/","previous":"R65","start":8.8,"wrist":7.8},{"k":"R66","title":"弯腰从抽屉取文件","tag":"低处","kind":"slide","side":"右","at":22,"url":"https://www.pexels.com/video/9365581/","previous":"R66","start":11.2,"wrist":17.0},{"k":"R69","title":"从高处取下物品","tag":"高处","kind":"touch","side":"左","at":19,"url":"https://www.pexels.com/video/8727625/","previous":"R69","start":2.1,"wrist":20.9},{"k":"R70","title":"伸手整理衣柜里的白裙","tag":"探入","kind":"touch","side":"右","at":19,"url":"https://www.pexels.com/video/8890619/","previous":"R70","start":8.1,"wrist":20.3},{"k":"R71","title":"俯身整理床上的枕头","tag":"越过","kind":"touch","side":"右","at":20,"url":"https://www.pexels.com/video/6940122/","previous":"R71","start":2.2,"wrist":35.4},{"k":"R72","title":"双手伸进烤箱取盘","tag":"越过","kind":"slide","side":"左","at":22,"url":"https://www.pexels.com/video/7394050/","previous":"R72","start":6.8,"wrist":14.8},{"k":"R75","title":"抬手整理顶层毛巾","tag":"高处","kind":"touch","side":"右","at":18,"url":"https://www.pexels.com/video/limpar-limpo-minimalista-guarda-roupa-5892548/","previous":"R75","start":5.5,"wrist":20.7},{"k":"R76","title":"从烤箱向外取盘","tag":"低处","kind":"slide","side":"右","at":22,"url":"https://www.pexels.com/video/5974756/","previous":"R76","start":6.0,"wrist":16.0},{"k":"R79","title":"俯身把坐垫放回椅子","tag":"低处","kind":"touch","side":"右","at":20,"url":"https://www.pexels.com/video/a-woman-putting-a-pillow-on-a-chair-7216746/","previous":"R79","start":0.8,"wrist":15.5},{"k":"R83","title":"伸向衣架深处","tag":"探入","kind":"touch","side":"右","at":19,"url":"https://www.pexels.com/video/a-woman-choosing-a-dress-8217242/","previous":"R83","start":3.0,"wrist":20.1},{"k":"R86","title":"伸进打开的储物柜","tag":"探入","kind":"touch","side":"左","at":18,"url":"https://www.pexels.com/video/woman-getting-her-things-from-the-locker-5382873/","previous":"R86","start":5.5,"wrist":13.7},{"k":"R88","title":"俯身探向纸箱","tag":"低处","kind":"touch","side":"左","at":21,"url":"https://www.pexels.com/video/5495836/","previous":"R88","start":2.2,"wrist":18.4},{"k":"R94","title":"在沙发前盘腿，左右转身收衣入箱","tag":"越过","kind":"touch","side":"右","at":19,"url":"https://www.pexels.com/video/man-packing-his-clothes-in-the-luggage-7429279/","previous":"R94","start":12.6,"wrist":21.7},{"k":"R95","title":"弯腰伸向下层货架","tag":"低处","kind":"lift","side":"右","at":14,"url":"https://www.pexels.com/video/9015744/","previous":"R95","start":5.8,"wrist":24.5},{"k":"R98","title":"俯身伸向小纸箱","tag":"低处","kind":"touch","side":"左","at":20,"url":"https://www.pexels.com/video/women-organizing-boxes-7855453/","previous":"R98","start":5.6,"wrist":23.5},{"k":"R99","title":"抬起相框伸向墙面","tag":"高处","kind":"touch","side":"左","at":19,"url":"https://www.pexels.com/video/7394169/","previous":"R99","start":3.8,"wrist":22.9},{"k":"R101","title":"站在柜前伸手整理衣物","tag":"高处","kind":"touch","side":"左","at":19,"url":"https://www.pexels.com/video/8083866/","previous":"R101","start":3.2,"wrist":17.8},{"k":"R102","title":"伸向前排容器","tag":"高处","kind":"lift","side":"右","at":22,"url":"https://www.pexels.com/video/6023340/","previous":"R102","start":1.7,"wrist":15.0},{"k":"R103","title":"俯身探入纸箱","tag":"探入","kind":"touch","side":"左","at":18,"url":"https://www.pexels.com/video/woman-unpacking-a-box-4278126/","previous":"R103","start":3.8,"wrist":16.9},{"k":"R107","title":"从落地衣架上取一件针织衫","tag":"探入","kind":"touch","side":"右","at":19,"url":"https://www.pexels.com/video/woman-looking-at-clothes-in-a-clothing-rack-8580894/","previous":"R107","start":6.1,"wrist":13.9},{"k":"R108","title":"在床边伸手整理枕头","tag":"越过","kind":"touch","side":"右","at":20,"url":"https://www.pexels.com/video/a-woman-is-putting-pillows-on-a-bed-9472827/","previous":"R108","start":2.6,"wrist":24.9},{"k":"R109","title":"抬起手臂够书架上排的书","tag":"高处","kind":"lift","side":"左","at":22,"url":"https://www.pexels.com/video/man-picking-a-book-in-a-library-7778358/","previous":"R109","start":12.2,"wrist":11.9},{"k":"R111","title":"双手从高位烤箱取盘","tag":"越过","kind":"slide","side":"左","at":22,"url":"https://www.pexels.com/video/5309779/","previous":"R111","start":10.7,"wrist":12.7},{"k":"R112","title":"背着书包，在桌椅和书架之间抽书","tag":"探入","kind":"lift","side":"右","at":32,"url":"https://www.pexels.com/video/8199440/","previous":"R112","start":4.8,"wrist":7.7},{"k":"R113","title":"在书架前伸手挑书","tag":"探入","kind":"lift","side":"右","at":22,"url":"https://www.pexels.com/video/11968081/","previous":"","start":33.6,"wrist":12.5},{"k":"R116","title":"双手伸向书格","tag":"探入","kind":"lift","side":"左","at":22,"url":"https://www.pexels.com/video/3957907/","previous":"","start":0.9,"wrist":15.5},{"k":"R117","title":"越过炉门把烤盘送进烤箱","tag":"越过","kind":"slide","side":"左","at":22,"url":"https://www.pexels.com/video/4005226/","previous":"","start":5.7,"wrist":8.1},{"k":"R118","title":"越过灶台伸向上方","tag":"高处","kind":"lift","side":"右","at":22,"url":"https://www.pexels.com/video/4057927/","previous":"","start":2.6,"wrist":9.1},{"k":"R119","title":"俯身探向低处壁架","tag":"低处","kind":"lift","side":"右","at":22,"url":"https://www.pexels.com/video/4109211/","previous":"","start":14.7,"wrist":15.8},{"k":"R120","title":"在果蔬架前伸手取物","tag":"探入","kind":"lift","side":"右","at":14,"url":"https://www.pexels.com/video/4121624/","previous":"","start":4.3,"wrist":11.3},{"k":"R121","title":"在床边俯身探向纸箱","tag":"越过","kind":"touch","side":"右","at":20,"url":"https://www.pexels.com/video/4278138/","previous":"","start":2.3,"wrist":20.9},{"k":"R122","title":"抬手够吊柜把手","tag":"高处","kind":"touch","side":"左","at":19,"url":"https://www.pexels.com/video/4824593/","previous":"","start":6.6,"wrist":13.0},{"k":"R127","title":"抬手够上层书格","tag":"高处","kind":"lift","side":"右","at":22,"url":"https://www.pexels.com/video/5137836/","previous":"","start":14.4,"wrist":15.1},{"k":"R128","title":"从冰箱内取出食品","tag":"探入","kind":"lift","side":"右","at":22,"url":"https://www.pexels.com/video/5146954/","previous":"","start":4.6,"wrist":15.2},{"k":"R130","title":"调整层板上的物品","tag":"高处","kind":"lift","side":"右","at":23,"url":"https://www.pexels.com/video/5592720/","previous":"","start":5.5,"wrist":25.4},{"k":"R131","title":"打开高柜向内探手","tag":"高处","kind":"touch","side":"左","at":19,"url":"https://www.pexels.com/video/5993519/","previous":"","start":1.7,"wrist":25.8},{"k":"R132","title":"低头把烤盘放入炉内","tag":"越过","kind":"slide","side":"右","at":22,"url":"https://www.pexels.com/video/6162625/","previous":"","start":4.9,"wrist":13.9},{"k":"R133","title":"坐在书架旁伸手取书","tag":"探入","kind":"lift","side":"右","at":22,"url":"https://www.pexels.com/video/6334471/","previous":"","start":1.7,"wrist":7.2},{"k":"R135","title":"侧身伸向生鲜柜内的果蔬","tag":"高处","kind":"lift","side":"左","at":22,"url":"https://www.pexels.com/video/7126552/","previous":"","start":6.7,"wrist":31.6},{"k":"R136","title":"伸手拨开挂着的衣物","tag":"探入","kind":"touch","side":"左","at":19,"url":"https://www.pexels.com/video/7679415/","previous":"","start":10.0,"wrist":8.9},{"k":"R140","title":"站在衣架前伸手整理衣物","tag":"高处","kind":"touch","side":"右","at":19,"url":"https://www.pexels.com/video/8346462/","previous":"","start":18.4,"wrist":19.9},{"k":"R141","title":"从灶台前上探吊柜","tag":"高处","kind":"lift","side":"右","at":33,"url":"https://www.pexels.com/video/8428932/","previous":"","start":7.4,"wrist":14.5},{"k":"R143","title":"从车边俯身伸向滚筒","tag":"越过","kind":"touch","side":"右","at":20,"url":"https://www.pexels.com/video/8756882/","previous":"","start":6.0,"wrist":25.6},{"k":"R144","title":"越过洗衣车向机口伸手","tag":"越过","kind":"touch","side":"左","at":20,"url":"https://www.pexels.com/video/8756886/","previous":"","start":9.7,"wrist":26.3},{"k":"R146","title":"在衣架前伸手取衣","tag":"高处","kind":"touch","side":"右","at":19,"url":"https://www.pexels.com/video/8938182/","previous":"","start":2.9,"wrist":16.0},{"k":"R147","title":"一臂托书，侧向抽取图书","tag":"探入","kind":"lift","side":"右","at":22,"url":"https://www.pexels.com/video/9197972/","previous":"","start":1.4,"wrist":13.2},{"k":"R148","title":"把靠垫放到床上","tag":"越过","kind":"touch","side":"左","at":20,"url":"https://www.pexels.com/video/9472817/","previous":"","start":2.3,"wrist":24.2},{"k":"R149","title":"单臂托住一摞书，另一手向高层取书","tag":"高处","kind":"lift","side":"右","at":22,"url":"https://www.pexels.com/video/a-woman-getting-bunch-of-books-from-the-shelf-9198166/","previous":"R24","start":4.1,"wrist":11.1},{"k":"R150","title":"沿墙架从最高层整理到接近地面","tag":"高处","kind":"lift","side":"右","at":22,"url":"https://www.pexels.com/video/woman-books-girl-house-4109215/","previous":"R90","start":12.0,"wrist":12.6},{"k":"R152","title":"越过下翻门，把餐具装进洗碗机","tag":"越过","kind":"touch","side":"右","at":19,"url":"https://www.pexels.com/video/4109349/","previous":"R14","start":7.2,"wrist":31.2},{"k":"R164","title":"在货架旁向前探手","tag":"高处","kind":"touch","side":"右","at":31,"url":"https://www.pexels.com/video/5100052/","previous":"","start":4.0,"wrist":9.6},{"k":"R165","title":"打开冰箱伸向门内侧","tag":"探入","kind":"touch","side":"左","at":19,"url":"https://www.pexels.com/video/5146944/","previous":"","start":4.0,"wrist":27.4},{"k":"R166","title":"在洗衣机旁抽出衣物递给同伴","tag":"低处","kind":"touch","side":"右","at":20,"url":"https://www.pexels.com/video/5592517/","previous":"","start":6.3,"wrist":20.9},{"k":"R168","title":"从烤炉前收回烤盘","tag":"探入","kind":"slide","side":"左","at":14,"url":"https://www.pexels.com/video/6222160/","previous":"","start":0.0,"wrist":10.9},{"k":"R172","title":"拉开冰箱伸手取物","tag":"探入","kind":"touch","side":"左","at":19,"url":"https://www.pexels.com/video/7394064/","previous":"","start":2.6,"wrist":31.8},{"k":"R174","title":"弯腰伸向滚筒和衣篮","tag":"低处","kind":"touch","side":"左","at":23,"url":"https://www.pexels.com/video/7413454/","previous":"","start":5.4,"wrist":19.6},{"k":"R175","title":"抬手绕着杯子擦拭层板","tag":"高处","kind":"touch","side":"右","at":21,"url":"https://www.pexels.com/video/7551484/","previous":"","start":3.6,"wrist":39.3},{"k":"R176","title":"抬手伸向挂钩上的衣物","tag":"高处","kind":"touch","side":"右","at":19,"url":"https://www.pexels.com/video/8257765/","previous":"","start":4.4,"wrist":17.1},{"k":"R179","title":"在过道里伸手拉柜门","tag":"探入","kind":"touch","side":"右","at":19,"url":"https://www.pexels.com/video/9145014/","previous":"","start":11.9,"wrist":16.3}];
+const $=k=>document.getElementById(k),v=$('movie'),labels={lift:'夹持抬离',slide:'夹边推拉',touch:'仅接触'};
+const modes=[...document.querySelectorAll('[data-mode]')];
+let cur=null,mode='arms',filtered=[],n=46,frame=0,raf=0,waiting=null;
+v.controls=false;v.muted=true;
+function link(){
+ return '#'+cur.k+(mode==='arms'?'':'-'+mode);
+}
+function showFrame(f){
+ frame=Math.max(0,Math.min(n-1,f));
+ $('frame').textContent=String(frame+1).padStart(2,'0')+' / '+n+' 帧';$('timeline').value=frame
+}
+function clock(){
+ if(!v.seeking&&waiting===null)showFrame(Math.floor(v.currentTime*25+.001));
+ if(!v.paused&&!v.ended)raf=requestAnimationFrame(clock);
+}
+function seek(i){
+ v.pause();cancelAnimationFrame(raf);showFrame(i);
+ if(v.readyState>=1){waiting=null;v.currentTime=(frame+.12)/25}else waiting=frame
+}
+function play(){v.play().catch(()=>{if(v.paused)$('play').textContent='播放'})}
+function toggle(){if(v.paused)play();else v.pause()}
+function mark(){
+ const active=[...$('list').children].find(b=>b.dataset.k===cur.k)
+ for(const btn of $('list').children)btn.setAttribute('aria-current',String(btn===active))
+ if(active){
+  const el=$('list'),y=active.getBoundingClientRect(),r=el.getBoundingClientRect();
+  if(y.top<r.top||y.bottom>r.bottom)el.scrollTop+=y.top-r.top-(r.height-y.height)/2
+ }
+}
+function load(r,view,auto=true,position=0){
+ cur=r;mode=(view==='room'&&cur.k!=='R93')?'arms':view;
+ const room=mode==='room',full=mode==='full';
+ v.pause();cancelAnimationFrame(raf);n=room?79:46;
+ $('title').textContent=room?'右手开合柜门，左手取杯':r.title;
+ $('key').textContent=r.k;
+ $('leftSub').textContent=full?'实拍全画面':'实拍局部';
+ $('rightSub').textContent=room?'SMPL · 整屋双手版':full?'SMPL · 全身':'SMPL · 双臂近景';
+ $('result').textContent=room?'开柜取杯':labels[r.kind];$('result').className='chip '+(room?'lift':r.kind);
+ $('type').textContent=r.tag;
+ $('hand').textContent=room?'双手配合':r.side+'手主动';
+ $('metrics').textContent=room?'R93 整屋版保留了开门和关门，另有手臂标定。':'本条主动腕相对初始视频拟合的修正中位数约 '+r.wrist.toFixed(1)+' 厘米。';
+ $('source').href=r.url;$('context').hidden=!r.previous;
+ if(r.previous)$('context').href='reach.html#'+r.previous+'-'+(room?'3.9':r.start.toFixed(1))
+ $('copy').textContent='复制本条链接';
+ for(const b of modes){b.hidden=b.dataset.mode==='room'&&cur.k!=='R93';b.setAttribute('aria-pressed',String(mode===b.dataset.mode))}
+ $('contact').hidden=$('pin').hidden=room;
+ $('pin').style.left='calc(8px + (100% - 16px) * '+r.at/45+')';
+ $('timeline').max=n-1;$('notice').hidden=true;
+ v.removeAttribute('poster');if(mode==='arms')v.poster='pairs/'+r.k+'.jpg';
+ waiting=position;showFrame(position);
+ v.src='pairs/'+r.k+'-'+mode+'.mp4';v.playbackRate=v.defaultPlaybackRate=Number($('rate').value);
+ if(auto)play();if(location.hash!==link())history.replaceState(null,'',link());
+ document.title=r.k+' · '+$('title').textContent+' | 双臂动作对照';
+ mark()
+}
+function turn(delta){if(!filtered.length)return;load(filtered[(filtered.indexOf(cur)+delta+filtered.length)%filtered.length],mode==='room'?'arms':mode)}
+function draw(initial){
+ const keyword=$('q').value.trim().toLowerCase(),type=$('category').value,kind=$('outcome').value
+ filtered=clips.filter(r=>(!type||r.tag===type)&&(!kind||kind===r.kind)&&(!keyword||[r.k,r.title,r.tag,labels[r.kind],r.side+'手'].join(' ').toLowerCase().includes(keyword)))
+ $('count').textContent=filtered.length+' / 100 条';$('empty').hidden=!!filtered.length;$('list').hidden=!filtered.length;
+ $('prev').disabled=$('next').disabled=filtered.length<2;
+ const frag=document.createDocumentFragment()
+ for(const r of filtered){
+  const b=document.createElement('button');b.className='clip';b.dataset.k=r.k
+  b.innerHTML='<img width="448" height="224" style="height:auto" loading="lazy" decoding="async" alt="" src="pairs/'+r.k+'.jpg"><div><small><b>'+r.k+'</b>'+r.tag+' · '+labels[r.kind]+'</small><strong></strong></div>'
+  b.querySelector('strong').textContent=r.title
+  b.onclick=()=>{load(r,mode==='room'?'arms':mode);if(innerWidth<=900)$('view').scrollIntoView({block:'start'})}
+  frag.append(b)
+ }
+ $('list').replaceChildren(frag)
+ if(initial)return
+ if(!filtered.length){v.pause();return}
+ if(!filtered.includes(cur))load(filtered[0],mode==='room'?'arms':mode)
+ else mark()
+}
+function reset(){for(const k of ['q','category','outcome'])$(k).value='';draw(false)}
+function openLink(){
+ const m=location.hash.match(/^#(R\d{2,3})(?:-(full|room))?$/)
+ const r=clips.find(c=>m&&m[1]===c.k)||clips[0];
+ if(!filtered.includes(r))reset();load(r,m&&m[2]||'arms')
+}
+v.onloadedmetadata=()=>{v.playbackRate=Number($('rate').value);if(waiting!==null){let f=waiting;waiting=null;if(f)v.currentTime=(f+.12)/25}};
+v.onplay=()=>{$('play').textContent='暂停';cancelAnimationFrame(raf);clock()};
+v.onpause=()=>{$('play').textContent='播放';cancelAnimationFrame(raf)};
+v.onseeked=()=>{if(waiting===null&&!v.seeking)showFrame(Math.floor(v.currentTime*25+.001))};
+v.onended=()=>{if($('loop').value==='all')turn(1)};
+v.onerror=()=>{$('notice').hidden=false};$('retry').onclick=()=>load(cur,mode);
+v.onclick=$('play').onclick=toggle;$('next').onclick=()=>turn(1);$('prev').onclick=()=>turn(-1);
+$('timeline').oninput=e=>seek(+e.target.value);$('forward').onclick=()=>seek(frame+1);$('back').onclick=()=>seek(frame-1);
+$('contact').onclick=()=>seek(cur.at)
+$('rate').onchange=e=>v.defaultPlaybackRate=v.playbackRate=+e.target.value;
+$('loop').onchange=e=>v.loop=e.target.value==='one'
+$('q').oninput=$('category').onchange=$('outcome').onchange=()=>draw(false);
+$('reset').onclick=reset;
+for(const b of modes)b.onclick=()=>{const next=b.dataset.mode;if(next!==mode)load(cur,next,!v.paused,mode==='room'||next==='room'?0:frame)}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('copy').textContent='链接已复制';setTimeout(()=>$('copy').textContent='复制本条链接',1600)}catch{prompt('复制本条链接',location.href)}}
+$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if($('stage').requestFullscreen)await $('stage').requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();else window.open(v.currentSrc,'_blank','noopener')}catch{window.open(v.currentSrc,'_blank','noopener')}}
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||['INPUT','SELECT'].includes(e.target.tagName))return
+ const fn={ArrowLeft:'prev',ArrowRight:'next',' ':'play',',':'back','.':'forward'}[e.key]
+ if(fn){e.preventDefault();$(fn).click()}
+})
+window.addEventListener('hashchange',openLink)
+draw(true);openLink();
+</script></body></html>
