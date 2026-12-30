@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#161e23"><link rel="icon" href="data:,"><title>室内物理实验室 · 05</title><link rel="stylesheet" href="lab.css"></head>
+<body>
+<header><b><svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m18 3 14 8-14 8-14-8zM4 11v14l14 8 14-8V11M18 19v14M4 18l14 8 14-8"/><circle cx="18" cy="11" r="2" fill="currentColor"/></svg>室内物理实验室</b><div id="backends" class="seg"><button data-e="isaaclab">Isaac Lab</button><button data-e="newton">Newton</button><button data-e="mjwarp" class="on">MJWarp</button></div><button id="about">实验说明</button></header>
+<aside><div class="over">实拍重建 <span>05</span></div><nav></nav><div class="help">拖动旋转　滚轮缩放<br>右键平移　空格暂停<br><a href="reel.mp4">观看五场连播 ↗</a></div></aside>
+<main><section>
+<canvas id="frame"></canvas>
+<div id="stamp"><small id="number"></small><h1></h1><span id="task"></span></div>
+<div class="seg" id="views"><button class="on">跟随</button><button>全景</button><button>门板</button><button>物体</button></div>
+<div id="chips"><button id="boxes">碰撞体</button><button id="accent">突出目标</button></div>
+<div id="phase"></div><div id="veil">正在载入三维场景…</div>
+</section>
+<div id="desk">
+<div id="row"><div class="seg" id="control"><button class="on">接触推动</button><button>不推对照</button></div><div id="readout"><div><label id="tilt">开度</label><strong id="angle"></strong></div><div><label>位移</label><strong id="travel"></strong></div><div><label>推力</label><strong id="force"></strong></div><div><label>承重</label><strong id="rest"></strong></div></div></div>
+<div id="player"><button id="play" title="播放或暂停" aria-label="播放或暂停"></button><button id="again" aria-label="从头重播" title="从头重播">↺</button><div id="scrub"><canvas id="chart"></canvas><input type="range" id="seek" min="0" step="1" aria-label="时间"></div><code id="time"></code><button id="rate">1×</button></div>
+<footer><span><em></em><span id="hz">400</span> Hz 实跑回放　·　橙色为测试夹具</span><span id="total"></span><a id="source" target="_blank" rel="noopener">原片 ↗</a></footer>
+</div></main>
+<dialog><button id="close">关闭</button><small>VIDEO2SCENEMOTION　/　05</small><h2>怎么看这组实验</h2>
+<p>四个带门的场景中，一对橙色夹具通过碰撞带动门扇。另一个推块推动自由物体后撤离。书房只测试抽书。切到“不推对照”可保留相同重力和开门过程，停用推块。</p>
+<p>按住进度条逐步检查。曲线为推块接触法向力，数字显示当前时刻沿推动方向的位移、推力与支撑面的法向力总和。碰撞体模式以线框展示近似形状。可拖动换角度。</p>
+<p>Isaac Lab 经 Newton、独立 Newton 和直接 MJWarp 分别运行，底层共用 MJWarp。网页按保存的状态回放。橙色夹具由关节驱动，目标物和门扇靠接触运动。测试不包含人体、抓握或全身平衡。</p>
+<p>初态按测试重新摆放，质量、摩擦和尺度为估计值。房间大件、固定陈设作为静态障碍。可见网格保留原细节，碰撞由分件包围盒和复合形状近似。</p>
+<div id="measured"></div></dialog>
+<script src="app.js"></script></body></html>
