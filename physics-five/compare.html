@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五个房间 · 光照对比</title><meta name="theme-color" content="#121a1e">
+<style>
+*{box-sizing:border-box}body{background:#121a1e;color:#ecf3f3;margin:0 auto;padding:0 4vw;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;max-width:1600px}
+header,nav,.tools,.links,footer{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+header{justify-content:space-between;padding:23px 0 18px;border-bottom:1px solid #344248}
+a,button{font:inherit;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+a{color:#8fe8cf;text-decoration:none}button,nav a{padding:6px 12px;border:0;border-radius:6px;color:#c3cfce;background:transparent}
+.on,button:hover,nav a:hover{background:#2d4747;color:#9efae5}
+a:focus-visible,button:focus-visible{outline:2px solid #86edd3}
+h1{margin:0;display:flex;align-items:center;gap:11px;font-size:21px;font-weight:600;letter-spacing:.04em}
+h1:before{content:"";background:linear-gradient(90deg,#97e1cc 0 48%,transparent 48%);border:2px solid #97e1cc;border-radius:50%;width:17px;height:17px}
+.tools{justify-content:space-between;margin:15px 0}.links{gap:2px;padding:3px;background:#0d1418;border-radius:9px}
+nav{gap:3px}main{max-width:min(100%,calc((100svh - 226px)*1.7778));min-width:min(100%,700px);margin:auto}
+figure{margin:0;position:relative;aspect-ratio:16/9;background:#1d292e;border-radius:11px;overflow:hidden;--split:42%}
+figure img,figure input{display:block;width:100%;height:100%;position:absolute;inset:0}
+#old{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+figure label{position:absolute;top:14px;left:14px;border-radius:6px;font-size:13px;background:#122125df;padding:6px 12px}
+figure label:last-of-type{left:auto;right:14px;color:#8fe8cf}
+figure i{position:absolute;top:0;bottom:0;width:2px;background:#ffffff;left:var(--split);box-shadow:0 1px 4px #0004}
+figure i:after{content:'‹  ›';background:#13252aee;color:white;border:1.6px solid white;border-radius:50%;width:42px;height:42px;font:24px/39px sans-serif;position:absolute;left:1px;top:50%;text-align:center;transform:translate(-50%,-50%);white-space:pre}
+figure input{z-index:2;cursor:ew-resize;opacity:0;margin:0;touch-action:pan-y}
+figure:focus-within i{background:#8afada}
+footer{color:#a7b9bc;font-size:13px;justify-content:space-between;padding:14px 0}
+#status{position:absolute;inset:0;place-content:center;background:#1a272f;color:#d5e1e2;display:grid}#status[hidden]{display:none}
+@media(max-width:900px){body{padding:0 12px}header{padding:12px 0}h1{font-size:17px}nav{gap:1px}button,nav a{font-size:12px;padding:6px 7px}header a{font-size:13px}.tools{margin:12px 0}figure label{font-size:11px;top:6px;left:6px;padding:4px 6px}figure label:last-of-type{right:6px}figure i:after{width:31px;height:31px;font-size:18px;line-height:29px}}
+</style></head>
+<body>
+<header><h1>五个房间 · 光照对比</h1><a id="live" href="./">打开三维回放 ↗</a></header>
+<div class="tools"><nav></nav><div class="links"><button data-v="room">全景</button><button data-v="open">中景</button><button data-v="reach">物体近景</button></div></div>
+<main>
+<figure id="pair"><img id="new" alt="新版"><img id="old" alt="旧版"><i></i><label>旧版</label><label>新版</label><input type="range" min="0" max="100" value="42" aria-label="拖动分界线比较左右画面"><div id="status">加载同帧对比…</div></figure>
+<footer><span id="detail"></span><span>向左拖看新版，向右拖看旧版</span></footer>
+</main>
+<script>
+const $=q=>document.querySelector(q),rooms={R65:'蓝柜厨房',R17:'窗边书房',R15:'入户玄关',R01:'双层烤炉间',R72:'咖啡料理台'}
+for(const [k,n] of Object.entries(rooms))$('nav').insertAdjacentHTML('beforeend','<a href="#'+k+'">'+n+'</a>')
+let view='reach',ticket=0
+const slider=$('input')
+slider.oninput=()=>$('#pair').style.setProperty('--split',slider.value+'%')
+async function display(){
+ const k=Object.hasOwn(rooms,location.hash.slice(1))?location.hash.slice(1):'R65',n=++ticket
+ $('#live').href='./?v=2#'+k
+ $('button[data-v=open]').hidden=k==='R17'
+ if(k==='R17'&&view==='open')view='room'
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+k))
+ document.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===view))
+ $('#status').hidden=false;$('#status').textContent='加载同帧对比…'
+ const t=view==='open'?1.13:k==='R17'?.92:2.57
+ $('#detail').textContent=k+'　'+rooms[k]+'　/　MJWarp　'+t.toFixed(2)+' 秒　·　同一机位'
+ const imgs=[$('#old'),$('#new')]
+ try{
+  for(const im of imgs)im.src=k+'-'+im.id+'-'+view+'.webp'
+  await Promise.all(imgs.map(im=>im.decode()))
+  if(ticket===n)$('#status').hidden=true
+ }catch{if(ticket===n)$('#status').textContent='图片加载失败，请刷新重试'}
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{view=b.dataset.v;display()})
+addEventListener('hashchange',display);display()
+</script></body></html>

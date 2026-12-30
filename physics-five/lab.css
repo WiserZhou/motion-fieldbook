@@ -8,3 +8,13 @@ main{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto}section{pos
 @media(max-width:810px){body{display:flex;flex-direction:column;min-height:500px;overflow:auto}header{padding:9px 10px;flex-wrap:wrap;gap:8px}header b{font-size:15px;gap:6px}header svg{width:22px;height:22px}#backends{margin-left:auto}#about{font-size:11px;padding:4px 7px}aside{flex:none;padding:6px 8px;border:0;overflow:hidden}nav{display:flex;gap:5px}nav a{flex:1;padding:2px}nav img{height:clamp(27px,6vh,60px)}nav span{margin:3px 0 1px;display:block;text-align:center;font-size:11px;white-space:nowrap}nav code,.over,.help,#total{display:none}main{flex:1;min-height:365px}#stamp h1{font-size:15px;margin:0}#stamp{top:8px;left:8px;gap:3px;padding:7px 10px}#number{display:none}#views{right:8px;top:8px}.seg button,#chips button{padding:5px 7px;font-size:12px}#chips,#phase{bottom:8px;right:8px}#phase{right:auto;left:8px;font-size:11px}#desk{padding:8px 12px}#row{gap:8px;flex-wrap:wrap}#readout{flex:1;justify-content:space-between;min-width:272px}#readout label{font-size:11px}strong{font-size:13px;min-width:59px}#player{gap:6px;padding:7px 0}#time{font-size:11px}footer{font-size:11px;padding-top:6px}#play{width:31px;height:31px}#again{font-size:20px}#rate{min-width:41px;font-size:12px}#task{font-size:10px}}
 @media(max-width:540px){#backends{order:3;width:100%}#backends button,#control button{flex:1}#control{width:100%}#views button{font-size:11px;padding:5px 6px}main{min-height:424px}#views{gap:0}#views button:disabled{display:none}#stamp{max-width:42vw}#stamp #task{font-size:10px}}
 .movie{display:block;min-height:0}.movie header,.movie aside,.movie #desk{display:none}.movie main,.movie section{height:100%;display:block}
+
+#expose{display:flex;align-items:center;gap:5px}
+#adjust{position:absolute;bottom:64px;right:20px;width:248px;padding:15px 17px 10px;background:#111a20f5;border:1px solid #45575f;border-radius:12px;box-shadow:0 6px 22px #101b2540;font-size:13px}
+#adjust:not([hidden]){display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}
+#ev{accent-color:var(--mint);cursor:pointer;grid-column:1/-1;width:100%;margin:7px 0}
+#gain{color:var(--mint);font:13px monospace}
+#before{font-size:12px;color:var(--mint)}
+#resetEv{font-size:12px;padding:5px 9px;background:#304148}
+@media(max-width:810px){#adjust{bottom:52px;right:8px}#expose svg{display:none}}
+@media(max-width:380px){#chips button,#phase{font-size:10px;padding:5px}}
