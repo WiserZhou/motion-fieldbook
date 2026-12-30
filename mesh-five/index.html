@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14181c">
+<title>室内场景工作台 · Video2SceneMotion</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m16 2 13 7.5v14L16 31 3 23.5v-14zM3 9.5 16 17l13-7.5M16 17v14M9 13l13-7.5M9 13v7.5l7 4"/></svg>场景工作台</div>
+ <div class="bar"><div class="seg" id="views"><button data-view="0" class="active">全景</button><button data-view="1">正面</button><button data-view="2">俯视</button><button data-view="3">局部</button></div>
+ <div class="seg" id="modes"><button data-mode="0" class="active">材质</button><button data-mode="1">白模</button><button data-mode="2">线框</button></div>
+ <button id="fullscreen" class="sq" aria-label="切换全屏" title="切换全屏"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+ </div></header>
+<aside><div class="sub">场景列表 <span>05</span></div><nav id="gallery"></nav>
+ <button id="about">场景说明 <span>i</span></button>
+</aside>
+<main id="stage">
+ <canvas id="frame" tabindex="0" aria-label="交互式网格，拖动旋转，右键平移，滚轮缩放"></canvas>
+ <section id="label" class="panel"><b id="title"></b><span id="metric"></span></section>
+ <div class="tools panel">
+  <button class="sq" id="home" title="恢复初始视角和显示状态 (R)" aria-label="复位"><svg viewBox="0 0 24 24"><path d="M5 10a7.5 7.5 0 1 1 .7 6M4.6 4.6V10H10"/></svg></button>
+  <button class="sq" id="in" title="放大" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+  <button class="sq" id="out" title="缩小" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <hr><button class="sq" id="roof" title="切换顶棚和前景遮挡" aria-label="切换顶棚和前景遮挡"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg></button>
+  <button class="sq" id="ruler" title="两点测距 (M)" aria-label="两点测距"><svg viewBox="0 0 24 24"><path d="m3 15 12-12 6 6-12 12zM7 11l3 3m0-6 2 2m1-5 3 3"/></svg></button>
+ </div>
+ <div id="measure" hidden><svg id="line"><line/><circle r="4"/><circle r="4"/></svg><span></span></div>
+ <div id="restore" hidden><button id="unhide">显示全部</button></div>
+ <div id="selection" class="panel" hidden><div><b id="objectName"></b><span id="dimensions"></span></div><button id="focus">聚焦</button><button id="solo">隔离</button><button id="hide">隐藏</button><button id="deselect" aria-label="取消选择">×</button></div>
+ <div id="slide" class="panel"><label for="joint"></label><input type="range" id="joint" min="0" step="1" max="90" value="0"><output for="joint"></output><button id="toggle"></button></div>
+ <div id="veil"><span>正在读取网格…</span></div>
+</main>
+<footer><span class="big">拖动旋转　·　右键平移　·　滚轮缩放　·　单击选件　·　双击聚焦</span><span class="small">单指旋转　双指平移 / 缩放　轻触选件</span><a id="source" target="_blank" rel="noopener noreferrer">实拍来源 ↗</a></footer>
+<dialog><form method="dialog"><button aria-label="关闭">×</button></form><small>VIDEO2SCENEMOTION　 /　 05</small>
+ <h2>室内场景工作台</h2>
+ <p>五个空间来自实拍视频的 Blender 场景重建。可以从任意角度查看网格，选中零件后单独观察。衣物、窗帘、坐垫和食物等已移除，保留少量固定装饰。</p>
+ <p>滑杆只控制门扇开度或抽书距离。层叠图标可显示或隐藏顶棚与前景。点击尺子，再点两个表面即可量距。按 Esc 退出测量，按 R 恢复场景。</p>
+ <p>尺寸按模型估算。遮挡区域和画外结构依照可见部分补建，网页材质和光照经过简化。此版只展示几何，未进行受力或碰撞测试。</p>
+ <p class="note">键盘　1–4 切换视角　 F 聚焦　 H 隐藏　 M 测距</p>
+</dialog><script src="viewer.js" defer></script>
+</body></html>
